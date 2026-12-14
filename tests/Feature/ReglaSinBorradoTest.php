@@ -35,7 +35,7 @@ class ReglaSinBorradoTest extends TestCase
 
     public function test_todas_las_tablas_de_negocio_estan_protegidas(): void
     {
-        foreach (['estados', 'modulos', 'roles', 'permisos', 'usuarios', 'rol_permiso', 'usuario_rol'] as $tabla) {
+        foreach (['estados', 'modulos', 'roles', 'permisos', 'usuarios', 'rol_permiso', 'usuario_rol', 'estado_transiciones'] as $tabla) {
             // DELETE fila por fila...
             $mensaje = $this->intentarSql(fn () => DB::table($tabla)->delete());
             $this->assertNotNull($mensaje, "La tabla {$tabla} permitio borrar.");

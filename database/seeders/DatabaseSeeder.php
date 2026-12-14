@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             EstadosSeeder::class,
+            TransicionesSeeder::class,
             AccesoSeeder::class,
         ]);
     }
