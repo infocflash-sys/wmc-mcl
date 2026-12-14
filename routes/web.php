@@ -17,11 +17,13 @@ use Illuminate\Support\Facades\Route;
 // --- Acceso (publico) ---
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');
-    Route::post('/login', [AutenticacionController::class, 'ingresar'])->name('login.ingresar');
+    Route::post('/login', [AutenticacionController::class, 'ingresar'])->middleware(['throttle:' . config('seguridad.max_posts_por_minuto') . ',1', 'anti_bots'])->name('login.ingresar');
+    Route::get('/captcha', fn () => response(\App\Nucleo\Seguridad\Captcha::generar(), 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'no-store']))
+        ->middleware('throttle:30,1')->name('captcha');
 });
 // Recuperacion de clave por correo (publico)
 Route::get('/recuperar-clave', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'formularioSolicitud'])->name('clave.olvide');
-Route::post('/recuperar-clave', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'enviar'])->name('clave.enviar');
+Route::post('/recuperar-clave', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'enviar'])->middleware(['throttle:' . config('seguridad.max_posts_por_minuto') . ',1', 'anti_bots'])->name('clave.enviar');
 Route::get('/restablecer-clave/{token}', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'formularioRestablecer'])->name('clave.restablecer');
 Route::post('/restablecer-clave/{token}', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'restablecer'])->name('clave.restablecer.guardar');
 Route::post('/logout', [AutenticacionController::class, 'salir'])->middleware('auth')->name('logout');

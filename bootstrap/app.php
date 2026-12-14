@@ -14,8 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Alias para proteger rutas por permiso: ->middleware('permiso:modulo.recurso.accion')
         $middleware->alias([
+            'anti_bots' => \App\Nucleo\Seguridad\ProtegerFormularioPublico::class,
             'permiso' => \App\Modulos\Administracion\Http\Middleware\VerificarPermiso::class,
         ]);
+        // Cabeceras de seguridad (CSP, anti-clickjacking, no-store) en toda respuesta web.
+        $middleware->appendToGroup('web', \App\Nucleo\Seguridad\CabecerasSeguridad::class);
         // Clave inicial/temporal: obliga a cambiarla antes de usar el sistema.
         $middleware->appendToGroup('web', \App\Modulos\Administracion\Http\Middleware\ExigirCambioClave::class);
         // Quien ya inició sesion y entra a /login va al panel.

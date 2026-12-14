@@ -7,6 +7,7 @@ use App\Modulos\Administracion\Modelos\Rol;
 use App\Modulos\Administracion\Modelos\Usuario;
 use App\Nucleo\Auditoria\ServicioAuditoria;
 use App\Nucleo\Estados\Estado;
+use App\Nucleo\Seguridad\ReglaClaveSegura;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -36,7 +37,7 @@ class UsuarioController extends Controller
         $datos = $peticion->validate([
             'nombre' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160', 'unique:usuarios,email'],
-            'clave' => ['required', 'string', 'min:10'],
+            'clave' => ['required', 'string', 'min:10', new ReglaClaveSegura($peticion->input('email'))],
             'roles' => ['array'],
             'roles.*' => ['integer', 'exists:roles,id'],
         ]);

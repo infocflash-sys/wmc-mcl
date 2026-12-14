@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modulos\Administracion\Modelos\Usuario;
 use App\Nucleo\Auditoria\ServicioAuditoria;
 use App\Nucleo\Estados\Estado;
+use App\Nucleo\Seguridad\Captcha;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,7 +24,7 @@ class AutenticacionController extends Controller
 
     public function mostrarLogin(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['captcha' => $this->necesitaCaptcha(request())]);
     }
 
     public function ingresar(Request $peticion): RedirectResponse
@@ -32,6 +33,7 @@ class AutenticacionController extends Controller
         $datos = $peticion->validate([
             'email' => ['required', 'email'],
             'clave' => ['required', 'string'],
+            'captcha' => ['nullable', 'string', 'max:10'],
         ]);
 
         $limite = mb_strtolower($datos['email']) . '|' . $peticion->ip();
@@ -44,6 +46,16 @@ class AutenticacionController extends Controller
             return back()->withErrors(['email' => 'Demasiados intentos. Espere un minuto.'])->onlyInput('email');
         }
 
+        // Captcha: se exige tras varios fallos desde la misma IP. Se resuelve ANTES de mirar la clave, asi un robot
+        // no puede probar credenciales sin resolverlo. Un captcha mal resuelto NO suma al bloqueo de la cuenta
+        // (si no, cualquiera podria bloquear cuentas ajenas); si suma al contador de la IP.
+        if ($this->necesitaCaptcha($peticion) && ! Captcha::verificar($peticion->input('captcha'))) {
+            RateLimiter::hit('fallos-ip|' . $peticion->ip(), 900);
+            ServicioAuditoria::registrar('login_captcha_incorrecto', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
+
+            return back()->withErrors(['captcha' => 'El código de verificación es incorrecto. Intente con el nuevo.'])->onlyInput('email');
+        }
+
         // Solo ingresan usuarios en estado 'activo' (el filtro por estado_id va dentro de la consulta de credenciales).
         $credenciales = [
             'email' => $datos['email'],
@@ -53,6 +65,7 @@ class AutenticacionController extends Controller
 
         if (! Auth::attempt($credenciales, $peticion->boolean('recordarme'))) {
             RateLimiter::hit($limite, self::VENTANA_SEG);
+            RateLimiter::hit('fallos-ip|' . $peticion->ip(), 900);   // fallos de la IP (15 min) -> exigen captcha
             ServicioAuditoria::registrar('login_fallido', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
             $this->contarFallo($existente);
 
@@ -68,6 +81,12 @@ class AutenticacionController extends Controller
         ServicioAuditoria::registrar('login', 'usuarios', $usuario->id);
 
         return redirect()->intended(route('panel'));
+    }
+
+    /** true si esta IP acumulo suficientes fallos recientes como para exigir el captcha. */
+    private function necesitaCaptcha(Request $peticion): bool
+    {
+        return RateLimiter::attempts('fallos-ip|' . $peticion->ip()) >= config('seguridad.captcha_tras_fallos');
     }
 
     /** Suma un fallo a la cuenta; al llegar al tope pasa a 'bloqueado'. */

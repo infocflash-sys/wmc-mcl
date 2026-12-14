@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modulos\Administracion\Modelos\Usuario;
 use App\Nucleo\Auditoria\ServicioAuditoria;
 use App\Nucleo\Estados\Estado;
+use App\Nucleo\Seguridad\ReglaClaveSegura;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,11 +73,11 @@ class RecuperacionClaveController extends Controller
 
     public function restablecer(Request $peticion, string $token): RedirectResponse
     {
-        $datos = $peticion->validate(['clave_nueva' => ['required', 'string', 'min:10', 'confirmed']]);
         $solicitud = $this->solicitudVigente($token);
         if (! $solicitud) {
             return redirect()->route('clave.olvide')->withErrors(['email' => 'El enlace no es válido o venció. Pida uno nuevo.']);
         }
+        $datos = $peticion->validate(['clave_nueva' => ['required', 'string', 'min:10', 'confirmed', new ReglaClaveSegura(Usuario::find($solicitud->usuario_id)?->email)]]);
 
         DB::transaction(function () use ($solicitud, $datos) {
             $usuario = Usuario::findOrFail($solicitud->usuario_id);

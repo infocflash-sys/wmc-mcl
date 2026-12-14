@@ -4,6 +4,7 @@ namespace App\Modulos\Administracion\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Nucleo\Auditoria\ServicioAuditoria;
+use App\Nucleo\Seguridad\ReglaClaveSegura;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -22,7 +23,7 @@ class CuentaController extends Controller
         $usuario = $peticion->user();
         $datos = $peticion->validate([
             'clave_actual' => ['required', 'string'],
-            'clave_nueva' => ['required', 'string', 'min:10', 'confirmed'],
+            'clave_nueva' => ['required', 'string', 'min:10', 'confirmed', new ReglaClaveSegura($usuario->email)],
         ]);
 
         if (! Hash::check($datos['clave_actual'], $usuario->clave)) {
