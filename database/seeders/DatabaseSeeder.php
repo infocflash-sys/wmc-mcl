@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             EstadosSeeder::class,
             TransicionesSeeder::class,
             AccesoSeeder::class,
+            MaestrosSeeder::class,
         ]);
     }
 }

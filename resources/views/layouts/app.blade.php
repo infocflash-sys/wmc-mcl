@@ -45,6 +45,12 @@
         <strong>WMS MCL</strong>
         <nav>
             <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'activo' : '' }}">Panel</a>
+            {{-- Maestros: cada catalogo aparece solo si el usuario puede verlo --}}
+            @foreach(['clientes' => 'Clientes', 'aerolineas' => 'Aerolíneas', 'aeropuertos' => 'Aeropuertos'] as $recurso => $etiqueta)
+                @if(auth()->user()->tienePermiso('maestros.' . $recurso . '.ver'))
+                    <a href="{{ route($recurso . '.index') }}" class="{{ request()->routeIs($recurso . '.*') ? 'activo' : '' }}">{{ $etiqueta }}</a>
+                @endif
+            @endforeach
             @if(auth()->user()->tienePermiso('administracion.usuarios.ver'))
                 <a href="{{ route('usuarios.index') }}" class="{{ request()->routeIs('usuarios.*') ? 'activo' : '' }}">Usuarios</a>
             @endif

@@ -51,6 +51,12 @@ trait SinBorrado
         });
     }
 
+    /** Tipo de elemento con el que se buscan sus estados y transiciones (ej. 'cliente'). */
+    public function entidadDeEstados(): string
+    {
+        return $this->entidadEstados;
+    }
+
     /** Relacion con el estado actual del elemento. */
     public function estado(): BelongsTo
     {

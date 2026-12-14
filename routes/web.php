@@ -45,3 +45,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
         ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
 });
+
+// --- Modulos (cada uno en su archivo de rutas, dentro de la zona autenticada) ---
+Route::middleware('auth')->group(base_path('routes/maestros.php'));
