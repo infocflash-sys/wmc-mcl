@@ -19,10 +19,19 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');
     Route::post('/login', [AutenticacionController::class, 'ingresar'])->name('login.ingresar');
 });
+// Recuperacion de clave por correo (publico)
+Route::get('/recuperar-clave', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'formularioSolicitud'])->name('clave.olvide');
+Route::post('/recuperar-clave', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'enviar'])->name('clave.enviar');
+Route::get('/restablecer-clave/{token}', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'formularioRestablecer'])->name('clave.restablecer');
+Route::post('/restablecer-clave/{token}', [\App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController::class, 'restablecer'])->name('clave.restablecer.guardar');
 Route::post('/logout', [AutenticacionController::class, 'salir'])->middleware('auth')->name('logout');
 
 // --- Zona autenticada ---
 Route::middleware('auth')->group(function () {
+    // Cuenta propia (sin permiso especial: cada usuario cambia su clave)
+    Route::get('/cuenta/clave', [\App\Modulos\Administracion\Http\Controllers\CuentaController::class, 'formularioClave'])->name('cuenta.clave');
+    Route::post('/cuenta/clave', [\App\Modulos\Administracion\Http\Controllers\CuentaController::class, 'guardarClave'])->name('cuenta.clave.guardar');
+
     Route::get('/', \App\Nucleo\Http\PanelController::class)->name('panel');
 
     // Administracion: usuarios
@@ -38,6 +47,9 @@ Route::middleware('auth')->group(function () {
         ->middleware('permiso:administracion.usuarios.modificar')->name('usuarios.update');
     Route::post('/administracion/usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado'])
         ->middleware('permiso:administracion.usuarios.cambiar_estado')->name('usuarios.estado');
+
+    Route::post('/administracion/usuarios/{usuario}/resetear-clave', [UsuarioController::class, 'resetearClave'])
+        ->middleware('permiso:administracion.usuarios.resetear_clave')->name('usuarios.resetear_clave');
 
     // Administracion: roles (consulta) y auditoria (consulta)
     Route::get('/administracion/roles', [RolController::class, 'index'])

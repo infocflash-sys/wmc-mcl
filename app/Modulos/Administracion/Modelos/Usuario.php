@@ -22,14 +22,14 @@ class Usuario extends Authenticatable
     protected $table = 'usuarios';
     protected string $entidadEstados = 'usuario';
 
-    protected $fillable = ['nombre', 'email', 'clave', 'estado_id', 'ultimo_acceso_en'];
+    protected $fillable = ['nombre', 'email', 'clave', 'estado_id', 'ultimo_acceso_en', 'debe_cambiar_clave', 'clave_cambiada_en', 'intentos_fallidos'];
     protected $hidden = ['clave', 'recordar_token'];
 
     /** Campos que no se escriben en la auditoria (se anota '[modificado]'). */
     protected array $auditoriaEnmascarar = ['clave'];
 
     /** Cambios que no merecen un renglon de auditoria (ruido de cada ingreso). */
-    protected array $auditoriaIgnorar = ['ultimo_acceso_en', 'recordar_token'];
+    protected array $auditoriaIgnorar = ['ultimo_acceso_en', 'recordar_token', 'intentos_fallidos'];
 
     /** Permisos efectivos ya calculados en esta peticion. */
     private ?array $permisosCache = null;
@@ -39,6 +39,8 @@ class Usuario extends Authenticatable
         return [
             'clave' => 'hashed',             // se guarda siempre con hash
             'ultimo_acceso_en' => 'datetime',
+            'clave_cambiada_en' => 'datetime',
+            'debe_cambiar_clave' => 'boolean',
         ];
     }
 

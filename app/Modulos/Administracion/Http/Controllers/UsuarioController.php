@@ -5,10 +5,12 @@ namespace App\Modulos\Administracion\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modulos\Administracion\Modelos\Rol;
 use App\Modulos\Administracion\Modelos\Usuario;
+use App\Nucleo\Auditoria\ServicioAuditoria;
 use App\Nucleo\Estados\Estado;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -43,6 +45,7 @@ class UsuarioController extends Controller
             'nombre' => $datos['nombre'],
             'email' => $datos['email'],
             'clave' => $datos['clave'],
+            'debe_cambiar_clave' => true,          // la clave inicial la conoce el admin: debe cambiarla al ingresar
             'estado_id' => Estado::idDe('usuario', 'activo'),
         ]);
         $this->sincronizarRoles($usuario, $datos['roles'] ?? []);
@@ -65,7 +68,6 @@ class UsuarioController extends Controller
         $datos = $peticion->validate([
             'nombre' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160', Rule::unique('usuarios', 'email')->ignore($usuario->id)],
-            'clave' => ['nullable', 'string', 'min:10'],     // vacio = no cambiar la clave
             'roles' => ['array'],
             'roles.*' => ['integer', 'exists:roles,id'],
         ]);
@@ -76,9 +78,6 @@ class UsuarioController extends Controller
         }
 
         $usuario->fill(['nombre' => $datos['nombre'], 'email' => $datos['email']]);
-        if (! empty($datos['clave'])) {
-            $usuario->clave = $datos['clave'];
-        }
         $usuario->save();
 
         $this->sincronizarRoles($usuario, $datos['roles'] ?? []);
@@ -103,6 +102,17 @@ class UsuarioController extends Controller
         $usuario->cambiarEstado($datos['estado'], $datos['motivo']);
 
         return redirect()->route('usuarios.index')->with('ok', 'Estado actualizado.');
+    }
+
+    /** Reset por el admin: genera una clave temporal (se muestra una sola vez) y obliga a cambiarla. */
+    public function resetearClave(Request $peticion, Usuario $usuario): RedirectResponse
+    {
+        $peticion->validate(['motivo' => ['required', 'string', 'max:255']]);
+        $temporal = Str::password(14, symbols: false);
+        $usuario->fill(['clave' => $temporal])->forceFill(['debe_cambiar_clave' => true, 'intentos_fallidos' => 0])->save();
+        ServicioAuditoria::registrar('reset_clave', 'usuarios', $usuario->id, null, ['motivo' => $peticion->input('motivo')]);
+
+        return redirect()->route('usuarios.index')->with('ok', "Clave temporal de {$usuario->email}: {$temporal} (se muestra una sola vez; deberá cambiarla al ingresar).");
     }
 
     /** Roles que se pueden asignar (solo los activos). */

@@ -18,6 +18,7 @@ use Illuminate\View\View;
 class AutenticacionController extends Controller
 {
     private const MAX_INTENTOS = 5;     // intentos fallidos permitidos...
+    private const MAX_FALLOS_CUENTA = 10;  // fallos consecutivos que bloquean la cuenta (la desbloquea un administrador)
     private const VENTANA_SEG = 60;     // ...por cada minuto, por correo + IP
 
     public function mostrarLogin(): View
@@ -53,18 +54,32 @@ class AutenticacionController extends Controller
         if (! Auth::attempt($credenciales, $peticion->boolean('recordarme'))) {
             RateLimiter::hit($limite, self::VENTANA_SEG);
             ServicioAuditoria::registrar('login_fallido', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
+            $this->contarFallo($existente);
 
             // Mensaje unico: no revela si el correo existe o si la cuenta esta inactiva.
             return back()->withErrors(['email' => 'Credenciales incorrectas o usuario no habilitado.'])->onlyInput('email');
         }
 
         RateLimiter::clear($limite);
+        Auth::user()->forceFill(['intentos_fallidos' => 0])->saveQuietly();
         $peticion->session()->regenerate();             // evita fijacion de sesion
         $usuario = Auth::user();
         $usuario->forceFill(['ultimo_acceso_en' => now()])->save();   // no genera auditoria (campo ignorado)
         ServicioAuditoria::registrar('login', 'usuarios', $usuario->id);
 
         return redirect()->intended(route('panel'));
+    }
+
+    /** Suma un fallo a la cuenta; al llegar al tope pasa a 'bloqueado'. */
+    private function contarFallo(?Usuario $usuario): void
+    {
+        if (! $usuario || ! $usuario->estaEn('activo')) {
+            return;
+        }
+        $usuario->forceFill(['intentos_fallidos' => $usuario->intentos_fallidos + 1])->save();
+        if ($usuario->intentos_fallidos >= self::MAX_FALLOS_CUENTA) {
+            $usuario->cambiarEstado('bloqueado', 'Bloqueo automatico: ' . self::MAX_FALLOS_CUENTA . ' intentos de ingreso fallidos consecutivos');
+        }
     }
 
     public function salir(Request $peticion): RedirectResponse

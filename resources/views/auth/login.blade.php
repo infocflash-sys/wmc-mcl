@@ -15,6 +15,7 @@
 
             <label style="font-weight:400"><input type="checkbox" name="recordarme" value="1"> Recordarme en este equipo</label>
             <p><button class="btn" type="submit">Ingresar</button></p>
+            <p><a href="{{ route('clave.olvide') }}">Olvidé mi clave</a></p>
         </form>
     </div>
 @endsection

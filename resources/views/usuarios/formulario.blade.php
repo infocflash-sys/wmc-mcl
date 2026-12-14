@@ -16,9 +16,12 @@
             <input type="email" id="email" name="email" value="{{ old('email', $usuario->email) }}" required>
             @error('email')<div class="error-campo">{{ $message }}</div>@enderror
 
-            <label for="clave">Clave {{ $usuario->exists ? '(dejar vacía para no cambiarla)' : '' }}</label>
-            <input type="password" id="clave" name="clave" minlength="10" {{ $usuario->exists ? '' : 'required' }}>
-            @error('clave')<div class="error-campo">{{ $message }}</div>@enderror
+            @unless($usuario->exists)
+                <label for="clave">Clave inicial</label>
+                <input type="password" id="clave" name="clave" minlength="10" required>
+                <div class="ayuda">El usuario deberá cambiarla en su primer ingreso. Después se cambia con «Resetear clave» en el listado.</div>
+                @error('clave')<div class="error-campo">{{ $message }}</div>@enderror
+            @endunless
 
             <label>Roles</label>
             @foreach($roles as $rol)

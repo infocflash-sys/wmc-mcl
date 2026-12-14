@@ -25,6 +25,13 @@
                         @if(auth()->user()->tienePermiso('administracion.usuarios.modificar'))
                             <a href="{{ route('usuarios.edit', $u) }}">Editar</a>
                         @endif
+                        @if(auth()->user()->tienePermiso('administracion.usuarios.resetear_clave'))
+                            <form method="POST" action="{{ route('usuarios.resetear_clave', $u) }}" style="display:flex; gap:6px; margin-top:6px;">
+                                @csrf
+                                <input type="text" name="motivo" placeholder="Motivo del reseteo" required>
+                                <button class="btn secundario" type="submit">Resetear clave</button>
+                            </form>
+                        @endif
                         {{-- No hay boton "eliminar": solo se cambia el estado, indicando el motivo. --}}
                         @if(auth()->user()->tienePermiso('administracion.usuarios.cambiar_estado'))
                             <form method="POST" action="{{ route('usuarios.estado', $u) }}" style="display:flex; gap:6px; margin-top:6px;">

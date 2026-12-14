@@ -36,6 +36,7 @@ class AccesoSeeder extends Seeder
             'administracion.usuarios.crear' => 'Crear usuarios',
             'administracion.usuarios.modificar' => 'Modificar usuarios',
             'administracion.usuarios.cambiar_estado' => 'Activar / desactivar / bloquear usuarios',
+            'administracion.usuarios.resetear_clave' => 'Resetear la clave de otros usuarios (genera una clave temporal)',
             'administracion.usuarios.asignar_roles' => 'Asignar y quitar roles a usuarios',
             'administracion.roles.ver' => 'Ver roles y permisos',
             'administracion.auditoria.ver' => 'Consultar la auditoria de movimientos',
