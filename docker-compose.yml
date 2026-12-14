@@ -1,0 +1,36 @@
+# Entorno local de WMS MCL. Las claves salen del archivo .env (nunca se versiona).
+name: wms_mcl
+services:
+  # PostgreSQL 17: integridad relacional fuerte, triggers PL/pgSQL, indices parciales y restricciones CHECK.
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "5442:5432"       # puerto del host distinto del 5432 para no chocar con otros Postgres locales
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./docker/db:/docker-entrypoint-initdb.d:ro   # crea tambien la base de pruebas
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Aplicacion Laravel en http://localhost:8001
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8001:8000"
+
+volumes:
+  db_data:

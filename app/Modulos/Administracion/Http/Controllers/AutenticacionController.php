@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Modulos\Administracion\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Modulos\Administracion\Modelos\Usuario;
+use App\Nucleo\Auditoria\ServicioAuditoria;
+use App\Nucleo\Estados\Estado;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\View\View;
+
+/**
+ * Inicio y cierre de sesion. Todo intento (exitoso, fallido o bloqueado) queda en auditoria.
+ */
+class AutenticacionController extends Controller
+{
+    private const MAX_INTENTOS = 5;     // intentos fallidos permitidos...
+    private const VENTANA_SEG = 60;     // ...por cada minuto, por correo + IP
+
+    public function mostrarLogin(): View
+    {
+        return view('auth.login');
+    }
+
+    public function ingresar(Request $peticion): RedirectResponse
+    {
+        $peticion->merge(['email' => mb_strtolower(trim((string) $peticion->input('email')))]);   // el correo no distingue mayusculas
+        $datos = $peticion->validate([
+            'email' => ['required', 'email'],
+            'clave' => ['required', 'string'],
+        ]);
+
+        $limite = mb_strtolower($datos['email']) . '|' . $peticion->ip();
+        $existente = Usuario::where('email', $datos['email'])->first();
+
+        // Demasiados intentos: se frena y se deja constancia.
+        if (RateLimiter::tooManyAttempts($limite, self::MAX_INTENTOS)) {
+            ServicioAuditoria::registrar('login_bloqueado', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
+
+            return back()->withErrors(['email' => 'Demasiados intentos. Espere un minuto.'])->onlyInput('email');
+        }
+
+        // Solo ingresan usuarios en estado 'activo' (el filtro por estado_id va dentro de la consulta de credenciales).
+        $credenciales = [
+            'email' => $datos['email'],
+            'password' => $datos['clave'],               // 'password' es la clave que Laravel espera; compara contra la columna `clave`
+            'estado_id' => Estado::idDe('usuario', 'activo'),
+        ];
+
+        if (! Auth::attempt($credenciales, $peticion->boolean('recordarme'))) {
+            RateLimiter::hit($limite, self::VENTANA_SEG);
+            ServicioAuditoria::registrar('login_fallido', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
+
+            // Mensaje unico: no revela si el correo existe o si la cuenta esta inactiva.
+            return back()->withErrors(['email' => 'Credenciales incorrectas o usuario no habilitado.'])->onlyInput('email');
+        }
+
+        RateLimiter::clear($limite);
+        $peticion->session()->regenerate();             // evita fijacion de sesion
+        $usuario = Auth::user();
+        $usuario->forceFill(['ultimo_acceso_en' => now()])->save();   // no genera auditoria (campo ignorado)
+        ServicioAuditoria::registrar('login', 'usuarios', $usuario->id);
+
+        return redirect()->intended(route('panel'));
+    }
+
+    public function salir(Request $peticion): RedirectResponse
+    {
+        ServicioAuditoria::registrar('logout', 'usuarios', Auth::id());
+        Auth::logout();
+        $peticion->session()->invalidate();
+        $peticion->session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+}

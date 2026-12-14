@@ -1,0 +1,46 @@
+# WMS MCL — plataforma propia de carga (aéreo, almacén, marítimo)
+
+Réplica **funcional** (no de código ni de datos) de la plataforma de referencia WMS MCL (Firebase), con stack y reglas propios, **respetando su circuito pero corrigiendo sus defectos**.
+Análisis de la plataforma de referencia (solo lectura): `../wms/MODULOS.md`, `../wms/RELACIONES.md`, `../wms/ESTADOS_ANULACIONES_PENDIENTES.md` y sobre todo **`../wms/CIRCUITO_ESTADOS_Y_REPLICA.md`** (circuito de estados, 18 defectos a corregir, reglas que se conservan).
+Plan por fases: `docs/PLAN_FASES.md`.
+
+## Reglas del proyecto (no negociables, pedido del usuario 2026-12-14)
+1. **Evolutivo.** Todo cambio de estructura va en una migración nueva (nunca se edita una migración ya aplicada). Cada módulo vive en `app/Modulos/<Modulo>/` con sus modelos, controladores y rutas; lo compartido está en `app/Nucleo/`. Agregar un módulo no debe tocar el código de los existentes. Después de la base vienen facturación, recibos, notas de crédito, integraciones y tarifarios de clientes: la base debe soportarlos sin rehacerse.
+2. **Código comentado.** Todo archivo, clase, método no trivial y migración lleva comentarios en español que explican el *por qué* y las reglas de negocio.
+3. **Base relacional ordenada.** Una tabla por concepto, nombres en español y en plural que dicen lo que contienen (`usuarios`, `usuario_rol`, `auditoria_movimientos`). Claves foráneas reales (`<tabla_singular>_id`). Nada de listas/JSON anidados donde corresponde una tabla. Dinero en `NUMERIC` con su moneda; fechas en UTC.
+4. **NUNCA SE BORRA UN ELEMENTO: SE CAMBIA DE ESTADO.** Toda tabla de negocio lleva `estado_id` → `estados` (catálogo por `entidad`). Los modelos usan los rasgos `SinBorrado` y `Auditable`. Las migraciones aplican `ProteccionSinBorrado::aplicar('tabla')` (triggers PL/pgSQL que rechazan DELETE y TRUNCATE incluso por SQL directo). Quitar una relación (usuario↔rol, rol↔permiso) = pasar su fila a estado `inactivo`. No crear rutas ni botones de "eliminar".
+5. **Auditoría completa:** todo movimiento queda en `auditoria_movimientos` (quién, qué, cuándo, IP, antes/después, motivo), inmutable (modelo + triggers). Cambios de estado desde pantalla exigen motivo. Nunca se guardan claves ni hashes.
+6. **Roles, admin y permisos por módulo** (`modulo.recurso.accion`, middleware `permiso:`).
+7. **Front en HTML** (vistas Blade renderizadas en el servidor, CSS propio); sin frameworks de JavaScript.
+8. **Composer es obligatorio** (gestor de dependencias de Laravel/PHP); corre dentro del contenedor.
+9. **Flujo de trabajo (pedido 2026-12-14):** proyecto largo → **un commit (y push) al terminar cada tarea** y actualizar la memoria de Claude (`MEMORY.md` + archivo del proyecto). Antes de cerrar una tarea, las pruebas deben pasar.
+
+## Stack y entorno local (Docker)
+- Laravel **13** (exige PHP ≥ 8.3), PHP 8.4 en contenedor, **PostgreSQL 17** (elegido sobre MariaDB: restricciones CHECK reales, índices parciales/únicos por expresión, triggers PL/pgSQL, JSONB, transacciones DDL).
+- Levantar: `docker compose up -d` → app en <http://localhost:8001>, PostgreSQL en el host `127.0.0.1:5442` (usuario/clave/base en `.env`).
+- Primera vez: `cp .env.example .env`, completar las claves de `.env` (nunca se versiona), `docker compose exec app php artisan key:generate`, `docker compose exec app php artisan migrate --seed` (el seeder muestra UNA vez la clave de `admin@wmsmcl.local`).
+- Pruebas: `docker compose exec app php artisan test` (usan la base `wms_mcl_test`, separada). En PostgreSQL un error aborta la transacción de la prueba: las pruebas que provocan errores SQL a propósito usan `$this->intentarSql(...)` (SAVEPOINT).
+- Git Bash convierte rutas tipo `/app`: anteponer `MSYS_NO_PATHCONV=1` en comandos `docker run`.
+- PHP local (XAMPP 8.4.28 en `C:\xampp84`) es opcional: el proyecto no depende de él.
+
+## Estructura
+```
+app/Nucleo/           lo compartido: Estados (catálogo), Auditoria (servicio + modelo), Concerns (SinBorrado, Auditable), Base (ProteccionSinBorrado)
+app/Modulos/<X>/      un módulo por carpeta (hoy: Administracion; luego Maestros, Aereo, Almacen, Maritimo)
+database/migrations/  una migración por cambio; las tablas nuevas se protegen con ProteccionSinBorrado
+database/seeders/     idempotentes (firstOrCreate), nunca borran
+tests/Feature/        pruebas de las reglas (no-borrado, auditoría, permisos, login)
+```
+
+## Cómo agregar un módulo nuevo (receta)
+1. Estados de sus entidades → seeder propio (`Estado::firstOrCreate(['entidad'=>..., 'codigo'=>...])`).
+2. Migraciones con `estado_id` en cada tabla + `ProteccionSinBorrado::aplicar(...)`.
+3. Modelos con `use Auditable, SinBorrado;` y `$entidadEstados`.
+4. Permisos `modulo.recurso.accion` en su seeder, y rutas con `->middleware('permiso:...')`.
+5. Pruebas de la regla de no-borrado y de auditoría para sus tablas nuevas.
+
+## Convenciones y avisos
+- Roles base: administrador, gerente, operador, cliente (tomados de la plataforma de referencia).
+- La tabla `sessions` es del framework (transitoria) y es la única excepción a la regla de no-borrado.
+- Los datos de la plataforma de referencia **no se copian** en esta etapa (tienen salarios y datos de choferes). Datos de prueba por seeders.
+- Correo de usuario: único sin distinguir mayúsculas (índice sobre `lower(email)`), guardado en minúsculas.

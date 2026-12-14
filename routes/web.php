@@ -1,0 +1,47 @@
+<?php
+
+use App\Modulos\Administracion\Http\Controllers\AuditoriaController;
+use App\Modulos\Administracion\Http\Controllers\AutenticacionController;
+use App\Modulos\Administracion\Http\Controllers\RolController;
+use App\Modulos\Administracion\Http\Controllers\UsuarioController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Rutas web de WMS MCL
+|--------------------------------------------------------------------------
+| Cada modulo (aereo, almacen, maritimo...) agrega su propio archivo/grupo de rutas.
+| Regla: NO existen rutas de borrado (DELETE); solo se cambia el estado.
+*/
+
+// --- Acceso (publico) ---
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');
+    Route::post('/login', [AutenticacionController::class, 'ingresar'])->name('login.ingresar');
+});
+Route::post('/logout', [AutenticacionController::class, 'salir'])->middleware('auth')->name('logout');
+
+// --- Zona autenticada ---
+Route::middleware('auth')->group(function () {
+    Route::view('/', 'panel')->name('panel');
+
+    // Administracion: usuarios
+    Route::get('/administracion/usuarios', [UsuarioController::class, 'index'])
+        ->middleware('permiso:administracion.usuarios.ver')->name('usuarios.index');
+    Route::get('/administracion/usuarios/nuevo', [UsuarioController::class, 'create'])
+        ->middleware('permiso:administracion.usuarios.crear')->name('usuarios.create');
+    Route::post('/administracion/usuarios', [UsuarioController::class, 'store'])
+        ->middleware('permiso:administracion.usuarios.crear')->name('usuarios.store');
+    Route::get('/administracion/usuarios/{usuario}/editar', [UsuarioController::class, 'edit'])
+        ->middleware('permiso:administracion.usuarios.modificar')->name('usuarios.edit');
+    Route::put('/administracion/usuarios/{usuario}', [UsuarioController::class, 'update'])
+        ->middleware('permiso:administracion.usuarios.modificar')->name('usuarios.update');
+    Route::post('/administracion/usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado'])
+        ->middleware('permiso:administracion.usuarios.cambiar_estado')->name('usuarios.estado');
+
+    // Administracion: roles (consulta) y auditoria (consulta)
+    Route::get('/administracion/roles', [RolController::class, 'index'])
+        ->middleware('permiso:administracion.roles.ver')->name('roles.index');
+    Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
+        ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
+});

@@ -1,0 +1,20 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+/**
+ * Seeder principal. El orden importa: primero los estados, que usan todos los demas datos.
+ * Cada modulo nuevo agrega aqui su propio seeder.
+ */
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $this->call([
+            EstadosSeeder::class,
+            AccesoSeeder::class,
+        ]);
+    }
+}
