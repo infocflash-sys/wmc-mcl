@@ -20,13 +20,13 @@ return new class extends Migration
             $tabla->string('evento', 30);              // crear, modificar, cambio_estado, login, login_fallido, logout, asignar_rol...
             $tabla->string('entidad', 60);             // tabla afectada (ej. 'usuarios')
             $tabla->unsignedBigInteger('entidad_id')->nullable();   // id del elemento afectado
-            $tabla->jsonb('valores_anteriores')->nullable();         // como estaba antes
-            $tabla->jsonb('valores_nuevos')->nullable();             // como quedo
+            $tabla->json('valores_anteriores')->nullable();         // como estaba antes
+            $tabla->json('valores_nuevos')->nullable();             // como quedo
             $tabla->string('motivo', 255)->nullable();              // por que (en cambios de estado desde pantalla)
             $tabla->string('direccion_ip', 45)->nullable();
             $tabla->string('agente_usuario', 255)->nullable();
             $tabla->string('ruta', 255)->nullable();
-            $tabla->timestampTz('created_at', 6)->useCurrent();       // sin updated_at: nunca se actualiza
+            $tabla->timestamp('created_at', 6)->useCurrent();       // sin updated_at: nunca se actualiza
 
             $tabla->index(['entidad', 'entidad_id']);
             $tabla->index(['usuario_id', 'created_at']);

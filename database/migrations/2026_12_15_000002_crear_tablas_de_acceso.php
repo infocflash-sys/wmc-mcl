@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -47,6 +46,7 @@ return new class extends Migration
         Schema::create('usuarios', function (Blueprint $tabla) {
             $tabla->id();
             $tabla->string('nombre', 120);
+            // Unico SIN distinguir mayusculas: la colacion utf8mb4_unicode_ci de MariaDB ya compara sin mayusculas.
             $tabla->string('email', 160)->unique();
             $tabla->string('clave');                       // hash (bcrypt/argon), nunca texto plano
             $tabla->string('recordar_token', 100)->nullable();
@@ -54,9 +54,6 @@ return new class extends Migration
             $tabla->foreignId('estado_id')->constrained('estados');
             $tabla->timestamps();
         });
-
-        // El correo es unico SIN distinguir mayusculas/minusculas (PostgreSQL es sensible por defecto).
-        DB::statement('CREATE UNIQUE INDEX usuarios_email_unico_ci ON usuarios (lower(email))');
 
         // Que permisos tiene cada rol. Quitar un permiso = poner la fila en estado 'inactivo'.
         Schema::create('rol_permiso', function (Blueprint $tabla) {

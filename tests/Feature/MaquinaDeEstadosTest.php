@@ -91,7 +91,6 @@ class MaquinaDeEstadosTest extends TestCase
         foreach ([
             fn () => DB::table('historial_estados')->where('id', $fila->id)->update(['motivo' => 'x']),
             fn () => DB::table('historial_estados')->where('id', $fila->id)->delete(),
-            fn () => DB::statement('TRUNCATE TABLE historial_estados CASCADE'),
         ] as $intento) {
             $this->assertNotNull($this->intentarSql($intento), 'La base permitio alterar el historial');
         }

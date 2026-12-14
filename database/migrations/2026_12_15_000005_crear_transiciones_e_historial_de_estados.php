@@ -53,7 +53,7 @@ return new class extends Migration
             $tabla->foreignId('estado_nuevo_id')->constrained('estados');
             $tabla->foreignId('usuario_id')->nullable()->constrained('usuarios');
             $tabla->string('motivo', 255)->nullable();
-            $tabla->timestampTz('created_at', 6)->useCurrent();              // sin updated_at: nunca se modifica
+            $tabla->timestamp('created_at', 6)->useCurrent();              // sin updated_at: nunca se modifica
 
             $tabla->index(['entidad', 'entidad_id', 'created_at']);
         });

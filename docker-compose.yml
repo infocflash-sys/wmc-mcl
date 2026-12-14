@@ -1,22 +1,22 @@
 # Entorno local de WMS MCL. Las claves salen del archivo .env (nunca se versiona).
 name: wms_mcl
 services:
-  # PostgreSQL 17: integridad relacional fuerte, triggers PL/pgSQL, indices parciales y restricciones CHECK.
+  # MariaDB 11.4 (LTS). Puerto 3317 en el host para no chocar con el MariaDB de XAMPP (3306) ni con otros proyectos.
   db:
-    image: postgres:17
+    image: mariadb:11.4
     environment:
-      POSTGRES_USER: ${DB_USERNAME}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_DATABASE}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
       TZ: UTC
-      PGTZ: UTC
     ports:
-      - "5442:5432"       # puerto del host distinto del 5432 para no chocar con otros Postgres locales
+      - "3317:3306"
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/mysql
       - ./docker/db:/docker-entrypoint-initdb.d:ro   # crea tambien la base de pruebas
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       timeout: 5s
       retries: 20

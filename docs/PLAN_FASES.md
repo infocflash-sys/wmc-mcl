@@ -5,7 +5,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 
 | Fase | Contenido | Estado |
 |---|---|---|
-| **0 — Fundación** | Laravel 13 + PostgreSQL 17 en Docker, usuarios, login (límite de intentos), roles y permisos por módulo, catálogo de estados, auditoría inmutable, protección "nunca se borra" a nivel de base. | **Hecha (2026-12-14)**, 18 pruebas OK |
+| **0 — Fundación** | Laravel 13 + MariaDB 11.4 en Docker, usuarios, login (límite de intentos), roles y permisos por módulo, catálogo de estados, auditoría inmutable, protección "nunca se borra" a nivel de base. | **Hecha (2026-12-14)**, 26 pruebas OK |
 | **1 — Maestros + Aéreo núcleo** | Transiciones de estado definidas en datos (`estado_transiciones`) + historial de estados. Maestros: clientes, aerolíneas, aeropuertos. Aéreo: vuelos, bookings, guías (AWB, 2 tramos), recepción documental/física, bultos. Estados explícitos (§3 del documento de circuito). | En curso: **máquina de estados + historial hecha (26 pruebas OK)**; sigue Maestros y Aéreo |
 | **2 — Facturación** | Tarifario versionado por cliente, cargos automáticos al cerrar el vuelo (unicidad `unidad+concepto+versión`), facturas por vuelo+cliente, notas de crédito, recibos e imputaciones (cobranza), tablero de pendientes. | Pendiente |
 | **3 — Operación aérea** | ULD (cierre obligatorio), screening y K9 con cola de resolución, holds con SLA, DO y tracking del camión (6 hitos con GPS/foto). | Pendiente |
@@ -14,7 +14,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 | **6 — Integraciones** | Lectura de hojas de clientes, API para clientes, mails de screening, interfaz con contabilidad. | Pendiente |
 
 ## Decisiones de diseño
-- **PostgreSQL 17** (no MariaDB): CHECK reales, índices únicos parciales/por expresión, triggers PL/pgSQL, transacciones DDL.
+- **MariaDB 11.4** (decisión del usuario): triggers `SIGNAL` para no-borrado y transiciones; el usuario de la app en producción no debe tener DROP/ALTER (TRUNCATE no dispara triggers).
 - **Estados en catálogo** (`estados`, por `entidad`) y **transiciones permitidas en datos** (`estado_transiciones`); cada cambio deja una fila en `historial_estados` (línea de tiempo relacional) además de la auditoría general.
 - **Auditoría doble**: aplicación (rasgo `Auditable`) y base (triggers que impiden alterarla).
 - **Relaciones con estado** (`usuario_rol`, `rol_permiso`): quitar = pasar a `inactivo`.

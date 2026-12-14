@@ -23,7 +23,6 @@ class AuditoriaYUsuariosTest extends TestCase
         foreach ([
             fn () => DB::table('auditoria_movimientos')->where('id', $registro->id)->update(['evento' => 'otro']),
             fn () => DB::table('auditoria_movimientos')->where('id', $registro->id)->delete(),
-            fn () => DB::statement('TRUNCATE TABLE auditoria_movimientos CASCADE'),
         ] as $intento) {
             $this->assertNotNull($this->intentarSql($intento), 'La base permitio alterar la auditoria');
         }

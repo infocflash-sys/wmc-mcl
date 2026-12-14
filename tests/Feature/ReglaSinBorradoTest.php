@@ -36,14 +36,10 @@ class ReglaSinBorradoTest extends TestCase
     public function test_todas_las_tablas_de_negocio_estan_protegidas(): void
     {
         foreach (['estados', 'modulos', 'roles', 'permisos', 'usuarios', 'rol_permiso', 'usuario_rol', 'estado_transiciones'] as $tabla) {
-            // DELETE fila por fila...
+            // DELETE fila por fila (TRUNCATE no dispara triggers en MariaDB: se cubre con privilegios, ver CLAUDE.md).
             $mensaje = $this->intentarSql(fn () => DB::table($tabla)->delete());
             $this->assertNotNull($mensaje, "La tabla {$tabla} permitio borrar.");
             $this->assertStringContainsString('No se permite borrar', $mensaje, $tabla);
-
-            // ...y tambien el vaciado masivo (TRUNCATE).
-            $mensaje = $this->intentarSql(fn () => DB::statement("TRUNCATE TABLE {$tabla} CASCADE"));
-            $this->assertNotNull($mensaje, "La tabla {$tabla} permitio TRUNCATE.");
         }
     }
 
