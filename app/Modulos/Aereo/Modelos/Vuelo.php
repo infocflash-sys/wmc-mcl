@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Modulos\Aereo\Modelos;
+
+use App\Modulos\Maestros\Modelos\Aerolinea;
+use App\Modulos\Maestros\Modelos\Aeropuerto;
+use App\Nucleo\Concerns\Auditable;
+use App\Nucleo\Concerns\SinBorrado;
+use App\Nucleo\Estados\Estado;
+use App\Nucleo\Excepciones\OperacionNoPermitida;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * Vuelo de una aerolinea.
+ * Estados: borrador -> abierto -> en_proceso -> cerrado -> (reabierto -> cerrado); cancelado (final).
+ *
+ * CORRIGE un defecto de la plataforma de referencia: alli el vuelo se marcaba "despachado" sin que eso
+ * propagara el despacho a las guias (915 guias quedaban sin despachar en vuelos cerrados). Aqui un vuelo
+ * NO se puede cerrar mientras queden guias activas sin despachar.
+ */
+class Vuelo extends Model
+{
+    use Auditable, SinBorrado;
+
+    protected $table = 'aereo_vuelos';
+    protected string $entidadEstados = 'vuelo';
+
+    protected $fillable = [
+        'aerolinea_id', 'numero_vuelo', 'origen_aeropuerto_id', 'destino_aeropuerto_id',
+        'salida_programada', 'corte_documentos', 'compartido', 'estado_id',
+    ];
+
+    protected function casts(): array
+    {
+        return ['salida_programada' => 'datetime', 'corte_documentos' => 'datetime', 'compartido' => 'boolean'];
+    }
+
+    public function aerolinea(): BelongsTo
+    {
+        return $this->belongsTo(Aerolinea::class, 'aerolinea_id');
+    }
+
+    public function origen(): BelongsTo
+    {
+        return $this->belongsTo(Aeropuerto::class, 'origen_aeropuerto_id');
+    }
+
+    public function destino(): BelongsTo
+    {
+        return $this->belongsTo(Aeropuerto::class, 'destino_aeropuerto_id');
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'vuelo_id');
+    }
+
+    /** Guias activas del vuelo (de bookings no cancelados) que todavia no se despacharon. */
+    public function guiasSinDespachar(): Collection
+    {
+        return Guia::query()
+            ->whereHas('booking', fn ($q) => $q->where('vuelo_id', $this->id)
+                ->where('estado_id', '!=', Estado::idDe('booking', 'cancelado')))
+            ->whereNotIn('estado_id', [Estado::idDe('guia', 'despachada'), Estado::idDe('guia', 'cancelada')])
+            ->get();
+    }
+
+    /**
+     * Cierra el vuelo (despacho administrativo). Falla si quedan guias sin despachar:
+     * hay que despacharlas o cancelarlas antes, no se dejan "colgadas".
+     *
+     * @throws OperacionNoPermitida si hay guias pendientes
+     */
+    public function cerrar(?string $motivo = null): void
+    {
+        $pendientes = $this->guiasSinDespachar();
+
+        if ($pendientes->isNotEmpty()) {
+            $lista = $pendientes->take(10)->pluck('awb_normalizado')->implode(', ');
+            throw new OperacionNoPermitida(
+                "No se puede cerrar el vuelo: {$pendientes->count()} guia(s) sin despachar ({$lista})."
+            );
+        }
+
+        $this->cambiarEstado('cerrado', $motivo);
+    }
+
+    /** Reabre un vuelo cerrado (exige motivo; queda en el historial). */
+    public function reabrir(string $motivo): void
+    {
+        $this->cambiarEstado('reabierto', $motivo);
+    }
+}

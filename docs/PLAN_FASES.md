@@ -6,7 +6,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 | Fase | Contenido | Estado |
 |---|---|---|
 | **0 — Fundación** | Laravel 13 + MariaDB 11.4 en Docker, usuarios, login (límite de intentos), roles y permisos por módulo, catálogo de estados, auditoría inmutable, protección "nunca se borra" a nivel de base. | **Hecha (2026-12-14)**, 26 pruebas OK |
-| **1 — Maestros + Aéreo núcleo** | Transiciones de estado definidas en datos (`estado_transiciones`) + historial de estados. Maestros: clientes, aerolíneas, aeropuertos. Aéreo: vuelos, bookings, guías (AWB, 2 tramos), recepción documental/física, bultos. Estados explícitos (§3 del documento de circuito). | En curso: **hecho** máquina de estados + historial y Maestros (clientes, aerolíneas, aeropuertos; 33 pruebas OK); **sigue** Aéreo núcleo (vuelos, bookings, guías, recepciones, bultos) |
+| **1 — Maestros + Aéreo núcleo** | Transiciones de estado definidas en datos (`estado_transiciones`) + historial de estados. Maestros: clientes, aerolíneas, aeropuertos. Aéreo: vuelos, bookings, guías (AWB, 2 tramos), recepción documental/física, bultos. Estados explícitos (§3 del documento de circuito). | En curso: **hecho** máquina de estados + historial y Maestros (clientes, aerolíneas, aeropuertos; 33 pruebas OK); **hecho** Aéreo núcleo en el modelo y las reglas (vuelos, bookings, guías, recepciones, bultos; 48 pruebas OK); **sigue** las pantallas del Aéreo |
 | **2 — Facturación** | Tarifario versionado por cliente, cargos automáticos al cerrar el vuelo (unicidad `unidad+concepto+versión`), facturas por vuelo+cliente, notas de crédito, recibos e imputaciones (cobranza), tablero de pendientes. | Pendiente |
 | **3 — Operación aérea** | ULD (cierre obligatorio), screening y K9 con cola de resolución, holds con SLA, DO y tracking del camión (6 hitos con GPS/foto). | Pendiente |
 | **4 — Almacén** | Recibos de almacén (WR), despachos en contenedor, servicios de bodega, un solo pipeline cargo→factura. | Pendiente |
@@ -28,3 +28,13 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 
 ## Preguntas abiertas a validar con el usuario (ver §6 del documento de circuito)
 Significado de `flight_status` vacío y `hold=pending`; si `dispatched` del vuelo es cierre administrativo; zona horaria operativa; cómo se cobra hoy (Ratio/TusFacturas/banco) para el módulo de cobranza; alcance de la réplica (¿Tampa/AV, almacén, bodega?); reglas completas del motor de tarifas.
+
+## Defectos de la plataforma de referencia ya corregidos en el núcleo aéreo (ver §4 de `wms/CIRCUITO_ESTADOS_Y_REPLICA.md`)
+- **#3 Booking sin estado real** → máquina de estados explícita; el estado del booking se deriva de sus guías.
+- **#4 El despacho del vuelo no se propaga** → un vuelo no se cierra con guías activas sin despachar (el error lista los AWB).
+- **#6 Peso cobrable erróneo** → se rechaza un cobrable > 5× el bruto salvo aprobación explícita.
+- **#8 Integridad referencial** → claves foráneas reales; bookings siempre con vuelo; bultos anulados en vez de borrados.
+- **#13 Banderas mezcladas** → estados en catálogo, un solo campo de estado por entidad.
+- **#18 Zona horaria** → fechas UTC y zona horaria declarada por aeropuerto.
+- Además: CHECK en base (origen≠destino, corte≤salida, AWB de 11 dígitos, pesos ≥ 0) y cierre forzado de recepción con motivo.
+Pendientes de este módulo: pantallas, armado en ULD obligatorio para despachar (Fase 3), holds, screening, DO/tracking.
