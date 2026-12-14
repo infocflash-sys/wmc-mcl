@@ -13,9 +13,9 @@ class Estado extends Model
 {
     protected $table = 'estados';
 
-    protected $fillable = ['entidad', 'codigo', 'nombre', 'es_final'];
+    protected $fillable = ['entidad', 'codigo', 'nombre', 'descripcion', 'es_final', 'es_sistema', 'activo'];
 
-    protected $casts = ['es_final' => 'boolean'];
+    protected $casts = ['es_final' => 'boolean', 'es_sistema' => 'boolean', 'activo' => 'boolean'];
 
     /** Memoria por proceso para no consultar el mismo estado muchas veces. */
     private static array $memoria = [];

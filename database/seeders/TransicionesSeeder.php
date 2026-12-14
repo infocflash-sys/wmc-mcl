@@ -39,10 +39,11 @@ class TransicionesSeeder extends Seeder
             $origen = Estado::idDe($entidad, $desde);
             $destino = Estado::idDe($entidad, $hacia);
 
-            DB::table('estado_transiciones')->updateOrInsert(
-                ['estado_origen_id' => $origen, 'estado_destino_id' => $destino],
-                ['entidad' => $entidad, 'requiere_motivo' => $motivo, 'created_at' => now(), 'updated_at' => now()],
-            );
+            // insertOrIgnore: agrega lo que falta pero no pisa lo que un administrador cambio en pantalla.
+            DB::table('estado_transiciones')->insertOrIgnore([
+                'estado_origen_id' => $origen, 'estado_destino_id' => $destino,
+                'entidad' => $entidad, 'requiere_motivo' => $motivo, 'created_at' => now(), 'updated_at' => now(),
+            ]);
         }
     }
 }

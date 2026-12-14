@@ -12,7 +12,7 @@
     $grupos = [
         'Carga aérea' => [['aereo.vuelos', 'Vuelos', 'aereo.vuelos.ver'], ['aereo.bookings', 'Bookings', 'aereo.bookings.ver'], ['aereo.guias', 'Guías (AWB)', 'aereo.guias.ver'], ['aereo.recepciones', 'Recepciones', 'aereo.recepciones.ver']],
         'Maestros' => [['clientes', 'Clientes', 'maestros.clientes.ver'], ['aerolineas', 'Aerolíneas', 'maestros.aerolineas.ver'], ['aeropuertos', 'Aeropuertos', 'maestros.aeropuertos.ver']],
-        'Administración' => [['usuarios', 'Usuarios', 'administracion.usuarios.ver'], ['roles', 'Roles', 'administracion.roles.ver'], ['auditoria', 'Auditoría', 'administracion.auditoria.ver']],
+        'Administración' => [['usuarios', 'Usuarios', 'administracion.usuarios.ver'], ['roles', 'Roles', 'administracion.roles.ver'], ['estados', 'Estados', 'administracion.estados.ver'], ['auditoria', 'Auditoría', 'administracion.auditoria.ver']],
     ];
 @endphp
 @auth

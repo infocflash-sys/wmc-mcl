@@ -28,15 +28,15 @@ class DeclaradorEstados
         foreach ($estados as $codigo => $nombre) {
             Estado::firstOrCreate(
                 ['entidad' => $entidad, 'codigo' => $codigo],
-                ['nombre' => $nombre, 'es_final' => in_array($codigo, $finales, true)],
+                ['nombre' => $nombre, 'es_final' => in_array($codigo, $finales, true), 'es_sistema' => true],
             );
         }
 
         foreach ($transiciones as [$desde, $hacia]) {
-            DB::table('estado_transiciones')->updateOrInsert(
-                ['estado_origen_id' => Estado::idDe($entidad, $desde), 'estado_destino_id' => Estado::idDe($entidad, $hacia)],
-                ['entidad' => $entidad, 'requiere_motivo' => $requiereMotivo, 'created_at' => now(), 'updated_at' => now()],
-            );
+            DB::table('estado_transiciones')->insertOrIgnore([
+                'estado_origen_id' => Estado::idDe($entidad, $desde), 'estado_destino_id' => Estado::idDe($entidad, $hacia),
+                'entidad' => $entidad, 'requiere_motivo' => $requiereMotivo, 'created_at' => now(), 'updated_at' => now(),
+            ]);
         }
     }
 }

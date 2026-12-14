@@ -68,6 +68,16 @@ Route::middleware('auth')->group(function () {
         ->middleware('permiso:administracion.roles.asignar_permisos')->name('roles.permisos');
     Route::post('/administracion/roles/{rol}/estado', [RolController::class, 'cambiarEstado'])
         ->middleware('permiso:administracion.roles.cambiar_estado')->name('roles.estado');
+    // Administracion: estados y maquina de estados (sin borrado: se desactiva)
+    $E = \App\Modulos\Administracion\Http\Controllers\EstadoController::class;
+    Route::get('/administracion/estados', [$E, 'index'])->middleware('permiso:administracion.estados.ver')->name('estados.index');
+    Route::get('/administracion/estados/{entidad}', [$E, 'show'])->where('entidad', '[a-z_]+')->middleware('permiso:administracion.estados.ver')->name('estados.show');
+    Route::post('/administracion/estados/{entidad}', [$E, 'store'])->where('entidad', '[a-z_]+')->middleware('permiso:administracion.estados.crear')->name('estados.store');
+    Route::put('/administracion/estados/{entidad}/{estado}', [$E, 'update'])->where('entidad', '[a-z_]+')->whereNumber('estado')->middleware('permiso:administracion.estados.modificar')->name('estados.update');
+    Route::post('/administracion/estados/{entidad}/{estado}/activo', [$E, 'cambiarActivo'])->where('entidad', '[a-z_]+')->whereNumber('estado')->middleware('permiso:administracion.estados.modificar')->name('estados.activo');
+    Route::post('/administracion/estados/{entidad}/transiciones', [$E, 'crearTransicion'])->where('entidad', '[a-z_]+')->middleware('permiso:administracion.estados.transiciones')->name('estados.transiciones.store');
+    Route::post('/administracion/estados/{entidad}/transiciones/{transicion}', [$E, 'cambiarTransicion'])->where('entidad', '[a-z_]+')->whereNumber('transicion')->middleware('permiso:administracion.estados.transiciones')->name('estados.transiciones.update');
+
     Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
         ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
 });

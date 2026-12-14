@@ -31,7 +31,8 @@ BEGIN
                 SELECT 1 FROM estado_transiciones
                 WHERE entidad = '{$entidad}'
                   AND estado_origen_id = OLD.estado_id
-                  AND estado_destino_id = NEW.estado_id) THEN
+                  AND estado_destino_id = NEW.estado_id
+                  AND activa = 1) THEN
             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Transicion de estado no permitida';
         END IF;
     END IF;

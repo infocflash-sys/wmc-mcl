@@ -27,7 +27,7 @@ class EstadosSeeder extends Seeder
             foreach ($lista as $codigo => [$nombre, $final]) {
                 Estado::firstOrCreate(
                     ['entidad' => $entidad, 'codigo' => $codigo],
-                    ['nombre' => $nombre, 'es_final' => $final],
+                    ['nombre' => $nombre, 'es_final' => $final, 'es_sistema' => true],
                 );
             }
         }

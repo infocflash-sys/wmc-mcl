@@ -28,6 +28,7 @@ class Transiciones
         $regla = (clone $declaradas)
             ->where('estado_origen_id', $origenId)
             ->where('estado_destino_id', $destinoId)
+            ->where('activa', true)
             ->first();
 
         if (! $regla) {

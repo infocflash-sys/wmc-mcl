@@ -43,6 +43,10 @@ class AccesoSeeder extends Seeder
             'administracion.roles.modificar' => 'Modificar nombre y descripcion de roles',
             'administracion.roles.asignar_permisos' => 'Asignar y quitar permisos a los roles',
             'administracion.roles.cambiar_estado' => 'Activar / desactivar roles',
+            'administracion.estados.ver' => 'Ver estados y transiciones',
+            'administracion.estados.crear' => 'Crear estados',
+            'administracion.estados.modificar' => 'Modificar y activar/desactivar estados',
+            'administracion.estados.transiciones' => 'Administrar las transiciones permitidas entre estados',
             'administracion.auditoria.ver' => 'Consultar la auditoria de movimientos',
         ];
         foreach ($permisos as $codigo => $nombre) {
