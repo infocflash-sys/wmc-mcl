@@ -23,7 +23,7 @@ Route::post('/logout', [AutenticacionController::class, 'salir'])->middleware('a
 
 // --- Zona autenticada ---
 Route::middleware('auth')->group(function () {
-    Route::view('/', 'panel')->name('panel');
+    Route::get('/', \App\Nucleo\Http\PanelController::class)->name('panel');
 
     // Administracion: usuarios
     Route::get('/administracion/usuarios', [UsuarioController::class, 'index'])
@@ -48,3 +48,4 @@ Route::middleware('auth')->group(function () {
 
 // --- Modulos (cada uno en su archivo de rutas, dentro de la zona autenticada) ---
 Route::middleware('auth')->group(base_path('routes/maestros.php'));
+Route::middleware('auth')->group(base_path('routes/aereo.php'));

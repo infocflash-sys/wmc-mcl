@@ -5,6 +5,7 @@ namespace App\Modulos\Aereo\Modelos;
 use App\Nucleo\Concerns\Auditable;
 use App\Nucleo\Concerns\SinBorrado;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
+use App\Nucleo\Estados\Estado;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -30,6 +31,19 @@ class Bulto extends Model
             $recepcion = Recepcion::find($bulto->recepcion_id);
             if ($recepcion && ! $recepcion->admiteBultos()) {
                 throw new OperacionNoPermitida('La recepcion ya no admite bultos (esta completa, forzada o cancelada).');
+            }
+            if ($recepcion) {
+                $guia = $recepcion->guia;
+                $delaGuia = fn () => Bulto::whereHas('recepcion', fn ($q) => $q->where('guia_id', $guia->id))
+                    ->where('estado_id', Estado::idDe('bulto', 'recibido'));
+
+                // CORRIGE: la referencia aceptaba mas bultos que las piezas declaradas y numeros de pieza repetidos.
+                if ($guia->piezas_declaradas > 0 && $delaGuia()->count() >= $guia->piezas_declaradas) {
+                    throw new OperacionNoPermitida("La guia ya tiene recibidas las {$guia->piezas_declaradas} piezas declaradas: corrija las piezas declaradas o anule un bulto.");
+                }
+                if ($delaGuia()->where('numero_pieza', $bulto->numero_pieza)->exists()) {
+                    throw new OperacionNoPermitida("La pieza {$bulto->numero_pieza} ya fue recibida para esta guia.");
+                }
             }
         });
 

@@ -83,10 +83,12 @@ class AereoSeeder extends Seeder
             $permisos["aereo.$recurso.modificar"] = "Modificar $nombre";
             $permisos["aereo.$recurso.cambiar_estado"] = "Cambiar el estado de $nombre (cerrar, despachar, anular, cancelar)";
         }
+        // Control propio contra pesos cobrables absurdos (defecto #6 de la referencia): solo el administrador.
+        $permisos['aereo.guias.aprobar_cobrable'] = 'Aprobar un peso cobrable muy superior al bruto';
         RegistradorPermisos::registrar('aereo', 'Carga aérea', 'activo', $permisos);
 
         // Gerente: solo consulta. Operador: opera todo menos cancelar/cerrar vuelos (eso queda para el administrador).
         RegistradorPermisos::conceder('gerente', array_filter(array_keys($permisos), fn ($c) => str_ends_with($c, '.ver')));
-        RegistradorPermisos::conceder('operador', array_filter(array_keys($permisos), fn ($c) => ! str_starts_with($c, 'aereo.vuelos.') || str_ends_with($c, '.ver')));
+        RegistradorPermisos::conceder('operador', array_filter(array_keys($permisos), fn ($c) => $c !== 'aereo.guias.aprobar_cobrable' && (! str_starts_with($c, 'aereo.vuelos.') || str_ends_with($c, '.ver'))));
     }
 }

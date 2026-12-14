@@ -16,6 +16,14 @@ trait Auditable
     /** Motivo del proximo cambio de estado; lo fija `cambiarEstado()` y se consume al auditar. */
     protected ?string $motivoAuditoria = null;
 
+    /** Fija el motivo que se anotara en la auditoria del proximo guardado (ej. aprobaciones desde pantalla). */
+    public function conMotivoAuditoria(?string $motivo): static
+    {
+        $this->motivoAuditoria = $motivo;
+
+        return $this;
+    }
+
     public static function bootAuditable(): void
     {
         // Alta de un elemento.

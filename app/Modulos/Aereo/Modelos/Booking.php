@@ -6,7 +6,9 @@ use App\Modulos\Maestros\Modelos\Cliente;
 use App\Nucleo\Concerns\Auditable;
 use App\Nucleo\Concerns\SinBorrado;
 use App\Nucleo\Estados\Estado;
+use App\Nucleo\Excepciones\OperacionNoPermitida;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -25,6 +27,43 @@ class Booking extends Model
     protected string $entidadEstados = 'booking';
 
     protected $fillable = ['vuelo_id', 'cliente_id', 'tipo_booking_id', 'referencia', 'observaciones', 'estado_id'];
+
+    protected static function booted(): void
+    {
+        // CORRIGE: la referencia permitia crear bookings sobre vuelos ya cerrados o cancelados.
+        static::creating(function (Booking $booking) {
+            $vuelo = Vuelo::find($booking->vuelo_id);
+            if ($vuelo && ! $vuelo->admiteBookings()) {
+                throw new OperacionNoPermitida('El vuelo esta cerrado o cancelado: no admite nuevos bookings.');
+            }
+        });
+    }
+
+    /** true si todavia se pueden agregar o recibir guias (no esta cancelado ni despachado). */
+    public function admiteGuias(): bool
+    {
+        return $this->estaEn('solicitado') || $this->estaEn('documentado') || $this->estaEn('en_proceso');
+    }
+
+    /**
+     * Cancela el booking y, en cascada, sus guias no despachadas (con el mismo motivo).
+     * CORRIGE: cancelar dejaba guias activas huerfanas. Si alguna guia ya se despacho, no se puede cancelar.
+     *
+     * @throws OperacionNoPermitida
+     */
+    public function cancelar(string $motivo): void
+    {
+        if ($this->guias()->where('estado_id', Estado::idDe('guia', 'despachada'))->exists()) {
+            throw new OperacionNoPermitida('No se puede cancelar el booking: tiene guias ya despachadas (deshaga el despacho primero).');
+        }
+
+        DB::transaction(function () use ($motivo) {
+            foreach ($this->guias()->where('estado_id', '!=', Estado::idDe('guia', 'cancelada'))->get() as $guia) {
+                $guia->cambiarEstado('cancelada', 'Booking cancelado: ' . $motivo);
+            }
+            $this->cambiarEstado('cancelado', $motivo);
+        });
+    }
 
     public function vuelo(): BelongsTo
     {

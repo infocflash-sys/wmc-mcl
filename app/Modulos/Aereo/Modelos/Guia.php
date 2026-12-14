@@ -51,6 +51,14 @@ class Guia extends Model
     {
         // Regla de calidad de datos: el peso cobrable no puede superar muchas veces al bruto sin aprobacion
         // (en la referencia una guia figuraba con 276.466 kg cobrables contra 2.885 reales).
+        // CORRIGE: la referencia aceptaba guias nuevas en bookings cancelados o ya despachados.
+        static::creating(function (Guia $guia) {
+            $booking = Booking::find($guia->booking_id);
+            if ($booking && ! $booking->admiteGuias()) {
+                throw new OperacionNoPermitida('El booking esta cancelado o despachado: no admite nuevas guias.');
+            }
+        });
+
         static::saving(function (Guia $guia) {
             $bruto = (float) $guia->peso_bruto_kg;
             $cobrable = (float) $guia->peso_cobrable_kg;

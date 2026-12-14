@@ -6,7 +6,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 | Fase | Contenido | Estado |
 |---|---|---|
 | **0 — Fundación** | Laravel 13 + MariaDB 11.4 en Docker, usuarios, login (límite de intentos), roles y permisos por módulo, catálogo de estados, auditoría inmutable, protección "nunca se borra" a nivel de base. | **Hecha (2026-12-14)**, 26 pruebas OK |
-| **1 — Maestros + Aéreo núcleo** | Transiciones de estado definidas en datos (`estado_transiciones`) + historial de estados. Maestros: clientes, aerolíneas, aeropuertos. Aéreo: vuelos, bookings, guías (AWB, 2 tramos), recepción documental/física, bultos. Estados explícitos (§3 del documento de circuito). | En curso: **hecho** máquina de estados + historial y Maestros (clientes, aerolíneas, aeropuertos; 33 pruebas OK); **hecho** Aéreo núcleo en el modelo y las reglas (vuelos, bookings, guías, recepciones, bultos; 48 pruebas OK); **sigue** las pantallas del Aéreo |
+| **1 — Maestros + Aéreo núcleo** | Transiciones de estado definidas en datos (`estado_transiciones`) + historial de estados. Maestros: clientes, aerolíneas, aeropuertos. Aéreo: vuelos, bookings, guías (AWB, 2 tramos), recepción documental/física, bultos. Estados explícitos (§3 del documento de circuito). | En curso: **hecho** máquina de estados + historial y Maestros (clientes, aerolíneas, aeropuertos; 33 pruebas OK); **hecho** Aéreo núcleo en el modelo y las reglas (vuelos, bookings, guías, recepciones, bultos; 48 pruebas OK); **hecho** front completo del Aéreo (panel con KPIs y alertas, vuelos, bookings, guías, recepciones y bultos con acciones de estado y motivo, historial, permisos; 58 pruebas OK); **sigue** Fase 2 facturación |
 | **2 — Facturación** | Tarifario versionado por cliente, cargos automáticos al cerrar el vuelo (unicidad `unidad+concepto+versión`), facturas por vuelo+cliente, notas de crédito, recibos e imputaciones (cobranza), tablero de pendientes. | Pendiente |
 | **3 — Operación aérea** | ULD (cierre obligatorio), screening y K9 con cola de resolución, holds con SLA, DO y tracking del camión (6 hitos con GPS/foto). | Pendiente |
 | **4 — Almacén** | Recibos de almacén (WR), despachos en contenedor, servicios de bodega, un solo pipeline cargo→factura. | Pendiente |
@@ -37,4 +37,4 @@ Significado de `flight_status` vacío y `hold=pending`; si `dispatched` del vuel
 - **#13 Banderas mezcladas** → estados en catálogo, un solo campo de estado por entidad.
 - **#18 Zona horaria** → fechas UTC y zona horaria declarada por aeropuerto.
 - Además: CHECK en base (origen≠destino, corte≤salida, AWB de 11 dígitos, pesos ≥ 0) y cierre forzado de recepción con motivo.
-Pendientes de este módulo: pantallas, armado en ULD obligatorio para despachar (Fase 3), holds, screening, DO/tracking.
+Pendientes de este módulo: armado en ULD obligatorio para despachar (Fase 3), holds, screening, DO/tracking.

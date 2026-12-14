@@ -38,6 +38,36 @@ class Vuelo extends Model
         return ['salida_programada' => 'datetime', 'corte_documentos' => 'datetime', 'compartido' => 'boolean'];
     }
 
+    /** true si el vuelo admite operacion (despachos): abierto, en proceso o reabierto. */
+    public function estaOperativo(): bool
+    {
+        return $this->estaEn('abierto') || $this->estaEn('en_proceso') || $this->estaEn('reabierto');
+    }
+
+    /** true si todavia se pueden cargar bookings (el borrador incluido: se va armando antes de abrir). */
+    public function admiteBookings(): bool
+    {
+        return $this->estaEn('borrador') || $this->estaOperativo();
+    }
+
+    /** Salida programada en la hora LOCAL del aeropuerto de origen (en la base siempre es UTC). */
+    public function salidaLocal(): ?\Illuminate\Support\Carbon
+    {
+        return $this->salida_programada?->copy()->setTimezone($this->origen?->zona_horaria ?: 'UTC');
+    }
+
+    /** Corte de documentos en hora local del aeropuerto de origen. */
+    public function corteLocal(): ?\Illuminate\Support\Carbon
+    {
+        return $this->corte_documentos?->copy()->setTimezone($this->origen?->zona_horaria ?: 'UTC');
+    }
+
+    /** true si el corte de documentos ya paso y el vuelo todavia admite bookings (alerta del panel). */
+    public function corteVencido(): bool
+    {
+        return $this->corte_documentos !== null && $this->corte_documentos->isPast() && $this->admiteBookings();
+    }
+
     public function aerolinea(): BelongsTo
     {
         return $this->belongsTo(Aerolinea::class, 'aerolinea_id');
