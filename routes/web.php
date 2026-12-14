@@ -53,9 +53,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/administracion/usuarios/{usuario}/resetear-clave', [UsuarioController::class, 'resetearClave'])
         ->middleware('permiso:administracion.usuarios.resetear_clave')->name('usuarios.resetear_clave');
 
-    // Administracion: roles (consulta) y auditoria (consulta)
+    // Administracion: roles (ABM sin borrado) y auditoria (consulta)
     Route::get('/administracion/roles', [RolController::class, 'index'])
         ->middleware('permiso:administracion.roles.ver')->name('roles.index');
+    Route::get('/administracion/roles/nuevo', [RolController::class, 'create'])
+        ->middleware('permiso:administracion.roles.crear')->name('roles.create');
+    Route::post('/administracion/roles', [RolController::class, 'store'])
+        ->middleware('permiso:administracion.roles.crear')->name('roles.store');
+    Route::get('/administracion/roles/{rol}/editar', [RolController::class, 'edit'])
+        ->middleware('permiso:administracion.roles.ver')->name('roles.edit');
+    Route::put('/administracion/roles/{rol}', [RolController::class, 'update'])
+        ->middleware('permiso:administracion.roles.modificar')->name('roles.update');
+    Route::post('/administracion/roles/{rol}/permisos', [RolController::class, 'permisos'])
+        ->middleware('permiso:administracion.roles.asignar_permisos')->name('roles.permisos');
+    Route::post('/administracion/roles/{rol}/estado', [RolController::class, 'cambiarEstado'])
+        ->middleware('permiso:administracion.roles.cambiar_estado')->name('roles.estado');
     Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
         ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
 });

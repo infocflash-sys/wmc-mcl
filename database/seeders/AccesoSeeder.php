@@ -39,6 +39,10 @@ class AccesoSeeder extends Seeder
             'administracion.usuarios.resetear_clave' => 'Resetear la clave de otros usuarios (genera una clave temporal)',
             'administracion.usuarios.asignar_roles' => 'Asignar y quitar roles a usuarios',
             'administracion.roles.ver' => 'Ver roles y permisos',
+            'administracion.roles.crear' => 'Crear roles',
+            'administracion.roles.modificar' => 'Modificar nombre y descripcion de roles',
+            'administracion.roles.asignar_permisos' => 'Asignar y quitar permisos a los roles',
+            'administracion.roles.cambiar_estado' => 'Activar / desactivar roles',
             'administracion.auditoria.ver' => 'Consultar la auditoria de movimientos',
         ];
         foreach ($permisos as $codigo => $nombre) {

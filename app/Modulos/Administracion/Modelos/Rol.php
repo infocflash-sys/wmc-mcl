@@ -21,6 +21,14 @@ class Rol extends Model
     protected string $entidadEstados = 'rol';
     protected $fillable = ['codigo', 'nombre', 'descripcion', 'estado_id'];
 
+    /** Roles del sistema: no se desactivan ni se les quitan permisos (garantizan que siempre haya quien administre). */
+    public const PROTEGIDOS = ['administrador'];
+
+    public function esProtegido(): bool
+    {
+        return in_array($this->codigo, self::PROTEGIDOS, true);
+    }
+
     /** Todas las asignaciones de permisos (activas e inactivas); `estado_id` del pivote dice cual vale. */
     public function permisos(): BelongsToMany
     {
