@@ -14,6 +14,7 @@
         </div>
     </div>
 
+    @include('componentes.autoria', ['modelo' => $vuelo])
     @include('componentes.acciones', ['modelo' => $vuelo, 'ruta' => 'aereo.vuelos.accion'])
 
     @if($sinDespachar->isNotEmpty() && ! $vuelo->estaEn('cerrado') && ! $vuelo->estaEn('cancelado'))

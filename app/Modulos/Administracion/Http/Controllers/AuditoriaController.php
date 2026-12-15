@@ -24,7 +24,7 @@ class AuditoriaController extends Controller
 
         $consulta = RegistroAuditoria::query()
             ->leftJoin('usuarios', 'usuarios.id', '=', 'auditoria_movimientos.usuario_id')
-            ->select('auditoria_movimientos.*', 'usuarios.email as usuario_email')
+            ->select('auditoria_movimientos.*', 'usuarios.email as usuario_email', 'usuarios.nombre as usuario_nombre')
             ->orderByDesc('auditoria_movimientos.id');
 
         if (! empty($filtros['evento'])) {
@@ -46,6 +46,7 @@ class AuditoriaController extends Controller
         return view('auditoria.index', [
             'registros' => $consulta->paginate(50)->withQueryString(),
             'filtros' => $filtros,
+            'eventos' => RegistroAuditoria::query()->select('evento')->distinct()->orderBy('evento')->pluck('evento'),
         ]);
     }
 }

@@ -36,13 +36,59 @@
                 @endforeach
             @endif
         @endforeach
-        <div class="pie">
-            <div class="usuario">{{ auth()->user()->nombre }}</div>
-            <a href="{{ route('cuenta.clave') }}" class="enlace-pie">Cambiar mi clave</a>
-            <form method="POST" action="{{ route('logout') }}">@csrf <button type="submit">@include('componentes.icono', ['n' => 'salir']) Salir</button></form>
-        </div>
     </aside>
     <div class="contenido">
+        {{-- Barra superior: menu del usuario conectado (sin JavaScript: es un <details>; wms.js solo lo cierra al hacer clic afuera). --}}
+        <header class="barra-sup">
+            @php $yo = auth()->user(); $misRoles = $yo->roles()->wherePivot('estado_id', \App\Nucleo\Estados\Estado::idDe('asignacion', 'activo'))->pluck('roles.nombre')->implode(', '); @endphp
+            {{-- Buscador del menu: filtra, por coincidencia de caracteres, solo lo que el usuario tiene permiso de ver. Funciona con wms.js; sin JS el menu lateral sigue ahi. --}}
+            @php
+                $palabras = [
+                    'aereo.vuelos' => 'vuelo vuelos aviones salida corte', 'aereo.bookings' => 'booking reserva reservas', 'aereo.guias' => 'guia guias awb mawb hawb',
+                    'aereo.recepciones' => 'recepcion bultos piezas carga fisica', 'clientes' => 'cliente empresas contactos direcciones', 'aerolineas' => 'aerolinea prefijo iata',
+                    'aeropuertos' => 'aeropuerto iata zona horaria', 'parametros' => 'configuracion ajustes limites', 'numeraciones' => 'numeros correlativos facturas recibos',
+                    'tipos_booking' => 'tipo booking catalogo', 'tipos_carga' => 'tipo carga catalogo bup loose', 'usuarios' => 'usuario cuentas claves accesos',
+                    'roles' => 'rol permisos privilegios', 'estados' => 'estado circuito transiciones flujo', 'puntos_no_retorno' => 'correccion bloqueo corregir limite',
+                    'auditoria' => 'bitacora historial movimientos registro log',
+                ];
+                $buscables = [['Panel', 'Inicio', route('panel'), 'panel', 'inicio tablero indicadores graficos']];
+                foreach ($grupos as $tituloGrupo => $entradasGrupo) {
+                    foreach ($entradasGrupo as [$rutaB, $etiquetaB, $permisoB, $iconoB]) {
+                        if ($yo->tienePermiso($permisoB)) { $buscables[] = [$etiquetaB, $tituloGrupo, route($rutaB . '.index'), $iconoB, $palabras[$rutaB] ?? '']; }
+                    }
+                }
+                $buscables[] = ['Cambiar mi clave', 'Mi cuenta', route('cuenta.clave'), 'llave', 'password contrasena seguridad'];
+            @endphp
+            <div class="buscador" id="buscador-menu" role="search">
+                <label class="solo-lectores" for="q-menu">Buscar en el menú</label>
+                <span class="lupa">@include('componentes.icono', ['n' => 'lupa'])</span>
+                <input id="q-menu" type="search" placeholder="Buscar en el menú…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="res-menu" aria-autocomplete="list">
+                <kbd class="atajo" aria-hidden="true">/</kbd>
+                <ul class="resultados" id="res-menu" role="listbox" hidden></ul>
+                <ul class="datos-buscador" hidden>
+                    @foreach($buscables as [$bEtiqueta, $bGrupo, $bUrl, $bIcono, $bPalabras])
+                        <li data-etiqueta="{{ $bEtiqueta }}" data-grupo="{{ $bGrupo }}" data-palabras="{{ $bPalabras }}"><a href="{{ $bUrl }}">@include('componentes.icono', ['n' => $bIcono])</a></li>
+                    @endforeach
+                </ul>
+            </div>
+            <details class="usuario-menu">
+                <summary aria-label="Menú del usuario">
+                    <span class="avatar">@include('componentes.icono', ['n' => 'persona'])</span>
+                    <span class="nombre">{{ $yo->nombre }}</span>
+                    <svg class="flecha" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <div class="panel-usuario">
+                    <div class="quien">
+                        <strong>{{ $yo->nombre }}</strong>
+                        <span class="suave">{{ $yo->email }}</span>
+                        @if($yo->cliente_id)<span class="etiqueta en_proceso" style="align-self:flex-start; margin-top:4px">{{ $yo->cliente->nombre }}</span>@endif
+                        <small class="suave">{{ $misRoles ?: 'Sin roles' }}</small>
+                    </div>
+                    <a href="{{ route('cuenta.clave') }}">@include('componentes.icono', ['n' => 'llave'])<span>Cambiar mi clave</span></a>
+                    <form method="POST" action="{{ route('logout') }}">@csrf <button type="submit" class="salir">@include('componentes.icono', ['n' => 'salir'])<span>Cerrar sesión</span></button></form>
+                </div>
+            </details>
+        </header>
         <main>
 @else
     <main class="centrado">

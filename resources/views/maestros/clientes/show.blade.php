@@ -20,6 +20,7 @@
         </div>
     </div>
 
+    @include('componentes.autoria', ['modelo' => $cliente])
     {{-- Contactos --}}
     <div class="tarjeta tabla-wrap">
         <h2>Contactos</h2>

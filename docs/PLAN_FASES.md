@@ -60,3 +60,12 @@ Entran antes de Operación aérea: (1) **Documentos con versiones** por guía/vu
 
 ### Marítimo — decisión (2026-12-16)
 El usuario aclaró que **marítimo es otro módulo, separado en otras tablas pero relacionadas**. Se modela como el aéreo: prefijo `maritimo_` (embarques, contenedores, conocimientos/BL, navieras, puertos, viajes), `cliente_id` hacia el maestro único `clientes`, mismos estados/auditoría/no-borrado, aislamiento por cliente (`LimitadoPorCliente`) y documentos compartidos. Maqueta visual: `public/maqueta-maritimo.html`; galería de renders: `public/render-front.html`. Las reglas y estados del circuito marítimo los define el usuario (la referencia no tiene datos marítimos).
+
+## OBJETIVO RECTOR (aclarado por el usuario, 2026-12-17): replicar el 100 % de la información de Firebase
+La estructura difiere a propósito (documental → relacional), pero **toda la información de la referencia debe quedar en MariaDB**. Esto define una fase propia, **"Migración de datos"**, con este método y criterio de éxito:
+- **Doble aterrizaje:** (a) cada documento de Firebase se guarda íntegro (JSON + huella SHA-256 + colección + id) en una tabla de origen `migracion_documentos`; (b) un transformador lo reparte en las tablas relacionales. Así nada se pierde aunque un campo aún no tenga columna.
+- **Mapa campo por campo** de las 173 colecciones (hoy 5 con mapa: `wms/relevamiento/equivalencia.mjs`; 20,8 % de los conceptos de esas 5 cubiertos).
+- **Conciliación por colección:** mismos totales de documentos y mismas sumas/conteos de control (importes, pesos, estados); informe firmado por corrida. Meta: 100 %.
+- **Idempotente y re-ejecutable** (id de origen guardado en cada fila: `origen_id`), con corrida de ensayo antes de la definitiva.
+- **Requiere autorización del usuario antes de hacerse:** (1) bajar completas las colecciones hoy en muestra (≈ US$ 0,15); (2) migrar datos de personal/salarios (`hp_*`) y choferes con cifrado y permisos propios; (3) `_api_keys`: no se copian las claves, se regeneran; (4) reglas y datos de **marítimo**, que en Firebase no existen.
+- Orden: maestros (clientes unificando los 5 orígenes) → aéreo operativo → documentos y archivos → facturación y cobranza → almacén y bodega → resto.

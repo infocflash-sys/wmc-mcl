@@ -26,6 +26,19 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('panel'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Todo acceso denegado (403) queda en la auditoria con quien, que ruta y que permiso faltaba. Nunca debe romper la respuesta.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, Request $peticion) {
+            if ($e->getStatusCode() === 403) {
+                try {
+                    \App\Nucleo\Auditoria\ServicioAuditoria::registrar('acceso_denegado', 'seguridad', null, null, [
+                        'metodo' => $peticion->method(), 'ruta' => $peticion->path(), 'permiso_requerido' => $peticion->attributes->get('permiso_requerido'),
+                    ]);
+                } catch (\Throwable) {
+                }
+            }
+
+            return null;   // sigue el manejo normal de la respuesta
+        });
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

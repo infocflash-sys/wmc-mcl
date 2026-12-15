@@ -14,6 +14,7 @@
         </div>
     </div>
 
+    @include('componentes.autoria', ['modelo' => $booking])
     @include('componentes.acciones', ['modelo' => $booking, 'ruta' => 'aereo.bookings.accion'])
     {{-- Herramientas de contingencia y trazabilidad, en una sola fila (solo a quien tiene el permiso) --}}
     <div class="acciones" style="margin-top:10px">

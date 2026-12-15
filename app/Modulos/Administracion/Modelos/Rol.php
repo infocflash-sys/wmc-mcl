@@ -61,9 +61,9 @@ class Rol extends Model
             if ($codigoEstado === 'inactivo') {
                 return; // nunca tuvo ese permiso: no se crea una fila "quitada" sin sentido
             }
-            $this->permisos()->attach($permiso->id, ['estado_id' => $nuevo]);
+            $this->permisos()->attach($permiso->id, ['estado_id' => $nuevo, 'creado_por_id' => \Illuminate\Support\Facades\Auth::id(), 'actualizado_por_id' => \Illuminate\Support\Facades\Auth::id()]);
         } elseif ((int) $actual !== $nuevo) {
-            $this->permisos()->updateExistingPivot($permiso->id, ['estado_id' => $nuevo]);
+            $this->permisos()->updateExistingPivot($permiso->id, ['estado_id' => $nuevo, 'actualizado_por_id' => \Illuminate\Support\Facades\Auth::id()]);
         } else {
             return; // ya estaba asi: nada que registrar
         }

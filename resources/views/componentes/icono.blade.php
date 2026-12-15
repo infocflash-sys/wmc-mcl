@@ -24,6 +24,9 @@
         'auditoria' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'alerta' => '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
         'rayo' => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+        'persona' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+        'llave' => '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+        'lupa' => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
         'salir' => '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
     ];
 @endphp

@@ -7,6 +7,7 @@ use App\Nucleo\Auditoria\ServicioAuditoria;
 use App\Nucleo\Estados\Estado;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -57,10 +58,11 @@ class EstadoController extends Controller
         if (Estado::where('entidad', $entidad)->where('codigo', $datos['codigo'])->exists()) {
             return back()->withErrors(['codigo' => 'Ya existe un estado con ese código en esta entidad.'])->withInput();
         }
-        $estado = Estado::create([
+        $estado = new Estado([
             'entidad' => $entidad, 'codigo' => $datos['codigo'], 'nombre' => $datos['nombre'], 'descripcion' => $datos['descripcion'] ?? null,
             'es_final' => $peticion->boolean('es_final'), 'es_sistema' => false, 'activo' => true,
         ]);
+        $estado->forceFill(['creado_por_id' => Auth::id(), 'actualizado_por_id' => Auth::id()])->save();   // quien lo creo
         ServicioAuditoria::registrar('estado_creado', 'estados', $estado->id, null, $estado->only(['entidad', 'codigo', 'nombre', 'es_final']));
 
         return back()->with('ok', 'Estado creado. Para usarlo, agréguele transiciones.');
@@ -79,6 +81,7 @@ class EstadoController extends Controller
             }
             $e->es_final = $peticion->boolean('es_final');
         }
+        $e->actualizado_por_id = Auth::id();
         $e->save();
         ServicioAuditoria::registrar('estado_modificado', 'estados', $e->id, $antes, $e->only(['nombre', 'descripcion', 'es_final']));
 
@@ -104,6 +107,7 @@ class EstadoController extends Controller
             }
         }
         $e->activo = $activo;
+        $e->actualizado_por_id = Auth::id();
         $e->save();
         ServicioAuditoria::registrar($activo ? 'estado_activado' : 'estado_desactivado', 'estados', $e->id, null, ['codigo' => $e->codigo], $datos['motivo']);
 
@@ -130,11 +134,12 @@ class EstadoController extends Controller
         $existente = DB::table('estado_transiciones')->where('estado_origen_id', $origen->id)->where('estado_destino_id', $destino->id)->first();
         $motivo = $peticion->boolean('requiere_motivo');
         if ($existente) {
-            DB::table('estado_transiciones')->where('id', $existente->id)->update(['activa' => true, 'requiere_motivo' => $motivo, 'updated_at' => now()]);
+            DB::table('estado_transiciones')->where('id', $existente->id)->update(['activa' => true, 'requiere_motivo' => $motivo, 'updated_at' => now(), 'actualizado_por_id' => Auth::id()]);
             $id = $existente->id;
         } else {
             $id = DB::table('estado_transiciones')->insertGetId(['entidad' => $entidad, 'estado_origen_id' => $origen->id, 'estado_destino_id' => $destino->id,
-                'requiere_motivo' => $motivo, 'activa' => true, 'created_at' => now(), 'updated_at' => now()]);
+                'requiere_motivo' => $motivo, 'activa' => true, 'created_at' => now(), 'updated_at' => now(),
+                'creado_por_id' => Auth::id(), 'actualizado_por_id' => Auth::id()]);
         }
         ServicioAuditoria::registrar('transicion_habilitada', 'estado_transiciones', $id, null, ['entidad' => $entidad, 'de' => $origen->codigo, 'a' => $destino->codigo, 'requiere_motivo' => $motivo]);
 
@@ -162,7 +167,7 @@ class EstadoController extends Controller
             'activar' => ['activa' => true], 'desactivar' => ['activa' => false],
             'motivo_si' => ['requiere_motivo' => true], 'motivo_no' => ['requiere_motivo' => false],
         };
-        DB::table('estado_transiciones')->where('id', $t->id)->update($cambio + ['updated_at' => now()]);
+        DB::table('estado_transiciones')->where('id', $t->id)->update($cambio + ['updated_at' => now(), 'actualizado_por_id' => Auth::id()]);
         ServicioAuditoria::registrar('transicion_' . $datos['accion'], 'estado_transiciones', $t->id, ['activa' => (bool) $t->activa, 'requiere_motivo' => (bool) $t->requiere_motivo], $cambio, $datos['motivo']);
 
         return back()->with('ok', 'Transición actualizada.');

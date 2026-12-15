@@ -15,6 +15,7 @@
         </div>
     </div>
 
+    @include('componentes.autoria', ['modelo' => $guia])
     @include('componentes.acciones', ['modelo' => $guia, 'ruta' => 'aereo.guias.accion'])
     {{-- Herramientas de contingencia y trazabilidad, en una sola fila (solo a quien tiene el permiso) --}}
     <div class="acciones" style="margin-top:10px">

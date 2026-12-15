@@ -11,6 +11,7 @@
         </div>
     </div>
 
+    @include('componentes.autoria', ['modelo' => $recepcion])
     @include('componentes.acciones', ['modelo' => $recepcion, 'ruta' => 'aereo.recepciones.accion'])
 
     <div class="tarjeta" style="margin-top:16px">

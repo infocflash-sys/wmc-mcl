@@ -114,9 +114,9 @@ class Usuario extends Authenticatable
             if ($codigoEstado === 'inactivo') {
                 return; // nunca tuvo ese rol: no se crea una fila "quitada" sin sentido
             }
-            $this->roles()->attach($rol->id, ['estado_id' => $nuevo]);
+            $this->roles()->attach($rol->id, ['estado_id' => $nuevo, 'creado_por_id' => \Illuminate\Support\Facades\Auth::id(), 'actualizado_por_id' => \Illuminate\Support\Facades\Auth::id()]);
         } elseif ((int) $actual !== $nuevo) {
-            $this->roles()->updateExistingPivot($rol->id, ['estado_id' => $nuevo]);
+            $this->roles()->updateExistingPivot($rol->id, ['estado_id' => $nuevo, 'actualizado_por_id' => \Illuminate\Support\Facades\Auth::id()]);
         } else {
             return; // ya estaba asi: nada que registrar
         }

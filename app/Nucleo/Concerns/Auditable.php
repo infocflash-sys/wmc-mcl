@@ -24,8 +24,50 @@ trait Auditable
         return $this;
     }
 
+    /** Cache por tabla: ¿tiene las columnas de autor? (una consulta por tabla y proceso). */
+    private static array $conColumnasDeAutor = [];
+
+    /** Usuario que dio de alta el registro (null = el sistema). */
+    public function creadoPor(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(\App\Modulos\Administracion\Modelos\Usuario::class, 'creado_por_id');
+    }
+
+    /** Usuario que hizo el ultimo cambio real (null = el sistema). */
+    public function actualizadoPor(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(\App\Modulos\Administracion\Modelos\Usuario::class, 'actualizado_por_id');
+    }
+
+    /**
+     * Completa QUIEN hizo el alta o el cambio en la propia tabla (junto con created_at / updated_at = CUANDO).
+     * En un cambio solo cuenta si se modifico algun campo que la auditoria considera relevante: un ingreso de sesion
+     * (ultimo_acceso_en) o el avance de un contador no figuran como "modificado por".
+     */
+    public function registrarAutor(bool $alta): void
+    {
+        $tabla = $this->getTable();
+        if (! (self::$conColumnasDeAutor[$tabla] ??= \Illuminate\Support\Facades\Schema::hasColumn($tabla, 'creado_por_id'))) {
+            return;
+        }
+        $id = \Illuminate\Support\Facades\Auth::id();
+        if ($alta) {
+            $this->setAttribute('creado_por_id', $id);
+            $this->setAttribute('actualizado_por_id', $id);
+
+            return;
+        }
+        $ignorar = array_merge(['updated_at', 'creado_por_id', 'actualizado_por_id'], $this->auditoriaIgnorar ?? []);
+        if (array_diff_key($this->getDirty(), array_flip($ignorar)) !== []) {
+            $this->setAttribute('actualizado_por_id', $id);
+        }
+    }
+
     public static function bootAuditable(): void
     {
+        static::creating(fn ($modelo) => $modelo->registrarAutor(true));
+        static::updating(fn ($modelo) => $modelo->registrarAutor(false));
+
         // Alta de un elemento.
         static::created(function ($modelo) {
             ServicioAuditoria::registrar(
@@ -39,7 +81,7 @@ trait Auditable
 
         // Cambio de un elemento: guarda solo los campos que cambiaron (antes y despues).
         static::updated(function ($modelo) {
-            $ignorar = array_merge(['updated_at'], $modelo->auditoriaIgnorar ?? []);
+            $ignorar = array_merge(['updated_at', 'actualizado_por_id'], $modelo->auditoriaIgnorar ?? []);
             $cambios = array_diff_key($modelo->getChanges(), array_flip($ignorar));
 
             if ($cambios === []) {
@@ -71,7 +113,7 @@ trait Auditable
                 $datos[$campo] = '[modificado]';
             }
         }
-        unset($datos['recordar_token']);
+        unset($datos['recordar_token'], $datos['creado_por_id'], $datos['actualizado_por_id']);
 
         return $datos;
     }

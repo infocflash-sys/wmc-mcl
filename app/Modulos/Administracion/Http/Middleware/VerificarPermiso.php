@@ -17,7 +17,10 @@ class VerificarPermiso
         $usuario = $peticion->user();
 
         // Sin sesion o sin el permiso => 403 (la ruta de login ya cubre a los anonimos).
-        abort_unless($usuario && $usuario->tienePermiso($permiso), 403, 'No tiene permiso para esta accion.');
+        if (! ($usuario && $usuario->tienePermiso($permiso))) {
+            $peticion->attributes->set('permiso_requerido', $permiso);   // lo lee el registro de accesos denegados (bootstrap/app.php)
+            abort(403, 'No tiene permiso para esta accion.');
+        }
 
         return $siguiente($peticion);
     }
