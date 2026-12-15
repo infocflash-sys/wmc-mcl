@@ -22,6 +22,7 @@ class AereoSeeder extends Seeder
         $this->maquinasDeEstado();
 
         // Catalogos (son datos: se pueden agregar tipos sin tocar el codigo).
+        DeclaradorEstados::declarar('cliente_config_aereo', ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']]);
         foreach (['tipo_booking', 'tipo_carga'] as $entidad) {
             DeclaradorEstados::declarar($entidad, ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']]);
         }
@@ -89,6 +90,8 @@ class AereoSeeder extends Seeder
                 $permisos["aereo.$rec.$acc"] = "$verbo $txt";
             }
         }
+        $permisos['aereo.clientes_config.ver'] = 'Ver la configuracion aerea de los clientes';
+        $permisos['aereo.clientes_config.modificar'] = 'Modificar la configuracion aerea de los clientes';
         $permisos['aereo.guias.aprobar_cobrable'] = 'Aprobar un peso cobrable muy superior al bruto';
         RegistradorPermisos::registrar('aereo', 'Carga aérea', 'activo', $permisos);
 
@@ -97,6 +100,6 @@ class AereoSeeder extends Seeder
         // Los catalogos de configuracion (tipos de booking/carga) los administra el administrador: el operador solo los consulta.
         RegistradorPermisos::conceder('operador', array_filter(array_keys($permisos), fn ($c) => $c !== 'aereo.guias.aprobar_cobrable'
             && (! str_starts_with($c, 'aereo.vuelos.') || str_ends_with($c, '.ver'))
-            && (! str_starts_with($c, 'aereo.tipos_') || str_ends_with($c, '.ver'))));
+            && (! preg_match('/^aereo\.(tipos_|clientes_config)/', $c) || str_ends_with($c, '.ver'))));
     }
 }

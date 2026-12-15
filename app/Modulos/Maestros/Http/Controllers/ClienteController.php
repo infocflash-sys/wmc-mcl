@@ -19,6 +19,7 @@ class ClienteController extends ControladorCatalogo
             'titulo' => 'Clientes',
             'ruta' => 'clientes',
             'permiso' => 'maestros.clientes',
+            'ficha' => true,   // el listado enlaza a la ficha (contactos, direcciones, notas)
             'estados' => ['activo' => 'Activo', 'inactivo' => 'Inactivo'],
             'campos' => [
                 ['campo' => 'codigo', 'etiqueta' => 'Código', 'tipo' => 'text', 'listar' => true, 'mayusculas' => true, 'unico' => true, 'reglas' => ['required', 'string', 'max:30', 'regex:/^[A-Z0-9_\-]+$/']],

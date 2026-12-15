@@ -63,7 +63,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
 th { color: var(--suave); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
 tbody tr:hover { background: #f8fafd; }
-tr.anulado td { color: #98a2b3; text-decoration: line-through; }
+tr.anulado td { color: var(--suave); text-decoration: line-through; }   /* --suave sobre blanco = 4,97:1 (el gris anterior daba 2,58:1) */
 .vacio { text-align: center; color: var(--suave); padding: 28px !important; }
 
 /* ---------- Formularios ---------- */

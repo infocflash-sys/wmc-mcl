@@ -58,3 +58,9 @@ foreach (['tipos_booking' => ['tipos-booking', \App\Modulos\Aereo\Http\Controlle
     Route::put("/aereo/configuracion/$url/{id}", [$controlador, 'update'])->whereNumber('id')->middleware("permiso:$permiso.modificar")->name("$recurso.update");
     Route::post("/aereo/configuracion/$url/{id}/estado", [$controlador, 'cambiarEstado'])->whereNumber('id')->middleware("permiso:$permiso.cambiar_estado")->name("$recurso.estado");
 }
+
+// Configuracion aerea de un cliente (una fila por cliente).
+Route::get('/aereo/clientes/{id}/configuracion', [\App\Modulos\Aereo\Http\Controllers\ClienteConfigAereoController::class, 'edit'])->whereNumber('id')
+    ->middleware('permiso:aereo.clientes_config.ver')->name('aereo.clientes.config');
+Route::put('/aereo/clientes/{id}/configuracion', [\App\Modulos\Aereo\Http\Controllers\ClienteConfigAereoController::class, 'update'])->whereNumber('id')
+    ->middleware('permiso:aereo.clientes_config.modificar')->name('aereo.clientes.config.guardar');

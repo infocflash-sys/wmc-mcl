@@ -17,7 +17,7 @@ class MaestrosSeeder extends Seeder
     public function run(): void
     {
         // Estados y maquina de estados: activo <-> inactivo para los tres catalogos.
-        foreach (['cliente', 'aerolinea', 'aeropuerto'] as $entidad) {
+        foreach (['cliente', 'aerolinea', 'aeropuerto', 'cliente_contacto', 'cliente_direccion'] as $entidad) {
             DeclaradorEstados::declarar($entidad, ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']]);
         }
 
