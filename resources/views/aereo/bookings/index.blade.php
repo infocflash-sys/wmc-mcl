@@ -1,3 +1,4 @@
+{{-- Listado de bookings con filtros (vuelo, cliente, estado) y paginacion. --}}
 @extends('layouts.app')
 @section('titulo', 'Bookings')
 

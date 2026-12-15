@@ -1,3 +1,4 @@
+{{-- Alta y edicion de una guia (AWB) dentro de un booking; valida AWB, piezas y pesos. --}}
 @extends('layouts.app')
 @section('titulo', $guia->exists ? 'Editar guía' : 'Nueva guía')
 

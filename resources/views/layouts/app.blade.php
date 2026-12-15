@@ -1,3 +1,4 @@
+{{-- Plantilla base de todas las pantallas: fondo, menu lateral por permisos, barra superior (buscador y menu de usuario), avisos y scripts. --}}
 <!doctype html>
 <html lang="es">
 <head>
@@ -38,10 +39,10 @@
         @endforeach
     </aside>
     <div class="contenido">
-        {{-- Barra superior: menu del usuario conectado (sin JavaScript: es un <details>; wms.js solo lo cierra al hacer clic afuera). --}}
+        {{-- Barra superior: menu del usuario conectado (sin JavaScript: es un <details>; menu-usuario.js solo lo cierra al hacer clic afuera). --}}
         <header class="barra-sup">
             @php $yo = auth()->user(); $misRoles = $yo->roles()->wherePivot('estado_id', \App\Nucleo\Estados\Estado::idDe('asignacion', 'activo'))->pluck('roles.nombre')->implode(', '); @endphp
-            {{-- Buscador del menu: filtra, por coincidencia de caracteres, solo lo que el usuario tiene permiso de ver. Funciona con wms.js; sin JS el menu lateral sigue ahi. --}}
+            {{-- Buscador del menu: filtra, por coincidencia de caracteres, solo lo que el usuario tiene permiso de ver. Funciona con buscador-menu.js; sin JS el menu lateral sigue ahi. --}}
             @php
                 $palabras = [
                     'aereo.vuelos' => 'vuelo vuelos aviones salida corte', 'aereo.bookings' => 'booking reserva reservas', 'aereo.guias' => 'guia guias awb mawb hawb',
@@ -104,6 +105,8 @@
     </div>
 </div>
 @endauth
-<script src="{{ asset('js/wms.js') }}" defer></script>
+<script src="{{ asset('js/formularios.js') }}" defer></script>
+<script src="{{ asset('js/menu-usuario.js') }}" defer></script>
+<script src="{{ asset('js/buscador-menu.js') }}" defer></script>
 </body>
 </html>

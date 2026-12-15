@@ -1,3 +1,4 @@
+{{-- Lista de roles con ambito, cantidad de permisos y usuarios, y activar/desactivar con motivo. --}}
 @extends('layouts.app')
 @section('titulo', 'Roles')
 

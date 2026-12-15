@@ -15,6 +15,10 @@ use Illuminate\View\View;
 /** Configuracion del cliente para el aereo (tipo de booking habitual, screening, transporte, pedido de retiro). */
 class ClienteConfigAereoController extends Controller
 {
+    /**
+     * Muestra la configuracion aerea del cliente; si todavia no existe, el formulario parte de los
+     * valores por defecto.
+     */
     public function edit(int $id): View
     {
         $cliente = Cliente::findOrFail($id);
@@ -24,6 +28,7 @@ class ClienteConfigAereoController extends Controller
         return view('aereo.clientes.config', compact('cliente', 'config', 'tipos'));
     }
 
+    /** Crea o actualiza la configuracion aerea del cliente (una fila por cliente). */
     public function update(Request $peticion, int $id): RedirectResponse
     {
         Cliente::findOrFail($id);

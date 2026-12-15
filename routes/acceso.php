@@ -1,0 +1,33 @@
+<?php
+
+use App\Modulos\Administracion\Http\Controllers\AutenticacionController;
+use App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController;
+use App\Nucleo\Seguridad\Captcha;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| ACCESO: rutas publicas de ingreso, captcha, recuperacion de clave y salida
+|--------------------------------------------------------------------------
+| Se incluye desde web.php SIN exigir sesion. Los POST publicos llevan limite por IP ('throttle') y la defensa
+| anti-robots ('anti_bots': User-Agent, trampa invisible y token de tiempo). Ver docs/SEGURIDAD.md.
+*/
+$limitePorMinuto = 'throttle:' . config('seguridad.max_posts_por_minuto') . ',1';
+
+// Ingreso: solo para quien aun no inicio sesion
+Route::middleware('guest')->group(function () use ($limitePorMinuto) {
+    Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');
+    Route::post('/login', [AutenticacionController::class, 'ingresar'])->middleware([$limitePorMinuto, 'anti_bots'])->name('login.ingresar');
+    // Imagen del captcha (SVG de un solo uso, sin texto legible)
+    Route::get('/captcha', fn () => response(Captcha::generar(), 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'no-store']))
+        ->middleware('throttle:30,1')->name('captcha');
+});
+
+// Recuperacion de clave por correo (enlace de un solo uso)
+Route::get('/recuperar-clave', [RecuperacionClaveController::class, 'formularioSolicitud'])->name('clave.olvide');
+Route::post('/recuperar-clave', [RecuperacionClaveController::class, 'enviar'])->middleware([$limitePorMinuto, 'anti_bots'])->name('clave.enviar');
+Route::get('/restablecer-clave/{token}', [RecuperacionClaveController::class, 'formularioRestablecer'])->name('clave.restablecer');
+Route::post('/restablecer-clave/{token}', [RecuperacionClaveController::class, 'restablecer'])->name('clave.restablecer.guardar');
+
+// Salida (requiere sesion)
+Route::post('/logout', [AutenticacionController::class, 'salir'])->middleware('auth')->name('logout');

@@ -99,6 +99,10 @@ class Usuario extends Authenticatable
         $this->fijarEstadoRol($rol, 'inactivo');
     }
 
+    /**
+     * Asigna o quita un rol sin borrar la fila. Exige que el ambito del rol coincida con el del
+     * usuario (externo o interno). Anota quien lo hizo en la fila y en la auditoria.
+     */
     private function fijarEstadoRol(Rol $rol, string $codigoEstado): void
     {
         // Ambito: un usuario de cliente solo recibe roles de cliente, y el personal interno nunca roles de cliente.

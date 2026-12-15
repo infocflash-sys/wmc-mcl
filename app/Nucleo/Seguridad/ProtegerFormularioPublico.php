@@ -19,6 +19,10 @@ class ProtegerFormularioPublico
 {
     private const CLIENTES_AUTOMATICOS = '/(curl|wget|python|requests|httpclient|okhttp|go-http|libwww|java\/|axios|node-fetch|undici|postman|insomnia|scrapy|headless|selenium|puppeteer|playwright|phantomjs|httpie|bot\b|spider|crawler)/i';
 
+    /**
+     * En cada POST publico aplica, en orden: bloqueo de clientes automatizados, trampa invisible
+     * (honeypot) y token de tiempo.
+     */
     public function handle(Request $peticion, Closure $siguiente)
     {
         if (! $peticion->isMethod('POST')) {
@@ -42,6 +46,7 @@ class ProtegerFormularioPublico
         return $siguiente($peticion);
     }
 
+    /** Descifra el token y comprueba que el formulario no se envio ni demasiado rapido ni vencido. */
     private function tokenValido(string $token): bool
     {
         try {
@@ -54,6 +59,7 @@ class ProtegerFormularioPublico
         return $edad >= config('seguridad.tiempo_minimo_formulario') && $edad <= config('seguridad.tiempo_maximo_formulario');
     }
 
+    /** Cuenta el intento para exigir captcha, lo audita como bot_detectado y devuelve un error generico. */
     private function rechazar(Request $peticion, string $motivo)
     {
         RateLimiter::hit('fallos-ip|' . $peticion->ip(), 900);   // cuenta para exigir captcha

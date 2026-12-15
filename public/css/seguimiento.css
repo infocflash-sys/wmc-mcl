@@ -1,0 +1,14 @@
+/* WMS MCL · Linea de tiempo del historial y barra de progreso.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Linea de tiempo (historial de estados) ---------- */
+.linea { list-style: none; margin: 0; padding: 0; }
+.linea li { position: relative; padding: 0 0 14px 20px; border-left: 2px solid var(--linea); margin-left: 6px; }
+.linea li::before { content: ""; position: absolute; left: -6px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--marca); }
+.linea li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.linea .cuando { color: var(--suave); font-size: 12px; }
+
+/* ---------- Barra de progreso (piezas recibidas) ---------- */
+.progreso { background: #e6eaf1; border-radius: 20px; height: 9px; overflow: hidden; }
+.progreso > span { display: block; height: 100%; background: var(--ok); }
+.progreso.parcial > span { background: #e0a100; }
+

@@ -11,6 +11,7 @@ use Illuminate\Database\Seeder;
  */
 class EstadosSeeder extends Seeder
 {
+    /** Crea los estados iniciales (usuario, rol, permiso, modulo y asignacion) sin duplicar ni borrar nada. */
     public function run(): void
     {
         $estados = [

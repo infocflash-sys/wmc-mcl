@@ -1,3 +1,4 @@
+{{-- Estados y transiciones de un tipo de elemento: alta, renombre, activacion y habilitacion de transiciones. --}}
 @extends('layouts.app')
 @section('titulo', 'Estados de ' . $entidad)
 @php

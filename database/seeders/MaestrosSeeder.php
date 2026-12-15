@@ -14,6 +14,10 @@ use Illuminate\Database\Seeder;
  */
 class MaestrosSeeder extends Seeder
 {
+    /**
+     * Declara los estados y permisos de los maestros, los reparte por rol y carga los aeropuertos de
+     * referencia con su zona horaria.
+     */
     public function run(): void
     {
         // Estados y maquina de estados: activo <-> inactivo para los tres catalogos.

@@ -1,0 +1,21 @@
+/* WMS MCL · Formularios y trampa anti-robots.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Formularios ---------- */
+label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 13px; }
+input[type=text], input[type=email], input[type=password], input[type=date], input[type=number], input[type=datetime-local], select, textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #cfd5e0; border-radius: 7px; font: inherit; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #b9cdf3; border-color: var(--marca); }
+textarea { min-height: 76px; resize: vertical; }
+.fila { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.fila > div { flex: 1; min-width: 150px; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 14px 0 0; }
+.check input { width: auto; }
+.ayuda { color: var(--suave); font-size: 12px; margin-top: 3px; }
+.error-campo { color: var(--error); font-size: 12px; margin-top: 3px; }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.filtros > div { min-width: 140px; flex: 1; }
+.filtros label { margin-top: 0; }
+
+/* Trampa anti-robots: fuera de pantalla (no display:none, que algunos robots detectan). */
+.trampa { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+

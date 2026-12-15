@@ -1,3 +1,4 @@
+{{-- Ficha de la guia (AWB): datos, progreso de recepcion, recepciones, acciones de estado, correccion e historial. --}}
 @extends('layouts.app')
 @php $awb = substr($guia->awb_normalizado, 0, 3) . '-' . substr($guia->awb_normalizado, 3); @endphp
 @section('titulo', 'Guía ' . $awb)

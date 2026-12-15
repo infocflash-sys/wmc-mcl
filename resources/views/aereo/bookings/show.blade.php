@@ -1,3 +1,4 @@
+{{-- Ficha del booking: datos, guias, acciones de estado, correccion e historial. --}}
 @extends('layouts.app')
 @section('titulo', 'Booking #' . $booking->id)
 

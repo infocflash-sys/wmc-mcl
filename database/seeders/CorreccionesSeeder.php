@@ -15,6 +15,10 @@ use Illuminate\Database\Seeder;
  */
 class CorreccionesSeeder extends Seeder
 {
+    /**
+     * Declara los estados de las reglas, siembra los puntos de no retorno iniciales y registra los
+     * permisos de correccion (solo el administrador los recibe).
+     */
     public function run(): void
     {
         DeclaradorEstados::declarar('punto_no_retorno', ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']]);

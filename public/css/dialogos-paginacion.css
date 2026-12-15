@@ -1,0 +1,17 @@
+/* WMS MCL · Ventanas de motivo y paginacion.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Ventana de motivo (dialog nativo, sin JS pesado) ---------- */
+dialog { border: 0; border-radius: 12px; padding: 22px; width: min(440px, 92vw); box-shadow: 0 20px 60px rgba(16,24,40,.35); }
+dialog::backdrop { background: rgba(16,24,40,.45); }
+dialog h3 { margin: 0 0 6px; }
+dialog .pie-dialogo { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* ---------- Paginacion de Laravel ---------- */
+nav[role=navigation] { margin-top: 14px; }
+nav[role=navigation] svg { width: 16px; height: 16px; }
+nav[role=navigation] .hidden { display: none; }
+nav[role=navigation] > div:first-child { display: none; }
+nav[role=navigation] span[aria-current] span { background: var(--marca); color: #fff; }
+nav[role=navigation] a, nav[role=navigation] span[aria-current] span, nav[role=navigation] span[aria-disabled] span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 6px; margin-right: 3px; display: inline-block; }
+nav[role=navigation] p { color: var(--suave); }
+

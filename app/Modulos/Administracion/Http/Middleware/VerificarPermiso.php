@@ -12,6 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class VerificarPermiso
 {
+    /**
+     * Deja pasar solo si el usuario tiene el permiso; si no, anota el permiso que faltaba (lo lee el
+     * registro de accesos denegados) y responde 403.
+     */
     public function handle(Request $peticion, Closure $siguiente, string $permiso): Response
     {
         $usuario = $peticion->user();

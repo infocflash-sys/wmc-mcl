@@ -18,6 +18,10 @@ use Illuminate\View\View;
  */
 class PuntoNoRetornoController extends Controller
 {
+    /**
+     * Lista las reglas y arma las combinaciones posibles (entidad a corregir + entidad cuyo estado se
+     * mira) a partir de lo que declara cada modulo.
+     */
     public function index(): View
     {
         $defs = ServicioCorrecciones::definiciones();
@@ -37,6 +41,10 @@ class PuntoNoRetornoController extends Controller
         ]);
     }
 
+    /**
+     * Crea una regla validando que la combinacion, el estado bloqueante y el campo existan y que no
+     * este repetida.
+     */
     public function store(Request $peticion): RedirectResponse
     {
         $defs = ServicioCorrecciones::definiciones();
@@ -71,6 +79,7 @@ class PuntoNoRetornoController extends Controller
         return back()->with('ok', 'Punto de no retorno creado.');
     }
 
+    /** Activa o desactiva una regla con motivo (nunca se borra). */
     public function cambiarEstado(Request $peticion, PuntoNoRetorno $punto): RedirectResponse
     {
         $datos = $peticion->validate(['estado' => ['required', Rule::in(['activo', 'inactivo'])], 'motivo' => ['required', 'string', 'max:255']]);

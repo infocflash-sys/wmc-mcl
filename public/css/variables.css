@@ -1,0 +1,23 @@
+/* WMS MCL · Tipografias propias (Inter y Manrope, autoalojadas) y variables de marca: colores, radios y fuentes.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Tipografias propias (autoalojadas, OFL): Inter para texto y datos, Manrope para titulos e indicadores ---------- */
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url('../fonts/inter-vf-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url('../fonts/inter-vf-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-vf-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-vf-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- Variables (un solo lugar para cambiar la marca) ---------- */
+:root {
+  --fondo: #f3f5f9; --tarjeta: #fff; --texto: #1a2233; --suave: #667085; --linea: #e3e7ee;
+  --marca: #1b4aa0; --marca-osc: #12336f; --marca-clara: #e8effb;
+  --ok: #16794c; --ok-fondo: #e3f5ec; --error: #b42318; --error-fondo: #fdeceb;
+  --aviso: #8a5a00; --aviso-fondo: #fff4d6; --info: #175cd3; --info-fondo: #e6efff;
+  --menu: 244px; --radio: 12px;
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulo: "Manrope", "Inter", system-ui, sans-serif;
+}
+

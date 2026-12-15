@@ -1,3 +1,4 @@
+{{-- Pantalla de acceso: correo y clave, trampa anti-robots, token de tiempo y captcha tras varios fallos. --}}
 @extends('layouts.app')
 @section('titulo', 'Ingresar')
 

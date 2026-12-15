@@ -1,3 +1,4 @@
+{{-- Apertura de una recepcion fisica de una guia (tipo de carga y observaciones). --}}
 @extends('layouts.app')
 @section('titulo', 'Abrir recepción')
 

@@ -50,3 +50,12 @@ La parte gráfica es muy importante. Fondo con **foto HD acorde al tema (carga a
 
 ## Acceso de clientes externos (2026-12-16)
 Un usuario con `cliente_id` pertenece a UN solo cliente (no cambia) y solo ve/sube la información de ese cliente; solo admite roles de `ambito` cliente, y esos roles solo permisos `externo`. El aislamiento es un filtro global de Eloquent (`App\Nucleo\Concerns\LimitadoPorCliente`): **todo modelo nuevo con datos de un cliente debe usar ese rasgo e implementar `restringirACliente()`**, y su prueba de aislamiento va en `tests/Feature/AccesoClientesTest.php`. Detalle y pendientes del portal en `docs/PLAN_FASES.md`.
+
+## Reglas de desarrollo que la suite hace cumplir (`tests/Feature/EstructuraCodigoTest.php`, 2026-12-17)
+Pedido del usuario: código ordenado, comentado y repartido por función, no en pocos archivos enormes. Si se incumple, **la suite falla**:
+1. Todo archivo PHP lleva comentario de cabecera (para qué sirve, en español, para personas).
+2. Todo método no trivial (4 o más líneas) lleva su comentario justo encima: qué hace y la regla de negocio si la hay.
+3. **Ningún archivo supera 300 líneas** (PHP, vistas, JS, CSS): se separa por función con nombre propio. Rutas: un archivo por módulo/función (`routes/acceso.php`, `nucleo.php`, `administracion.php`, `maestros.php`, `aereo.php`…; `web.php` es solo el índice). JS y CSS: un archivo por función y un índice (`css/wms.css` importa los demás).
+4. Cada vista, hoja de estilos y script empieza con su comentario.
+5. Toda tabla de acción lleva `creado_por_id`, `actualizado_por_id`, `created_at`, `updated_at` (`CoberturaAuditoriaTest`); todo modelo usa `Auditable` salvo las bitácoras.
+Al agregar un módulo: sus propias carpetas (`app/Modulos/<X>`), su archivo de rutas, sus migraciones (una por tarea) y sus pruebas.

@@ -102,6 +102,7 @@ class AutenticacionController extends Controller
         }
     }
 
+    /** Cierra la sesion: queda auditado, se invalida la sesion y se regenera el token CSRF. */
     public function salir(Request $peticion): RedirectResponse
     {
         ServicioAuditoria::registrar('logout', 'usuarios', Auth::id());

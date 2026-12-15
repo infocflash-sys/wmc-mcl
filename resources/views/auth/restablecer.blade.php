@@ -1,3 +1,4 @@
+{{-- Eleccion de la clave nueva con el enlace recibido por correo. --}}
 @extends('layouts.app')
 @section('titulo', 'Nueva clave')
 

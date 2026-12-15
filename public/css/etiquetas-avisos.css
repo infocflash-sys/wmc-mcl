@@ -1,0 +1,16 @@
+/* WMS MCL · Etiquetas de estado y avisos.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Etiquetas de estado (una por codigo de estado) ---------- */
+.etiqueta { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #eef1f6; color: #475467; white-space: nowrap; }
+.etiqueta.activo, .etiqueta.vigente, .etiqueta.completa, .etiqueta.recibida, .etiqueta.recibido, .etiqueta.cerrado, .etiqueta.despachada, .etiqueta.despachado { background: var(--ok-fondo); color: var(--ok); }
+.etiqueta.abierto, .etiqueta.en_proceso, .etiqueta.en_fisica, .etiqueta.armada, .etiqueta.documentado, .etiqueta.reabierto { background: var(--info-fondo); color: var(--info); }
+.etiqueta.borrador, .etiqueta.pendiente, .etiqueta.solicitado, .etiqueta.pendiente_fisica, .etiqueta.recibida_parcial, .etiqueta.planificado, .etiqueta.forzada { background: var(--aviso-fondo); color: var(--aviso); }
+.etiqueta.cancelado, .etiqueta.cancelada, .etiqueta.anulado, .etiqueta.inactivo, .etiqueta.bloqueado { background: var(--error-fondo); color: var(--error); }
+
+/* ---------- Avisos ---------- */
+.aviso { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+.aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+.aviso.error { background: var(--error-fondo); color: var(--error); }
+.aviso.info { background: var(--info-fondo); color: var(--info); }
+.aviso.atencion { background: var(--aviso-fondo); color: var(--aviso); }
+

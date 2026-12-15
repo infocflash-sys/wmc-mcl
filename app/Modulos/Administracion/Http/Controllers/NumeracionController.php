@@ -21,6 +21,10 @@ class NumeracionController extends Controller
         return view('numeraciones.index', ['numeraciones' => Numeracion::with('estado')->orderBy('nombre')->get()]);
     }
 
+    /**
+     * Cambia prefijo y longitud, o adelanta el proximo numero (nunca retrocede). Bloquea la fila para
+     * comparar contra el valor real y audita el cambio con su motivo.
+     */
     public function update(Request $peticion, Numeracion $numeracion): RedirectResponse
     {
         $datos = $peticion->validate([

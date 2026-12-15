@@ -37,8 +37,8 @@ class CoberturaAuditoriaTest extends TestCase
 
     /** Escrituras directas (DB::table) permitidas por archivo y cuantas: cada una esta auditada a mano o no es una accion de usuario. */
     private const ESCRITURAS_DIRECTAS = [
-        'app/Modulos/Administracion/Http/Controllers/EstadoController.php' => 3,           // transiciones: ServicioAuditoria::registrar en cada una
         'app/Modulos/Administracion/Http/Controllers/RecuperacionClaveController.php' => 3, // tokens de recuperacion: se audita solicitud y restablecimiento
+        'app/Modulos/Administracion/Http/Controllers/TransicionController.php' => 3,       // transiciones: ServicioAuditoria::registrar en cada una
         'app/Nucleo/Estados/DeclaradorEstados.php' => 1,                                    // carga de datos de los seeders, no es accion de usuario
     ];
 

@@ -113,6 +113,10 @@ class BookingController extends ControladorAereo
         return redirect()->route('aereo.bookings.show', $booking->id)->with('ok', 'Booking actualizado.');
     }
 
+    /**
+     * Datos para los selectores del formulario: clientes activos, vuelos que admiten bookings y tipos
+     * de booking activos.
+     */
     private function listas(): array
     {
         return [

@@ -18,6 +18,11 @@ use Illuminate\View\View;
  */
 class PanelController extends Controller
 {
+    /**
+     * Arma el tablero: indicadores, distribucion de guias por estado (los porcentajes suman 100),
+     * bultos de los ultimos 7 dias, proximos vuelos y alertas. Los datos ya vienen filtrados por
+     * cliente si el usuario es externo.
+     */
     public function __invoke(Request $peticion): View
     {
         $datos = ['aereo' => null];

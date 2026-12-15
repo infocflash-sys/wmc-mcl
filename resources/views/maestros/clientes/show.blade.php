@@ -1,3 +1,4 @@
+{{-- Ficha del cliente: datos, contactos (uno principal), direcciones y notas internas. --}}
 @extends('layouts.app')
 @section('titulo', 'Cliente ' . $cliente->nombre)
 @php

@@ -1,3 +1,4 @@
+{{-- Ficha de auditoria de un registro: correcciones con reversion y linea de tiempo con el antes/despues campo por campo. --}}
 @extends('layouts.app')
 @section('titulo', 'Historial de ' . $tabla . ' #' . $id)
 @php

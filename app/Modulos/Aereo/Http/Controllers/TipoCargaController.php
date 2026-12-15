@@ -13,6 +13,10 @@ class TipoCargaController extends ControladorCatalogo
         return TipoCarga::class;
     }
 
+    /**
+     * Declara el catalogo para el controlador generico: titulo, rutas, permisos, estados y campos con
+     * sus reglas.
+     */
     protected function config(): array
     {
         return [

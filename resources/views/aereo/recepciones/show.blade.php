@@ -1,3 +1,4 @@
+{{-- Ficha de la recepcion: progreso de piezas, bultos (alta multiple y anulacion con motivo), datos e historial. --}}
 @extends('layouts.app')
 @php $awb = substr($guia->awb_normalizado, 0, 3) . '-' . substr($guia->awb_normalizado, 3); @endphp
 @section('titulo', 'Recepción #' . $recepcion->id)

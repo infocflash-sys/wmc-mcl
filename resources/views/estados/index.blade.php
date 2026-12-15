@@ -1,3 +1,4 @@
+{{-- Lista de tipos de elemento con la cantidad de estados y de transiciones. --}}
 @extends('layouts.app')
 @section('titulo', 'Estados')
 

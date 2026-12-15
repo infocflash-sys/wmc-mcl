@@ -16,6 +16,11 @@ use Illuminate\Support\Str;
  */
 class AccesoSeeder extends Seeder
 {
+    /**
+     * Crea los modulos, los permisos de administracion, los roles base (administrador, gerente,
+     * operador, cliente) y el primer usuario administrador con clave aleatoria, que se muestra una
+     * sola vez en consola.
+     */
     public function run(): void
     {
         // Modulos: solo 'administracion' esta construido; el resto queda 'planificado' hasta su fase.

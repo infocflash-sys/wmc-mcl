@@ -1,3 +1,4 @@
+{{-- Pantalla de auditoria: filtros y tabla legible (quien, que hizo, sobre que, antes/despues, motivo y origen). --}}
 @extends('layouts.app')
 @section('titulo', 'Auditoría')
 @php

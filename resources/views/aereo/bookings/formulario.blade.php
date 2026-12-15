@@ -1,3 +1,4 @@
+{{-- Alta y edicion de un booking (vuelo, cliente, tipo, referencia). La edicion solo permite referencia y observaciones: el resto se corrige con Correccion controlada. --}}
 @extends('layouts.app')
 @section('titulo', $booking->exists ? 'Editar booking' : 'Nuevo booking')
 

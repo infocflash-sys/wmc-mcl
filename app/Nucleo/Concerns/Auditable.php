@@ -63,6 +63,10 @@ trait Auditable
         }
     }
 
+    /**
+     * Engancha la auditoria al ciclo de vida del modelo: completa el autor al crear o cambiar y
+     * registra el alta y cada cambio relevante (antes/despues y motivo).
+     */
     public static function bootAuditable(): void
     {
         static::creating(fn ($modelo) => $modelo->registrarAutor(true));

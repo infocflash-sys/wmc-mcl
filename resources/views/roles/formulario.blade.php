@@ -1,3 +1,4 @@
+{{-- Alta y edicion de un rol y matriz de permisos por modulo (los internos se deshabilitan en roles de cliente). --}}
 @extends('layouts.app')
 @section('titulo', $rol->exists ? 'Rol ' . $rol->nombre : 'Nuevo rol')
 

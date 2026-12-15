@@ -193,6 +193,10 @@ class ServicioCorrecciones
         });
     }
 
+    /**
+     * Agrega una fila al libro de correcciones (valor anterior y nuevo como texto, motivo y autor);
+     * revierte_id enlaza una reversion con su original.
+     */
     private static function registrar(string $entidad, int $id, string $campo, mixed $antes, mixed $despues, string $motivo, ?int $revierte = null): Correccion
     {
         return Correccion::create([

@@ -1,3 +1,4 @@
+{{-- Configuracion aerea de un cliente: tipo de booking habitual, screening, transporte y pedido de retiro. --}}
 @extends('layouts.app')
 @section('titulo', 'Configuración aérea de ' . $cliente->nombre)
 @php $edita = auth()->user()->tienePermiso('aereo.clientes_config.modificar'); @endphp

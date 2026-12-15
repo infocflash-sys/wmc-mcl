@@ -1,3 +1,4 @@
+{{-- Listado de recepciones con su estado y progreso. --}}
 @extends('layouts.app')
 @section('titulo', 'Recepciones')
 

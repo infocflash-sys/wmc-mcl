@@ -20,6 +20,7 @@ class ReglaAwb implements ValidationRule
     {
     }
 
+    /** Comprueba el largo (11 digitos), el prefijo de la aerolinea y el digito verificador (modulo 7) del AWB. */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $awb = preg_replace('/\D/', '', (string) $value);

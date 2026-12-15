@@ -21,6 +21,10 @@ use Illuminate\Database\Seeder;
  */
 class DatosDemoSeeder extends Seeder
 {
+    /**
+     * Crea vuelos, un booking, guias y una recepcion parcial ficticios para ver las pantallas. Solo
+     * corre si todavia no hay vuelos.
+     */
     public function run(): void
     {
         if (Vuelo::exists()) {

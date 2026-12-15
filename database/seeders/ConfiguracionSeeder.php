@@ -15,6 +15,10 @@ use Illuminate\Database\Seeder;
  */
 class ConfiguracionSeeder extends Seeder
 {
+    /**
+     * Crea los estados de parametros y numeraciones, los parametros iniciales con su rango, las
+     * numeraciones reservadas y los permisos. No pisa lo que el administrador ya cambio.
+     */
     public function run(): void
     {
         foreach (['parametro', 'numeracion'] as $entidad) {

@@ -1,3 +1,4 @@
+{{-- Parametros de configuracion agrupados por modulo: valor, por defecto, rango, estado e historial. --}}
 @extends('layouts.app')
 @section('titulo', 'Parámetros')
 @php $puedeEditar = auth()->user()->tienePermiso('administracion.parametros.modificar'); @endphp

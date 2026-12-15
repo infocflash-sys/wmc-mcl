@@ -18,6 +18,10 @@ use Illuminate\View\View;
  */
 class CorreccionController extends Controller
 {
+    /**
+     * Pantalla de correccion de un registro: campos editables, bloqueos vigentes, forzado de estado e
+     * historial de correcciones.
+     */
     public function show(Request $peticion, string $entidad, int $id): View
     {
         $def = ServicioCorrecciones::definicion($entidad);
@@ -42,6 +46,7 @@ class CorreccionController extends Controller
         ]);
     }
 
+    /** Aplica la correccion de campos exigiendo el permiso de la entidad y un motivo de al menos 10 caracteres. */
     public function aplicar(Request $peticion, string $entidad, int $id): RedirectResponse
     {
         $def = ServicioCorrecciones::definicion($entidad);
@@ -57,6 +62,10 @@ class CorreccionController extends Controller
         return back()->with('ok', 'Corrección aplicada (' . implode(', ', array_map(fn ($c) => $def['campos'][$c]['etiqueta'], $campos)) . ').');
     }
 
+    /**
+     * Fuerza el estado fuera del circuito (permiso propio y motivo obligatorio); respeta los puntos de
+     * no retorno.
+     */
     public function forzarEstado(Request $peticion, string $entidad, int $id): RedirectResponse
     {
         $def = ServicioCorrecciones::definicion($entidad);

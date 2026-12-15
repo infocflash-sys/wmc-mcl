@@ -1,3 +1,4 @@
+{{-- Ficha del vuelo: datos, bookings, acciones de estado e historial. --}}
 @extends('layouts.app')
 @section('titulo', 'Vuelo ' . $vuelo->numero_vuelo)
 

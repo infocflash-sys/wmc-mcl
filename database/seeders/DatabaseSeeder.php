@@ -10,6 +10,10 @@ use Illuminate\Database\Seeder;
  */
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Ejecuta los seeders en orden de dependencia: estados, transiciones, acceso, configuracion,
+     * maestros, aereo, correcciones y clientes externos.
+     */
     public function run(): void
     {
         $this->call([

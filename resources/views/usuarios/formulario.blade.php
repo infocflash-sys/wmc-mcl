@@ -1,3 +1,4 @@
+{{-- Alta y edicion de usuarios: cliente (solo al crear), roles y clave inicial temporal. --}}
 @extends('layouts.app')
 @section('titulo', $usuario->exists ? 'Editar usuario' : 'Nuevo usuario')
 

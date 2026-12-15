@@ -1,3 +1,4 @@
+{{-- Alta y edicion de un vuelo; las horas se escriben en hora local del aeropuerto de origen y se guardan en UTC. --}}
 @extends('layouts.app')
 @section('titulo', $vuelo->exists ? 'Editar vuelo' : 'Nuevo vuelo')
 

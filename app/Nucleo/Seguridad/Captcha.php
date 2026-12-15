@@ -50,6 +50,7 @@ class Captcha
         return hash_hmac('sha256', $codigo, (string) config('app.key'));
     }
 
+    /** Dibuja el codigo como trazos de 7 segmentos con giro, color y ruido, sin usar texto, y devuelve el SVG. */
     private static function dibujar(string $codigo): string
     {
         $ancho = 230;

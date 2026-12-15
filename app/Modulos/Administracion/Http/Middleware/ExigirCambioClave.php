@@ -11,6 +11,10 @@ use Illuminate\Http\Request;
  */
 class ExigirCambioClave
 {
+    /**
+     * Si la clave es inicial o temporal, solo deja entrar a la pantalla de cambio de clave o a cerrar
+     * sesion; el resto redirige alli.
+     */
     public function handle(Request $peticion, Closure $siguiente)
     {
         $usuario = $peticion->user();

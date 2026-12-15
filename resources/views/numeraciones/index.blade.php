@@ -1,3 +1,4 @@
+{{-- Contadores de documentos: prefijo, longitud y proximo numero (solo avanza). --}}
 @extends('layouts.app')
 @section('titulo', 'Numeraciones')
 @php $puedeEditar = auth()->user()->tienePermiso('administracion.numeraciones.modificar'); @endphp

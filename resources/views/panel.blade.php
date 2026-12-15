@@ -1,3 +1,4 @@
+{{-- Tablero de inicio: indicadores, graficos de guias por estado y bultos, proximos vuelos y alertas. --}}
 @extends('layouts.app')
 @section('titulo', 'Panel')
 

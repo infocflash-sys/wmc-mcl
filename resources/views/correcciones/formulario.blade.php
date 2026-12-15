@@ -1,3 +1,4 @@
+{{-- Correccion controlada de un registro: bloqueos vigentes, campos, forzado de estado e historial. --}}
 @extends('layouts.app')
 @section('titulo', 'Corregir ' . $def['etiqueta'])
 

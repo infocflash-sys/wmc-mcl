@@ -60,6 +60,10 @@ class DocumentarEstructuraDb extends Command
         'Framework (tecnicas)' => ['sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs', 'migrations'],
     ];
 
+    /**
+     * Lee information_schema y escribe el documento: tablas por modulo, relaciones, unicidades, CHECK
+     * y columnas. No modifica la base.
+     */
     public function handle(): int
     {
         $bd = DB::getDatabaseName();

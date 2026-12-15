@@ -20,6 +20,10 @@ class ClientesExternosSeeder extends Seeder
         'aereo.vuelos.ver', 'aereo.bookings.ver', 'aereo.guias.ver', 'aereo.recepciones.ver', 'maestros.clientes.ver',
     ];
 
+    /**
+     * Fija el ambito del rol cliente, marca como externos los permisos seguros para un cliente y se
+     * los otorga.
+     */
     public function run(): void
     {
         // El ambito se fija con SQL directo a proposito: no es un cambio de negocio sino la definicion del perfil.

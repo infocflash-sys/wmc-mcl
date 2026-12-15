@@ -34,6 +34,7 @@ class Guia extends Model
         return (float) \App\Nucleo\Configuracion\Parametros::obtener('aereo.factor_max_cobrable', 5);
     }
 
+    /** Conversiones de tipo: pesos con 3 decimales y banderas como verdadero/falso. */
     protected function casts(): array
     {
         return [
@@ -51,6 +52,10 @@ class Guia extends Model
         return Attribute::make(set: fn ($v) => preg_replace('/\D/', '', (string) $v));
     }
 
+    /**
+     * Reglas automaticas al guardar: no se crean guias en un booking cancelado o despachado, y un peso
+     * cobrable que supera el tope configurado sobre el bruto exige aprobacion.
+     */
     protected static function booted(): void
     {
         // Regla de calidad de datos: el peso cobrable no puede superar muchas veces al bruto sin aprobacion

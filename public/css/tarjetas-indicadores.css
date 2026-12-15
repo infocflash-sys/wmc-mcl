@@ -1,0 +1,37 @@
+/* WMS MCL · Tarjetas, grillas, indicadores (KPI) y graficos de barras.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Tarjetas, grillas ---------- */
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.grilla { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-lateral { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.kpi { display: flex; align-items: center; gap: 14px; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; color: inherit; }
+a.kpi { transition: transform .12s, box-shadow .12s, border-color .12s; }
+a.kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: #b9cdf3; box-shadow: 0 8px 22px rgba(18,51,111,.12); }
+.kpi .ico-c { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--marca-clara); color: var(--marca); flex-shrink: 0; }
+.kpi .ico-c .ico { width: 22px; height: 22px; opacity: 1; }
+.kpi .n { font: 800 28px/1.05 var(--fuente-titulo); letter-spacing: -.02em; }
+.kpi .t { color: var(--suave); font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+.kpi.alerta .n { color: var(--error); }
+.kpi.alerta .ico-c { background: var(--error-fondo); color: var(--error); }
+.kpi.ok .ico-c { background: var(--ok-fondo); color: var(--ok); }
+.kpi.kpi-aviso .ico-c { background: var(--aviso-fondo); color: var(--aviso); }
+
+/* Barra apilada (distribucion) y barras por dia: SVG-free, solo CSS; cada segmento lleva su rotulo y valor (no solo color). */
+.apilada { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #e6eaf1; gap: 2px; }
+.apilada > span { display: block; min-width: 4px; }
+.leyenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 8px 22px; margin-top: 14px; }
+.leyenda div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.leyenda i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.leyenda b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seg-pendiente { background: #667085; } .seg-recibida_parcial { background: #b57b00; } .seg-recibida { background: #175cd3; } .seg-armada { background: #5b8def; } .seg-despachada { background: #16794c; }
+.barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; margin-top: 8px; }
+.barras .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 12px; color: var(--suave); }
+.barras .col .b { width: 100%; max-width: 46px; background: linear-gradient(180deg, #3b78d8, var(--marca)); border-radius: 7px 7px 3px 3px; min-height: 3px; }
+.barras .col .v { font: 700 13px var(--fuente-titulo); color: var(--texto); }
+.datos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.datos dt { color: var(--suave); }
+.datos dd { margin: 0; }
+

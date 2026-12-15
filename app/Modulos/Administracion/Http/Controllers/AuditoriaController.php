@@ -12,6 +12,10 @@ use Illuminate\View\View;
  */
 class AuditoriaController extends Controller
 {
+    /**
+     * Lista la bitacora de auditoria con filtros por accion, tabla, usuario y fechas (50 por pagina).
+     * Solo lectura.
+     */
     public function index(Request $peticion): View
     {
         $filtros = $peticion->validate([

@@ -1,3 +1,4 @@
+{{-- Cambio de la clave propia (obligatorio si la clave es inicial o temporal). --}}
 @extends('layouts.app')
 @section('titulo', 'Cambiar clave')
 

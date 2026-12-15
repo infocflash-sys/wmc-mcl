@@ -13,6 +13,10 @@ class TipoBookingController extends ControladorCatalogo
         return TipoBooking::class;
     }
 
+    /**
+     * Declara el catalogo para el controlador generico: titulo, rutas, permisos, estados y campos con
+     * sus reglas.
+     */
     protected function config(): array
     {
         return [

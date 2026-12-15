@@ -1,3 +1,4 @@
+{{-- Pedido de recuperacion de clave (la respuesta es identica exista o no el correo). --}}
 @extends('layouts.app')
 @section('titulo', 'Recuperar clave')
 

@@ -20,6 +20,10 @@ use Illuminate\View\View;
  */
 class AuditoriaRegistroController extends Controller
 {
+    /**
+     * Toda la vida de un registro: linea de tiempo con el antes/despues de cada cambio y, si la
+     * entidad es corregible, su libro de correcciones con el boton de revertir.
+     */
     public function show(Request $peticion, string $tabla, int $id): View
     {
         $eventos = RegistroAuditoria::query()
@@ -46,6 +50,10 @@ class AuditoriaRegistroController extends Controller
         return view('auditoria.registro', compact('tabla', 'id', 'eventos', 'entidad', 'def', 'correcciones', 'revertibles'));
     }
 
+    /**
+     * Revierte una correccion (exige el permiso de corregir o forzar de la entidad y un motivo de 10 a
+     * 450 caracteres). Si no es seguro revertir, vuelve con la razon.
+     */
     public function revertir(Request $peticion, int $correccion): RedirectResponse
     {
         $c = Correccion::findOrFail($correccion);

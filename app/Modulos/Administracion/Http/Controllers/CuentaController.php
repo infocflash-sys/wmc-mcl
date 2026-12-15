@@ -18,6 +18,10 @@ class CuentaController extends Controller
         return view('cuenta.clave', ['obligatorio' => (bool) $peticion->user()->debe_cambiar_clave]);
     }
 
+    /**
+     * Cambia la clave propia: exige la actual, valida la politica de claves y que sea distinta, quita
+     * la marca de clave temporal y lo audita.
+     */
     public function guardarClave(Request $peticion): RedirectResponse
     {
         $usuario = $peticion->user();

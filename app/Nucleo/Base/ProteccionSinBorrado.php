@@ -37,6 +37,7 @@ class ProteccionSinBorrado
         DB::unprepared("DROP TRIGGER IF EXISTS trg_{$tabla}_no_update");
     }
 
+    /** Crea el trigger de la tabla que rechaza la operacion (DELETE o UPDATE) con el mensaje indicado. */
     private static function crear(string $tabla, string $operacion, string $mensaje): void
     {
         $nombre = 'trg_' . $tabla . '_no_' . strtolower($operacion);

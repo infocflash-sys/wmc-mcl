@@ -1,3 +1,4 @@
+{{-- Reglas que bloquean la correccion segun el estado (propio o de una entidad relacionada). --}}
 @extends('layouts.app')
 @section('titulo', 'Puntos de no retorno')
 @php $edita = auth()->user()->tienePermiso('administracion.puntos_no_retorno.modificar'); @endphp

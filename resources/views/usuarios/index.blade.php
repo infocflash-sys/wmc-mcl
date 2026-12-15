@@ -1,3 +1,4 @@
+{{-- Listado de usuarios con su cliente (si son externos), estado, y acciones de editar, cambiar estado y resetear clave. --}}
 @extends('layouts.app')
 @section('titulo', 'Usuarios')
 

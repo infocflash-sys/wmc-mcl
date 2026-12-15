@@ -14,6 +14,10 @@ use Illuminate\Http\Request;
  */
 class CabecerasSeguridad
 {
+    /**
+     * Agrega a toda respuesta las cabeceras de seguridad: CSP, anti-iframe, nosniff, no-store y HSTS
+     * bajo HTTPS.
+     */
     public function handle(Request $peticion, Closure $siguiente)
     {
         $respuesta = $siguiente($peticion);

@@ -19,6 +19,10 @@ use Illuminate\Support\Facades\Auth;
  */
 trait LimitadoPorCliente
 {
+    /**
+     * Registra el filtro global: si quien esta conectado es un usuario externo, toda consulta del
+     * modelo queda limitada a su cliente.
+     */
     public static function bootLimitadoPorCliente(): void
     {
         static::addGlobalScope('alcance_cliente', new class implements Scope {

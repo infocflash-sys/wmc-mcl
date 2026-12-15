@@ -1,3 +1,4 @@
+{{-- Listado de guias con filtros por AWB, estado y vuelo. --}}
 @extends('layouts.app')
 @section('titulo', 'Guías')
 

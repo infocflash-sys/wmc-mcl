@@ -75,6 +75,11 @@ class AereoSeeder extends Seeder
         DeclaradorEstados::declarar('bulto', ['recibido' => 'Recibido', 'anulado' => 'Anulado'], [['recibido', 'anulado']], true, ['anulado']);
     }
 
+    /**
+     * Registra los permisos del modulo aereo (ver, crear, modificar, acciones, tipos, configuracion de
+     * clientes, correccion) y los reparte por rol: el gerente solo consulta y el operador opera sin
+     * corregir ni configurar.
+     */
     private function permisos(): void
     {
         $permisos = [];

@@ -1,3 +1,4 @@
+{{-- Listado de vuelos con filtros y marca de corte vencido. --}}
 @extends('layouts.app')
 @section('titulo', 'Vuelos')
 

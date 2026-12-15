@@ -18,6 +18,10 @@ class ReglaClaveSegura implements ValidationRule
     {
     }
 
+    /**
+     * Aplica la politica de claves: 3 de 4 tipos de caracter, sin repeticiones, sin palabras comunes y
+     * sin el nombre de usuario del correo.
+     */
     public function validate(string $attribute, mixed $valor, Closure $fallar): void
     {
         $clave = (string) $valor;

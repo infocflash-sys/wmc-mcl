@@ -48,6 +48,10 @@ class Rol extends Model
         $this->fijarEstadoPermiso($permiso, 'inactivo');
     }
 
+    /**
+     * Otorga o quita un permiso al rol sin borrar la fila (pasa a inactivo). Un rol de cliente solo
+     * admite permisos externos. Anota quien lo hizo en la fila y en la auditoria.
+     */
     private function fijarEstadoPermiso(Permiso $permiso, string $codigoEstado): void
     {
         // Un rol de cliente solo admite permisos marcados como externos (seguros para un cliente): jamas uno interno.

@@ -1,0 +1,14 @@
+/* WMS MCL · Adaptacion a pantallas angostas e impresion.
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 960px) {
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-lateral { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .app { display: block; }
+  .menu { position: static; width: 100%; height: auto; }
+  main { padding: 16px 12px 40px; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+}
+@media print { .menu, .acciones, .btn, .filtros { display: none !important; } main { max-width: none; padding: 0; } }
