@@ -15,7 +15,7 @@
         'Carga aérea' => [['aereo.vuelos', 'Vuelos', 'aereo.vuelos.ver'], ['aereo.bookings', 'Bookings', 'aereo.bookings.ver'], ['aereo.guias', 'Guías (AWB)', 'aereo.guias.ver'], ['aereo.recepciones', 'Recepciones', 'aereo.recepciones.ver']],
         'Maestros' => [['clientes', 'Clientes', 'maestros.clientes.ver'], ['aerolineas', 'Aerolíneas', 'maestros.aerolineas.ver'], ['aeropuertos', 'Aeropuertos', 'maestros.aeropuertos.ver']],
         'Configuración' => [['parametros', 'Parámetros', 'administracion.parametros.ver'], ['numeraciones', 'Numeraciones', 'administracion.numeraciones.ver'], ['tipos_booking', 'Tipos de booking', 'aereo.tipos_booking.ver'], ['tipos_carga', 'Tipos de carga', 'aereo.tipos_carga.ver']],
-        'Administración' => [['usuarios', 'Usuarios', 'administracion.usuarios.ver'], ['roles', 'Roles', 'administracion.roles.ver'], ['estados', 'Estados', 'administracion.estados.ver'], ['auditoria', 'Auditoría', 'administracion.auditoria.ver']],
+        'Administración' => [['usuarios', 'Usuarios', 'administracion.usuarios.ver'], ['roles', 'Roles', 'administracion.roles.ver'], ['estados', 'Estados', 'administracion.estados.ver'], ['puntos_no_retorno', 'Puntos de no retorno', 'administracion.puntos_no_retorno.ver'], ['auditoria', 'Auditoría', 'administracion.auditoria.ver']],
     ];
 @endphp
 @auth

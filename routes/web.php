@@ -88,6 +88,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/administracion/numeraciones', [$N, 'index'])->middleware('permiso:administracion.numeraciones.ver')->name('numeraciones.index');
     Route::put('/administracion/numeraciones/{numeracion}', [$N, 'update'])->middleware('permiso:administracion.numeraciones.modificar')->name('numeraciones.update');
 
+    // Correccion controlada (generica; el permiso lo declara cada entidad) y sus puntos de no retorno
+    $C = \App\Nucleo\Http\CorreccionController::class;
+    Route::get('/correcciones/{entidad}/{id}', [$C, 'show'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.show');
+    Route::post('/correcciones/{entidad}/{id}', [$C, 'aplicar'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.aplicar');
+    Route::post('/correcciones/{entidad}/{id}/estado', [$C, 'forzarEstado'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.estado');
+    $Pn = \App\Modulos\Administracion\Http\Controllers\PuntoNoRetornoController::class;
+    Route::get('/administracion/puntos-no-retorno', [$Pn, 'index'])->middleware('permiso:administracion.puntos_no_retorno.ver')->name('puntos_no_retorno.index');
+    Route::post('/administracion/puntos-no-retorno', [$Pn, 'store'])->middleware('permiso:administracion.puntos_no_retorno.crear')->name('puntos_no_retorno.store');
+    Route::post('/administracion/puntos-no-retorno/{punto}/estado', [$Pn, 'cambiarEstado'])->middleware('permiso:administracion.puntos_no_retorno.modificar')->name('puntos_no_retorno.estado');
+
     Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
         ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
 });

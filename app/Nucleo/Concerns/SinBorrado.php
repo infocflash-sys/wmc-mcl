@@ -103,6 +103,35 @@ trait SinBorrado
         });
     }
 
+    /**
+     * FORZADO DE ESTADO (contingencia): cambia el estado salteando la maquina de estados. Solo lo llama
+     * ServicioCorrecciones, que ya comprobo permiso, motivo y puntos de no retorno. Deja la variable de sesion
+     * @wms_correccion en 1 unicamente durante el guardado (el trigger de la base la respeta) y la vuelve a cero siempre.
+     * Queda en el historial de estados y en la auditoria marcado como [FORZADO].
+     */
+    public function forzarEstado(string $codigoEstado, string $motivo): void
+    {
+        $anterior = (int) $this->estado_id;
+        $nuevo = Estado::idDe($this->entidadEstados, $codigoEstado);
+        if ($anterior === $nuevo) {
+            return;
+        }
+
+        DB::transaction(function () use ($nuevo, $anterior, $motivo) {
+            $this->motivoAuditoria = '[FORZADO] ' . $motivo;
+            $this->cambioEstadoAutorizado = true;
+            DB::statement('SET @wms_correccion = 1');
+            try {
+                $this->estado_id = $nuevo;
+                $this->save();
+            } finally {
+                DB::statement('SET @wms_correccion = 0');
+                $this->cambioEstadoAutorizado = false;
+            }
+            $this->escribirHistorial($anterior, $nuevo, '[FORZADO] ' . $motivo);
+        });
+    }
+
     /** Filtra por estado: `Usuario::conEstado('activo')->get()`. */
     public function scopeConEstado(Builder $consulta, string $codigoEstado): Builder
     {

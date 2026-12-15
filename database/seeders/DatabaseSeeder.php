@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             ConfiguracionSeeder::class,
             MaestrosSeeder::class,
             AereoSeeder::class,
+            CorreccionesSeeder::class,
         ]);
     }
 }

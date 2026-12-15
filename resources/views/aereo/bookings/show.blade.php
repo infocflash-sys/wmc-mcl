@@ -15,6 +15,9 @@
     </div>
 
     @include('componentes.acciones', ['modelo' => $booking, 'ruta' => 'aereo.bookings.accion'])
+    @if(auth()->user()->tienePermiso('aereo.bookings.corregir') || auth()->user()->tienePermiso('aereo.bookings.forzar_estado'))
+        <p><a class="btn secundario chico" href="{{ route('correcciones.show', ['booking', $booking->id]) }}">Corregir datos / estado…</a></p>
+    @endif
 
     <div class="grilla g-lateral" style="margin-top:16px">
         <div class="tarjeta tabla-wrap">
