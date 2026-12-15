@@ -89,6 +89,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/administracion/numeraciones/{numeracion}', [$N, 'update'])->middleware('permiso:administracion.numeraciones.modificar')->name('numeraciones.update');
 
     // Correccion controlada (generica; el permiso lo declara cada entidad) y sus puntos de no retorno
+    Route::post('/correcciones/revertir/{correccion}', [\App\Modulos\Administracion\Http\Controllers\AuditoriaRegistroController::class, 'revertir'])->whereNumber('correccion')->name('correcciones.revertir');
+    Route::get('/auditoria/{tabla}/{id}', [\App\Modulos\Administracion\Http\Controllers\AuditoriaRegistroController::class, 'show'])->where('tabla', '[a-z_]+')->whereNumber('id')
+        ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.registro');
     $C = \App\Nucleo\Http\CorreccionController::class;
     Route::get('/correcciones/{entidad}/{id}', [$C, 'show'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.show');
     Route::post('/correcciones/{entidad}/{id}', [$C, 'aplicar'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.aplicar');

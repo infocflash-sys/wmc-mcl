@@ -62,11 +62,11 @@ class ServicioCorrecciones
      * @param array<string,mixed> $nuevos campo => valor nuevo (los que no cambian se ignoran)
      * @throws OperacionNoPermitida|ValidationException
      */
-    public static function aplicar(string $entidad, int $id, array $nuevos, string $motivo): array
+    public static function aplicar(string $entidad, int $id, array $nuevos, string $motivo, ?int $revierte = null): array
     {
         $def = self::definicion($entidad);
 
-        return DB::transaction(function () use ($def, $entidad, $id, $nuevos, $motivo) {
+        return DB::transaction(function () use ($def, $entidad, $id, $nuevos, $motivo, $revierte) {
             $registro = $def['modelo']::lockForUpdate()->findOrFail($id);
             $cambios = [];
             foreach ($def['campos'] as $campo => $cfg) {
@@ -102,7 +102,7 @@ class ServicioCorrecciones
             $registro->conMotivoAuditoria('[CORRECCION] ' . $motivo)->save();
 
             foreach ($cambios as $campo => $c) {
-                self::registrar($entidad, $registro->getKey(), $campo, $c['antes'], $c['despues'], $motivo);
+                self::registrar($entidad, $registro->getKey(), $campo, $c['antes'], $c['despues'], $motivo, $revierte);
                 if (isset($def['despues'])) {
                     $def['despues']($registro, $campo, $c['antes']);
                 }
@@ -113,11 +113,11 @@ class ServicioCorrecciones
     }
 
     /** Fuerza el estado de un registro por fuera del circuito (respeta los puntos de no retorno). */
-    public static function forzarEstado(string $entidad, int $id, string $codigoEstado, string $motivo): void
+    public static function forzarEstado(string $entidad, int $id, string $codigoEstado, string $motivo, ?int $revierte = null): void
     {
         $def = self::definicion($entidad);
 
-        DB::transaction(function () use ($def, $entidad, $id, $codigoEstado, $motivo) {
+        DB::transaction(function () use ($def, $entidad, $id, $codigoEstado, $motivo, $revierte) {
             $registro = $def['modelo']::lockForUpdate()->findOrFail($id);
             if ($bloqueos = self::bloqueos($registro, $entidad, '_estado')) {
                 throw new OperacionNoPermitida('Punto de no retorno: ' . implode(' ', $bloqueos));
@@ -131,9 +131,64 @@ class ServicioCorrecciones
             }
             $anterior = $registro->estado->codigo;
             $registro->forzarEstado($codigoEstado, $motivo);
-            self::registrar($entidad, $registro->getKey(), '_estado', $anterior, $codigoEstado, $motivo);
+            self::registrar($entidad, $registro->getKey(), '_estado', $anterior, $codigoEstado, $motivo, $revierte);
             if (isset($def['despues'])) {
                 $def['despues']($registro, '_estado', $anterior);
+            }
+        });
+    }
+
+    /**
+     * Por que NO se puede revertir una correccion (o null si es seguro). Reglas:
+     *  - ya fue revertida (la reversion se puede revertir de nuevo, la original no);
+     *  - el registro cambio despues: el dato (o el estado) ya no vale lo que dejo esa correccion;
+     *  - hay un punto de no retorno activo; o el campo ya no es corregible.
+     */
+    public static function motivoNoRevertible(Correccion $c): ?string
+    {
+        if ($c->reversion()) {
+            return 'Ya fue revertida.';
+        }
+        $def = self::definicion($c->entidad);
+        $registro = $def['modelo']::find($c->registro_id);
+        if (! $registro) {
+            return 'El registro ya no existe.';
+        }
+        if ($bloqueos = self::bloqueos($registro, $c->entidad, $c->campo)) {
+            return implode(' ', $bloqueos);
+        }
+        if ($c->campo === '_estado') {
+            $hoy = $registro->estado->codigo;
+
+            return $hoy === $c->valor_nuevo ? null : "El estado cambió después (hoy: {$hoy}).";
+        }
+        $cfg = $def['campos'][$c->campo] ?? null;
+        if (! $cfg) {
+            return 'Ese campo ya no es corregible.';
+        }
+        $hoy = self::normalizar($cfg['tipo'], $registro->{$c->campo});
+
+        return self::iguales($cfg['tipo'], $hoy, self::normalizar($cfg['tipo'], $c->valor_nuevo)) ? null : 'El dato cambió después de esta corrección (hoy vale ' . (self::texto($hoy) ?? 'vacío') . ').';
+    }
+
+    /**
+     * Revierte una correccion: vuelve a poner el valor (o el estado) anterior COMO UNA CORRECCION NUEVA que apunta a la
+     * original (`revierte_id`). Pasa por las mismas validaciones y puntos de no retorno que cualquier correccion.
+     *
+     * @throws OperacionNoPermitida|ValidationException
+     */
+    public static function revertir(int $correccionId, string $motivo): void
+    {
+        DB::transaction(function () use ($correccionId, $motivo) {
+            $c = Correccion::lockForUpdate()->findOrFail($correccionId);
+            if ($razon = self::motivoNoRevertible($c)) {
+                throw new OperacionNoPermitida('No se puede revertir: ' . $razon);
+            }
+            $texto = "Reversión de #{$c->id}: {$motivo}";
+            if ($c->campo === '_estado') {
+                self::forzarEstado($c->entidad, $c->registro_id, (string) $c->valor_anterior, $texto, $c->id);
+            } else {
+                self::aplicar($c->entidad, $c->registro_id, [$c->campo => $c->valor_anterior], $texto, $c->id);
             }
         });
     }

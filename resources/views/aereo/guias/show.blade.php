@@ -19,6 +19,9 @@
     @if(auth()->user()->tienePermiso('aereo.guias.corregir') || auth()->user()->tienePermiso('aereo.guias.forzar_estado'))
         <p><a class="btn secundario chico" href="{{ route('correcciones.show', ['guia', $guia->id]) }}">Corregir datos / estado…</a></p>
     @endif
+    @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))
+        <p><a class="btn secundario chico" href="{{ route('auditoria.registro', ['aereo_guias', $guia->id]) }}">Historial completo</a></p>
+    @endif
 
     @php $atipico = (float) $guia->peso_bruto_kg > 0 && (float) $guia->peso_cobrable_kg > (float) $guia->peso_bruto_kg * \App\Modulos\Aereo\Modelos\Guia::factorMaxCobrable(); @endphp
     @if($atipico && $guia->peso_cobrable_aprobado)

@@ -24,7 +24,7 @@
                     <td>{{ $r->created_at->format('d/m/Y H:i:s') }}</td>
                     <td>{{ $r->usuario_email ?? 'sistema / anónimo' }}</td>
                     <td><code>{{ $r->evento }}</code></td>
-                    <td>{{ $r->entidad }}{{ $r->entidad_id ? ' #' . $r->entidad_id : '' }}</td>
+                    <td>@if($r->entidad_id)<a href="{{ route('auditoria.registro', [$r->entidad, $r->entidad_id]) }}" title="Ver todo el historial de este registro">{{ $r->entidad }} #{{ $r->entidad_id }}</a>@else{{ $r->entidad }}@endif</td>
                     <td>
                         @if($r->valores_anteriores)<pre>{{ json_encode($r->valores_anteriores, JSON_UNESCAPED_UNICODE) }}</pre>@endif
                         @if($r->valores_nuevos)<pre>{{ json_encode($r->valores_nuevos, JSON_UNESCAPED_UNICODE) }}</pre>@endif

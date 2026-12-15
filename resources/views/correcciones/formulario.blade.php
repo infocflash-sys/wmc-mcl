@@ -63,6 +63,7 @@
 
     <div class="tarjeta tabla-wrap">
         <h2>Correcciones anteriores de este registro</h2>
+        @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))<p class="ayuda">Para revertir una corrección o ver el antes y después completo, abra el <a href="{{ route('auditoria.registro', [(new ($def['modelo']))->getTable(), $registro->id]) }}">historial completo del registro</a>.</p>@endif
         <table>
             <thead><tr><th>Cuándo</th><th>Quién</th><th>Campo</th><th>Antes</th><th>Después</th><th>Motivo</th></tr></thead>
             <tbody>
