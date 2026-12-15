@@ -23,12 +23,24 @@
                 @error('clave')<div class="error-campo">{{ $message }}</div>@enderror
             @endunless
 
+            @if($usuario->exists)
+                <p class="suave">{{ $usuario->cliente_id ? 'Usuario externo del cliente: ' . $usuario->cliente->nombre . ' (no se puede cambiar de cliente; cree otro usuario).' : 'Personal interno.' }}</p>
+            @else
+                <label for="cliente_id">Cliente (solo para usuarios externos)</label>
+                <select id="cliente_id" name="cliente_id">
+                    <option value="">— Personal interno (sin cliente) —</option>
+                    @foreach(\App\Modulos\Maestros\Modelos\Cliente::conEstado('activo')->orderBy('nombre')->get() as $cli)<option value="{{ $cli->id }}" @selected(old('cliente_id') == $cli->id)>{{ $cli->nombre }}</option>@endforeach
+                </select>
+                <div class="ayuda">Un usuario externo pertenece a UN solo cliente, ve únicamente la información de ese cliente y solo admite roles de ámbito cliente. No se puede cambiar después.</div>
+                @error('cliente_id')<div class="error-campo">{{ $message }}</div>@enderror
+            @endif
+
             <label>Roles</label>
             @foreach($roles as $rol)
                 <label style="font-weight:400; margin:4px 0">
                     <input type="checkbox" name="roles[]" value="{{ $rol->id }}"
                         @checked(in_array($rol->id, old('roles', $rolesDelUsuario)))>
-                    {{ $rol->nombre }} <span style="color:var(--suave)">— {{ $rol->descripcion }}</span>
+                    {{ $rol->nombre }} @if($rol->ambito === 'cliente')<span class="etiqueta en_proceso">cliente</span>@endif <span style="color:var(--suave)">— {{ $rol->descripcion }}</span>
                 </label>
             @endforeach
             @error('roles')<div class="error-campo">{{ $message }}</div>@enderror

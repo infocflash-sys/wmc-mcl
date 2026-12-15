@@ -6,7 +6,7 @@
             <li>
                 <strong>{{ $h->estadoNuevo->nombre }}</strong>
                 @if($h->estadoAnterior)<span class="suave"> (antes: {{ $h->estadoAnterior->nombre }})</span>@endif
-                @if($h->motivo)<div>{{ $h->motivo }}</div>@endif
+                @if($h->motivo && ! auth()->user()->cliente_id)<div>{{ $h->motivo }}</div>@endif   {{-- los motivos internos no se muestran a clientes --}}
                 <div class="cuando">{{ $h->created_at->format('d/m/Y H:i') }} UTC</div>
             </li>
         @empty

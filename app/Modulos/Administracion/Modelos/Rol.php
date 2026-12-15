@@ -19,7 +19,7 @@ class Rol extends Model
 
     protected $table = 'roles';
     protected string $entidadEstados = 'rol';
-    protected $fillable = ['codigo', 'nombre', 'descripcion', 'estado_id'];
+    protected $fillable = ['codigo', 'nombre', 'descripcion', 'ambito', 'estado_id'];
 
     /** Roles del sistema: no se desactivan ni se les quitan permisos (garantizan que siempre haya quien administre). */
     public const PROTEGIDOS = ['administrador'];
@@ -50,6 +50,10 @@ class Rol extends Model
 
     private function fijarEstadoPermiso(Permiso $permiso, string $codigoEstado): void
     {
+        // Un rol de cliente solo admite permisos marcados como externos (seguros para un cliente): jamas uno interno.
+        if ($codigoEstado === 'activo' && $this->ambito === 'cliente' && ! $permiso->externo) {
+            throw new \App\Nucleo\Excepciones\OperacionNoPermitida("El rol de cliente no admite el permiso interno «{$permiso->codigo}».");
+        }
         $nuevo = Estado::idDe('asignacion', $codigoEstado);
         $actual = $this->permisos()->where('permisos.id', $permiso->id)->first()?->pivot->estado_id;
 

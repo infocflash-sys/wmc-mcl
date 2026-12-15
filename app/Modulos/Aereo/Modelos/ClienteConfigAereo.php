@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /** Configuracion de un cliente para el modulo aereo (una fila por cliente). Estados: activo, inactivo. */
 class ClienteConfigAereo extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     public const MODOS_SCREENING = ['ninguno' => 'Sin screening de MCL', 'mcl_completo' => 'MCL hace el screening completo', 'mcl_agente' => 'MCL como agente (el cliente lo gestiona)'];
 
@@ -32,5 +32,11 @@ class ClienteConfigAereo extends Model
     public function tipoBookingDefecto(): BelongsTo
     {
         return $this->belongsTo(TipoBooking::class, 'tipo_booking_defecto_id');
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('cliente_id', $clienteId);
     }
 }

@@ -18,6 +18,13 @@
         @else
             <p class="suave">Código: <span class="mono">{{ $rol->codigo }}</span> (no se modifica)</p>
         @endunless
+        @unless($rol->exists)
+            <label for="ambito">Ámbito</label>
+            <select id="ambito" name="ambito"><option value="interno">Interno (personal de la empresa)</option><option value="cliente" @selected(old('ambito') === 'cliente')>Cliente (usuarios externos de un cliente)</option></select>
+            <div class="ayuda">No se cambia después. Un rol de cliente solo admite permisos marcados como externos.</div>
+        @else
+            <p class="suave">Ámbito: <strong>{{ $rol->ambito === 'cliente' ? 'Cliente (externo)' : 'Interno' }}</strong> (no se modifica)</p>
+        @endunless
         @include('componentes.campo', ['nombre' => 'nombre', 'etiqueta' => 'Nombre', 'valor' => $rol->nombre, 'requerido' => true, 'attrs' => 'maxlength="80"'])
         @include('componentes.campo', ['nombre' => 'descripcion', 'etiqueta' => 'Descripción', 'valor' => $rol->descripcion, 'attrs' => 'maxlength="255"'])
         @if(! $rol->exists || ! $rol->esProtegido())
@@ -38,8 +45,8 @@
                         @php $propio = auth()->user()->tienePermiso($p->codigo); $marcado = in_array($p->codigo, old('permisos', $marcados), true); @endphp
                         <label class="check" style="margin:2px 0" title="{{ $p->codigo }}">
                             <input type="checkbox" name="permisos[]" value="{{ $p->codigo }}" @checked($marcado)
-                                @disabled($rol->esProtegido() || (! $propio && ! $marcado))>
-                            <span>{{ $p->nombre }}<br><span class="suave mono" style="font-size:11px">{{ $p->codigo }}</span></span>
+                                @disabled($rol->esProtegido() || (! $propio && ! $marcado) || ($rol->ambito === 'cliente' && ! $p->externo))>
+                            <span>{{ $p->nombre }}@if($p->externo) <span class="etiqueta en_proceso">externo</span>@endif<br><span class="suave mono" style="font-size:11px">{{ $p->codigo }}</span></span>
                         </label>
                     @endforeach
                 </div>

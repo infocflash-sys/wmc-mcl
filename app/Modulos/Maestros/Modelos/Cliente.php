@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Cliente extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     protected $table = 'clientes';
     protected string $entidadEstados = 'cliente';
@@ -27,5 +27,11 @@ class Cliente extends Model
     public function direcciones(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(ClienteDireccion::class);
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('clientes.id', $clienteId);
     }
 }

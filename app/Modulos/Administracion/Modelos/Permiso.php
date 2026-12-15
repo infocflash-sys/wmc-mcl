@@ -17,7 +17,12 @@ class Permiso extends Model
 
     protected $table = 'permisos';
     protected string $entidadEstados = 'permiso';
-    protected $fillable = ['modulo_id', 'codigo', 'nombre', 'estado_id'];
+    protected $fillable = ['modulo_id', 'codigo', 'nombre', 'externo', 'estado_id'];
+
+    protected function casts(): array
+    {
+        return ['externo' => 'boolean'];
+    }
 
     public function modulo(): BelongsTo
     {

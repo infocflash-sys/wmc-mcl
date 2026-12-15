@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /** Persona de contacto de un cliente. Estados: activo, inactivo. Nunca se borra. */
 class ClienteContacto extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     public const TIPOS = ['comercial' => 'Comercial', 'operaciones' => 'Operaciones', 'facturacion' => 'Facturación', 'cobranzas' => 'Cobranzas', 'otro' => 'Otro'];
 
@@ -26,5 +26,11 @@ class ClienteContacto extends Model
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Cliente::class);
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('cliente_id', $clienteId);
     }
 }

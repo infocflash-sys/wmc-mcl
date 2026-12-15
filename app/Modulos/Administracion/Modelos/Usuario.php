@@ -7,7 +7,9 @@ use App\Nucleo\Concerns\Auditable;
 use App\Nucleo\Concerns\SinBorrado;
 use App\Nucleo\Estados\Estado;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Nucleo\Excepciones\OperacionNoPermitida;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\DB;
 
@@ -22,7 +24,7 @@ class Usuario extends Authenticatable
     protected $table = 'usuarios';
     protected string $entidadEstados = 'usuario';
 
-    protected $fillable = ['nombre', 'email', 'clave', 'estado_id', 'ultimo_acceso_en', 'debe_cambiar_clave', 'clave_cambiada_en', 'intentos_fallidos'];
+    protected $fillable = ['nombre', 'email', 'clave', 'estado_id', 'cliente_id', 'ultimo_acceso_en', 'debe_cambiar_clave', 'clave_cambiada_en', 'intentos_fallidos'];
     protected $hidden = ['clave', 'recordar_token'];
 
     /** Campos que no se escriben en la auditoria (se anota '[modificado]'). */
@@ -64,6 +66,18 @@ class Usuario extends Authenticatable
         return 'recordar_token';
     }
 
+    /** Cliente al que pertenece un usuario EXTERNO (null = personal interno). Un usuario externo pertenece a uno solo. */
+    public function cliente(): BelongsTo
+    {
+        return $this->belongsTo(\App\Modulos\Maestros\Modelos\Cliente::class, 'cliente_id')->withoutGlobalScopes();
+    }
+
+    /** true si es un usuario de cliente: solo ve y trabaja con la informacion de su propio cliente. */
+    public function esExterno(): bool
+    {
+        return $this->cliente_id !== null;
+    }
+
     // --- Roles y permisos ---
 
     /** Todas las asignaciones de rol (el `estado_id` del pivote dice si siguen vigentes). */
@@ -87,6 +101,12 @@ class Usuario extends Authenticatable
 
     private function fijarEstadoRol(Rol $rol, string $codigoEstado): void
     {
+        // Ambito: un usuario de cliente solo recibe roles de cliente, y el personal interno nunca roles de cliente.
+        if ($codigoEstado === 'activo' && ($rol->ambito === 'cliente') !== $this->esExterno()) {
+            throw new OperacionNoPermitida($this->esExterno()
+                ? 'Un usuario de cliente solo puede tener roles de ámbito cliente.'
+                : 'Los roles de ámbito cliente son solo para usuarios de un cliente.');
+        }
         $nuevo = Estado::idDe('asignacion', $codigoEstado);
         $actual = $this->roles()->where('roles.id', $rol->id)->first()?->pivot->estado_id;
 

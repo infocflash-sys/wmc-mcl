@@ -25,6 +25,7 @@
 <div class="app">
     <aside class="menu">
         <div class="logo">WMS MCL<small>Plataforma de carga</small></div>
+        @if(auth()->user()->cliente_id)<div class="empresa"><small>Portal de cliente</small>{{ auth()->user()->cliente->nombre }}</div>@endif
         <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'activo' : '' }}">@include('componentes.icono', ['n' => 'panel'])<span>Panel</span></a>
         @foreach($grupos as $titulo => $entradas)
             @php $visibles = collect($entradas)->filter(fn ($e) => auth()->user()->tienePermiso($e[2])); @endphp

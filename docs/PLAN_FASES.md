@@ -46,3 +46,11 @@ La plataforma tiene un **perfil de cliente** donde los propios clientes **hacen 
 - **Fundación ya (afecta a todos los módulos):** usuario externo ligado a su cliente + aislamiento por cliente en TODA consulta y acción (un cliente jamás ve ni toca datos de otro), con pruebas de aislamiento.
 - **Fase "Portal de clientes"** (después de las tareas 6 y 7 de administración y antes de Operación aérea): menú y pantallas propias, carga de bookings/guías, **importación de Excel** (plantilla, vista previa, validación fila por fila, informe de errores, idempotencia por hash de fila, lotes que nunca se borran), seguimiento del estado de sus cargas y documentos.
 - **Pendiente de definir con el usuario:** columnas del Excel actual, qué puede editar el cliente y hasta cuándo (corte), si un usuario puede pertenecer a varios clientes, si ve cargos/facturas, si se mantiene la sincronización con Google Sheets además del Excel.
+
+### Acceso de clientes — fundación HECHA (2026-12-16) y decisiones del usuario
+Decisiones: **el cliente solo puede subir información y consultarla**; **un usuario de cliente pertenece a UN solo cliente** y no ve nada fuera de su información; **Excel y Google Sheets conviven** (por ahora). El usuario aportará un Excel de ejemplo (2026-12-17).
+Hecho (17 pruebas en `tests/Feature/AccesoClientesTest.php`):
+- `usuarios.cliente_id` (inmutable tras crear), `roles.ambito` (interno/cliente, inmutable) y `permisos.externo`; un rol de cliente solo admite permisos externos; el ámbito del rol debe coincidir con el del usuario (modelo y pantallas).
+- **Filtro global por cliente** (`LimitadoPorCliente`) en Booking, Guía, Recepción, Bulto, Vuelo, Cliente, contactos, direcciones y config aérea: listados, fichas, relaciones y conteos solo ven lo propio; un id ajeno da 404 (no 403) para no revelar que existe.
+- El cliente hoy solo consulta (permisos `ver` externos), no entra a ninguna pantalla interna, no ve motivos internos del historial; el menú muestra la empresa.
+Pendiente del portal (cuando llegue el Excel): permisos de **carga** (booking/guía/importación), importación con vista previa, validación y lotes, y la lista de vuelos disponibles para reservar (hoy el filtro oculta vuelos donde el cliente no tiene bookings).

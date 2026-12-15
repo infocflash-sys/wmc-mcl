@@ -38,11 +38,17 @@ class UsuarioController extends Controller
             'nombre' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160', 'unique:usuarios,email'],
             'clave' => ['required', 'string', 'min:10', new ReglaClaveSegura($peticion->input('email'))],
+            'cliente_id' => ['nullable', 'integer', 'exists:clientes,id'],   // solo al crear: un usuario externo es de UN cliente y no cambia
             'roles' => ['array'],
             'roles.*' => ['integer', 'exists:roles,id'],
         ]);
 
+        if ($error = $this->incoherenciaDeAmbito($datos['cliente_id'] ?? null, $datos['roles'] ?? [])) {
+            return back()->withErrors(['roles' => $error])->withInput();
+        }
+
         $usuario = Usuario::create([
+            'cliente_id' => $datos['cliente_id'] ?? null,
             'nombre' => $datos['nombre'],
             'email' => $datos['email'],
             'clave' => $datos['clave'],
@@ -72,6 +78,10 @@ class UsuarioController extends Controller
             'roles' => ['array'],
             'roles.*' => ['integer', 'exists:roles,id'],
         ]);
+
+        if ($error = $this->incoherenciaDeAmbito($usuario->cliente_id, $datos['roles'] ?? [])) {
+            return back()->withErrors(['roles' => $error])->withInput();
+        }
 
         // Un usuario no puede dejarse a si mismo sin ningun rol (se quedaria sin acceso).
         if ($usuario->is($peticion->user()) && empty($datos['roles'])) {
@@ -114,6 +124,24 @@ class UsuarioController extends Controller
         ServicioAuditoria::registrar('reset_clave', 'usuarios', $usuario->id, null, ['motivo' => $peticion->input('motivo')]);
 
         return redirect()->route('usuarios.index')->with('ok', "Clave temporal de {$usuario->email}: {$temporal} (se muestra una sola vez; deberá cambiarla al ingresar).");
+    }
+
+    /** Mensaje de error si los roles elegidos no coinciden con el ambito del usuario (externo/interno), o null si estan bien. */
+    private function incoherenciaDeAmbito(?int $clienteId, array $idsRoles): ?string
+    {
+        $ambitos = Rol::whereIn('id', $idsRoles)->pluck('ambito')->unique()->all();
+        if ($clienteId !== null) {
+            if ($ambitos === []) {
+                return 'Un usuario de cliente necesita al menos un rol de cliente.';
+            }
+            if ($ambitos !== ['cliente']) {
+                return 'Un usuario de cliente solo puede tener roles de ámbito cliente.';
+            }
+        } elseif (in_array('cliente', $ambitos, true)) {
+            return 'Los roles de ámbito cliente son solo para usuarios de un cliente (elija el cliente).';
+        }
+
+        return null;
     }
 
     /** Roles que se pueden asignar (solo los activos). */

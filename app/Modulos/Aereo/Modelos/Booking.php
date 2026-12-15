@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Booking extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     protected $table = 'aereo_bookings';
     protected string $entidadEstados = 'booking';
@@ -32,7 +32,7 @@ class Booking extends Model
     {
         // CORRIGE: la referencia permitia crear bookings sobre vuelos ya cerrados o cancelados.
         static::creating(function (Booking $booking) {
-            $vuelo = Vuelo::find($booking->vuelo_id);
+            $vuelo = Vuelo::withoutGlobalScopes()->find($booking->vuelo_id);   // sin filtro de cliente: es una regla del sistema
             if ($vuelo && ! $vuelo->admiteBookings()) {
                 throw new OperacionNoPermitida('El vuelo esta cerrado o cancelado: no admite nuevos bookings.');
             }
@@ -118,5 +118,11 @@ class Booking extends Model
         } elseif (! $todasDespachadas && $this->estaEn('despachado')) {
             $this->cambiarEstado('en_proceso', 'Una guia dejo de estar despachada');
         }
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('cliente_id', $clienteId);
     }
 }

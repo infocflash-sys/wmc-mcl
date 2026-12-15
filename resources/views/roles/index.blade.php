@@ -11,12 +11,13 @@
 
     <div class="tarjeta tabla-wrap">
         <table>
-            <thead><tr><th>Rol</th><th>Código</th><th class="derecha">Permisos</th><th class="derecha">Usuarios</th><th>Estado</th><th></th></tr></thead>
+            <thead><tr><th>Rol</th><th>Código</th><th>Ámbito</th><th class="derecha">Permisos</th><th class="derecha">Usuarios</th><th>Estado</th><th></th></tr></thead>
             <tbody>
             @foreach($roles as $rol)
                 <tr class="{{ $rol->estado->codigo === 'inactivo' ? 'anulado' : '' }}">
                     <td><strong>{{ $rol->nombre }}</strong>@if($rol->esProtegido()) <span class="etiqueta">del sistema</span>@endif<div class="suave">{{ $rol->descripcion }}</div></td>
                     <td class="mono">{{ $rol->codigo }}</td>
+                    <td>{{ $rol->ambito === 'cliente' ? 'Cliente' : 'Interno' }}</td>
                     <td class="derecha">{{ $rol->permisos->count() }}</td>
                     <td class="derecha">{{ $usuariosPorRol[$rol->id] ?? 0 }}</td>
                     <td><span class="etiqueta {{ $rol->estado->codigo }}">{{ $rol->estado->nombre }}</span></td>

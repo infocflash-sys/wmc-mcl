@@ -19,7 +19,7 @@ class RolesAbmTest extends TestCase
     {
         $admin = $this->crearUsuario('administrador');
 
-        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'supervisor', 'nombre' => 'Supervisor', 'descripcion' => 'Supervisa'])
+        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'supervisor', 'nombre' => 'Supervisor', 'descripcion' => 'Supervisa', 'ambito' => 'interno'])
             ->assertRedirect();
         $rol = Rol::where('codigo', 'supervisor')->firstOrFail();
         $this->assertTrue($rol->estaEn('activo'));
@@ -37,8 +37,8 @@ class RolesAbmTest extends TestCase
     public function test_codigo_invalido_o_repetido_se_rechaza_y_no_se_cambia_despues(): void
     {
         $admin = $this->crearUsuario('administrador');
-        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'Mal Codigo!', 'nombre' => 'X'])->assertSessionHasErrors('codigo');
-        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'operador', 'nombre' => 'X'])->assertSessionHasErrors('codigo');
+        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'Mal Codigo!', 'nombre' => 'X', 'ambito' => 'interno'])->assertSessionHasErrors('codigo');
+        $this->actingAs($admin)->post(route('roles.store'), ['codigo' => 'operador', 'nombre' => 'X', 'ambito' => 'interno'])->assertSessionHasErrors('codigo');
 
         $rol = Rol::where('codigo', 'operador')->first();
         $this->actingAs($admin)->put(route('roles.update', $rol), ['nombre' => 'Operador nuevo', 'codigo' => 'otro'])->assertSessionHasNoErrors();
@@ -114,7 +114,7 @@ class RolesAbmTest extends TestCase
         $gerente = $this->crearUsuario('gerente');
         $this->actingAs($gerente)->get(route('roles.index'))->assertForbidden();     // el gerente base no ve roles
         $this->actingAs($gerente)->get(route('roles.create'))->assertForbidden();
-        $this->actingAs($gerente)->post(route('roles.store'), ['codigo' => 'abc', 'nombre' => 'X'])->assertForbidden();
+        $this->actingAs($gerente)->post(route('roles.store'), ['codigo' => 'abc', 'nombre' => 'X', 'ambito' => 'interno'])->assertForbidden();
     }
 
     public function test_las_pantallas_de_roles_cargan(): void

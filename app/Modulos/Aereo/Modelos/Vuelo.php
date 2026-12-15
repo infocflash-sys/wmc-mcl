@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Vuelo extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     protected $table = 'aereo_vuelos';
     protected string $entidadEstados = 'vuelo';
@@ -122,5 +122,11 @@ class Vuelo extends Model
     public function reabrir(string $motivo): void
     {
         $this->cambiarEstado('reabierto', $motivo);
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->whereHas('bookings', fn ($b) => $b->withoutGlobalScopes()->where('cliente_id', $clienteId));
     }
 }

@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Bulto extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     protected $table = 'aereo_bultos';
     protected string $entidadEstados = 'bulto';
@@ -61,5 +61,11 @@ class Bulto extends Model
     {
         $this->cambiarEstado('anulado', $motivo);
         $this->recepcion->guia->sincronizarRecepcion();
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->whereHas('recepcion', fn ($r) => $r->withoutGlobalScopes()->whereHas('guia', fn ($g) => $g->withoutGlobalScopes()->whereHas('booking', fn ($b) => $b->withoutGlobalScopes()->where('cliente_id', $clienteId))));
     }
 }

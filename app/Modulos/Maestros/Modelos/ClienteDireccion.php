@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /** Direccion de un cliente (fiscal, comercial, de entrega o de retiro). Estados: activo, inactivo. Nunca se borra. */
 class ClienteDireccion extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
 
     public const TIPOS = ['fiscal' => 'Fiscal', 'comercial' => 'Comercial', 'entrega' => 'Entrega', 'retiro' => 'Retiro'];
 
@@ -21,5 +21,11 @@ class ClienteDireccion extends Model
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Cliente::class);
+    }
+
+    /** AISLAMIENTO POR CLIENTE (ver LimitadoPorCliente): como se llega desde este modelo hasta el cliente. */
+    public function restringirACliente(\Illuminate\Database\Eloquent\Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('cliente_id', $clienteId);
     }
 }

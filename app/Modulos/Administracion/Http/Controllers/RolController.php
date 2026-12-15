@@ -48,6 +48,7 @@ class RolController extends Controller
             'codigo' => ['required', 'regex:/^[a-z][a-z0-9_]{2,39}$/', 'unique:roles,codigo'],
             'nombre' => ['required', 'string', 'max:80'],
             'descripcion' => ['nullable', 'string', 'max:255'],
+            'ambito' => ['required', Rule::in(['interno', 'cliente'])],   // no se cambia despues de crear el rol
         ], ['codigo.regex' => 'El código usa minúsculas, números y guion bajo (3 a 40 caracteres, empieza con letra).']);
 
         $rol = Rol::create($datos + ['estado_id' => Estado::idDe('rol', 'activo')]);
@@ -91,6 +92,13 @@ class RolController extends Controller
         $actuales = $rol->permisos()->wherePivot('estado_id', $vigente)->pluck('permisos.codigo')->all();
         $nuevos = array_diff($marcados, $actuales);
 
+        // Rol de cliente: solo permisos externos.
+        if ($rol->ambito === 'cliente') {
+            $internos = Permiso::whereIn('codigo', $marcados)->where('externo', false)->pluck('codigo')->all();
+            if ($internos) {
+                return back()->withErrors(['permisos' => 'Un rol de cliente no admite permisos internos: ' . implode(', ', $internos)]);
+            }
+        }
         // Escalada de privilegios: solo se puede dar lo que uno mismo tiene.
         $noPropios = array_values(array_filter($nuevos, fn ($c) => ! $actor->tienePermiso($c)));
         if ($noPropios) {

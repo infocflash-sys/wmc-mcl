@@ -47,3 +47,6 @@ tests/Feature/        pruebas de las reglas (no-borrado, auditoría, permisos, l
 
 ## Diseño visual (gustos del usuario, 2026-12-16)
 La parte gráfica es muy importante. Fondo con **foto HD acorde al tema (carga aérea), difuminada** (`public/img/fondo-carga-aerea.jpg`, C-17 de la USAF, dominio público; alternativa civil `fondo-carga-aerea-beluga.jpg`), con capa clara encima; tarjetas/tablas blancas opacas y títulos sobre "cristal" translúcido para no depender de la foto. Contrastes medidos (WCAG AA mínimo) en `public/guia-estilo.html`. Antes de dar una pantalla por terminada, mirar su captura y mostrársela al usuario. Detalle en la memoria `feedback_diseno_ui_fondo.md`.
+
+## Acceso de clientes externos (2026-12-16)
+Un usuario con `cliente_id` pertenece a UN solo cliente (no cambia) y solo ve/sube la información de ese cliente; solo admite roles de `ambito` cliente, y esos roles solo permisos `externo`. El aislamiento es un filtro global de Eloquent (`App\Nucleo\Concerns\LimitadoPorCliente`): **todo modelo nuevo con datos de un cliente debe usar ese rasgo e implementar `restringirACliente()`**, y su prueba de aislamiento va en `tests/Feature/AccesoClientesTest.php`. Detalle y pendientes del portal en `docs/PLAN_FASES.md`.

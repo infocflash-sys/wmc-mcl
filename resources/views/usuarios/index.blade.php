@@ -13,12 +13,13 @@
 
     <div class="tarjeta">
         <table>
-            <thead><tr><th>Nombre</th><th>Correo</th><th>Estado</th><th>Último acceso</th><th>Acciones</th></tr></thead>
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Cliente</th><th>Estado</th><th>Último acceso</th><th>Acciones</th></tr></thead>
             <tbody>
             @foreach($usuarios as $u)
                 <tr>
                     <td>{{ $u->nombre }}</td>
                     <td>{{ $u->email }}</td>
+                    <td>{{ $u->cliente_id ? $u->cliente->nombre : 'Interno' }}</td>
                     <td><span class="etiqueta {{ $u->estado->codigo }}">{{ $u->estado->nombre }}</span></td>
                     <td>{{ $u->ultimo_acceso_en?->format('d/m/Y H:i') ?? '—' }}</td>
                     <td>
