@@ -12,7 +12,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 | **2b — Facturación** | La factura es el **producto de la liquidación**: replica sus valores (snapshot inmutable) con validez legal. Una por vuelo+cliente, numeración secuencial, notas de crédito, recibos e imputaciones (cobranza), tablero de pendientes. | Pendiente (al final, orden pedido por el usuario) |
 | **3 — Operación aérea** | ULD (cierre obligatorio), screening y K9 con cola de resolución, holds con SLA, DO y tracking del camión (6 hitos con GPS/foto). | Pendiente |
 | **4 — Almacén** | Recibos de almacén (WR), despachos en contenedor, servicios de bodega, un solo pipeline cargo→factura. | Pendiente |
-| **5 — Marítimo** | No existe en la plataforma de referencia: se diseña con las reglas de la operación (pendiente de requisitos). | Pendiente de requisitos |
+| **5 — Marítimo** | En la referencia hay acceso `seafreight` (15 usuarios cliente de LI-Sodimac y personal) pero **ninguna colección con datos** (relevamiento 2026-12-16): se diseña con las reglas que aporte el usuario. | Pendiente de requisitos |
 | **6 — Integraciones** | Lectura de hojas de clientes, API para clientes, mails de screening, interfaz con contabilidad. | Pendiente |
 
 ## Decisiones de diseño
@@ -54,3 +54,6 @@ Hecho (17 pruebas en `tests/Feature/AccesoClientesTest.php`):
 - **Filtro global por cliente** (`LimitadoPorCliente`) en Booking, Guía, Recepción, Bulto, Vuelo, Cliente, contactos, direcciones y config aérea: listados, fichas, relaciones y conteos solo ven lo propio; un id ajeno da 404 (no 403) para no revelar que existe.
 - El cliente hoy solo consulta (permisos `ver` externos), no entra a ninguna pantalla interna, no ve motivos internos del historial; el menú muestra la empresa.
 Pendiente del portal (cuando llegue el Excel): permisos de **carga** (booking/guía/importación), importación con vista previa, validación y lotes, y la lista de vuelos disponibles para reservar (hoy el filtro oculta vuelos donde el cliente no tiene bookings).
+
+### Impacto del relevamiento 2026-12-16 (ver `../wms/relevamiento/RELEVAMIENTO.md`)
+Entran antes de Operación aérea: (1) **Documentos con versiones** por guía/vuelo/retiro (ccsp, 7512, hawb, do_tsa, import_awb, manifiesto, distribución); (2) **Pedidos de retiro** como entidad con sus documentos; (3) **Portal de cliente**: carga limitada a lo propio + importación de Excel (cuando llegue el ejemplo) + **API v1 de consulta con claves** (la referencia es solo GET); (4) **permisos por usuario** además de por rol (`ver cargos`); (5) mapear los 5 maestros de clientes de la referencia a `clientes`; (6) revisar la doble factura de GVM antes de migrar; (7) aclarar con el usuario dónde viven los datos de marítimo (Fase 5).
