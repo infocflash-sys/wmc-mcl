@@ -40,3 +40,9 @@ Significado de `flight_status` vacío y `hold=pending`; si `dispatched` del vuel
 - **#18 Zona horaria** → fechas UTC y zona horaria declarada por aeropuerto.
 - Además: CHECK en base (origen≠destino, corte≤salida, AWB de 11 dígitos, pesos ≥ 0) y cierre forzado de recepción con motivo.
 Pendientes de este módulo: armado en ULD obligatorio para despachar (Fase 3), holds, screening, DO/tracking.
+
+## Requisito nuevo (2026-12-16, dicho por el usuario): perfil único de CLIENTES con autogestión
+La plataforma tiene un **perfil de cliente** donde los propios clientes **hacen sus cargas e importan Excel con datos**. En el análisis de la referencia había señales (el rol `client` es el más numeroso: 40 de 73 usuarios; `user_roles.client_id` limita lo que ve cada uno; "documentos del cliente" en el booking; hojas de cliente sincronizadas y `clientapi`), pero se trataron como "integraciones" de la Fase 6 y no como un perfil central. Corrección de rumbo:
+- **Fundación ya (afecta a todos los módulos):** usuario externo ligado a su cliente + aislamiento por cliente en TODA consulta y acción (un cliente jamás ve ni toca datos de otro), con pruebas de aislamiento.
+- **Fase "Portal de clientes"** (después de las tareas 6 y 7 de administración y antes de Operación aérea): menú y pantallas propias, carga de bookings/guías, **importación de Excel** (plantilla, vista previa, validación fila por fila, informe de errores, idempotencia por hash de fila, lotes que nunca se borran), seguimiento del estado de sus cargas y documentos.
+- **Pendiente de definir con el usuario:** columnas del Excel actual, qué puede editar el cliente y hasta cuándo (corte), si un usuario puede pertenecer a varios clientes, si ve cargos/facturas, si se mantiene la sincronización con Google Sheets además del Excel.
