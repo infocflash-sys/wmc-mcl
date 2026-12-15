@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="{{ asset('css/wms.css') }}">
 </head>
 <body>
+{{-- Fondo: foto HD de carga aerea (NASA/KSC, dominio publico), desenfocada y cubierta por una capa clara para no restar legibilidad. --}}
+<div class="fondo-imagen" aria-hidden="true"></div>
 @php
     /* Menu: cada entrada aparece solo si el usuario tiene el permiso de verla. [ruta base, etiqueta, permiso] */
     $grupos = [

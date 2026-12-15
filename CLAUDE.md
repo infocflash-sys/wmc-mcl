@@ -44,3 +44,6 @@ tests/Feature/        pruebas de las reglas (no-borrado, auditoría, permisos, l
 - La tabla `sessions` es del framework (transitoria) y es la única excepción a la regla de no-borrado.
 - Los datos de la plataforma de referencia **no se copian** en esta etapa (tienen salarios y datos de choferes). Datos de prueba por seeders.
 - Correo de usuario: único sin distinguir mayúsculas (colación `utf8mb4_unicode_ci`), guardado en minúsculas.
+
+## Diseño visual (gustos del usuario, 2026-12-16)
+La parte gráfica es muy importante. Fondo con **foto HD acorde al tema (carga aérea), difuminada** (`public/img/fondo-carga-aerea.jpg`, NASA/KSC, dominio público), con capa clara encima; tarjetas/tablas blancas opacas y títulos sobre "cristal" translúcido para no depender de la foto. Contrastes medidos (WCAG AA mínimo) en `public/guia-estilo.html`. Antes de dar una pantalla por terminada, mirar su captura y mostrársela al usuario. Detalle en la memoria `feedback_diseno_ui_fondo.md`.
