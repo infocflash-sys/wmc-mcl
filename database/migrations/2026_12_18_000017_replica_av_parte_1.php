@@ -111,7 +111,7 @@ return new class extends Migration
             $t->unsignedBigInteger('estado_id')->nullable();
             $t->unsignedBigInteger('vuelo_id')->nullable()->index('ix_0fglttv')->comment('referencia parcial (96 % de los ids existe)');
             $t->string('vuelo_id_origen', 80)->nullable();
-            $t->string('awb_numero', 176)->nullable();
+            $t->text('awb_numero')->nullable();
             $t->string('event', 39)->nullable();
             $t->text('detail')->nullable();
             $t->string('usuario', 62)->nullable()->comment('dato personal');

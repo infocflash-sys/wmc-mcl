@@ -177,7 +177,7 @@ return new class extends Migration
             $t->string('estado', 20)->nullable();
             $t->json('creado_en')->nullable();
             $t->string('awb_2nd', 22)->nullable();
-            $t->string('vuelo_numero', 33)->nullable();
+            $t->text('vuelo_numero')->nullable();
             $t->string('system_vuelo', 23)->nullable();
             $t->string('etd', 190)->nullable();
             $t->string('resolved_por', 25)->nullable()->comment('dato personal');

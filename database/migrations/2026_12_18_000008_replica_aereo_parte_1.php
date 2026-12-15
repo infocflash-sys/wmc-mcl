@@ -224,7 +224,7 @@ return new class extends Migration
             $t->double('vol_peso_kg')->nullable();
             $t->string('embalaje_tipo', 20)->nullable();
             $t->string('condicion', 20)->nullable();
-            $t->string('notas', 32)->nullable();
+            $t->text('notas')->nullable();
             $t->string('codigo_barras', 26)->nullable();
             $t->dateTime('creado_en', 3)->nullable();
             $t->string('creado_por', 47)->nullable()->comment('dato personal');

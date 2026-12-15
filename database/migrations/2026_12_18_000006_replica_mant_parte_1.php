@@ -150,7 +150,7 @@ return new class extends Migration
             $t->string('proveedores', 58)->nullable();
             $t->string('ultimo_login', 39)->nullable();
             $t->json('usuario_roles')->nullable();
-            $t->string('motivo', 175)->nullable();
+            $t->text('motivo')->nullable();
             $t->unsignedBigInteger('por_id')->nullable()->index('ix_1h5aqc9');
             $t->dateTime('cuando', 3)->nullable();
             $t->string('coleccion', 28)->nullable();
