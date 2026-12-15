@@ -47,3 +47,14 @@ Route::post('/aereo/recepciones/{id}/bultos', [RecepcionController::class, 'regi
     ->middleware('permiso:aereo.bultos.crear')->name('aereo.recepciones.bultos');
 Route::post('/aereo/recepciones/{id}/bultos/{bultoId}/anular', [RecepcionController::class, 'anularBulto'])->whereNumber(['id', 'bultoId'])
     ->middleware('permiso:aereo.bultos.cambiar_estado')->name('aereo.recepciones.bultos.anular');
+
+// Catalogos de configuracion del aereo (tipos de booking y de carga): alta, edicion y cambio de estado. Sin borrado.
+foreach (['tipos_booking' => ['tipos-booking', \App\Modulos\Aereo\Http\Controllers\TipoBookingController::class], 'tipos_carga' => ['tipos-carga', \App\Modulos\Aereo\Http\Controllers\TipoCargaController::class]] as $recurso => [$url, $controlador]) {
+    $permiso = 'aereo.' . $recurso;
+    Route::get("/aereo/configuracion/$url", [$controlador, 'index'])->middleware("permiso:$permiso.ver")->name("$recurso.index");
+    Route::get("/aereo/configuracion/$url/nuevo", [$controlador, 'create'])->middleware("permiso:$permiso.crear")->name("$recurso.create");
+    Route::post("/aereo/configuracion/$url", [$controlador, 'store'])->middleware("permiso:$permiso.crear")->name("$recurso.store");
+    Route::get("/aereo/configuracion/$url/{id}/editar", [$controlador, 'edit'])->whereNumber('id')->middleware("permiso:$permiso.modificar")->name("$recurso.edit");
+    Route::put("/aereo/configuracion/$url/{id}", [$controlador, 'update'])->whereNumber('id')->middleware("permiso:$permiso.modificar")->name("$recurso.update");
+    Route::post("/aereo/configuracion/$url/{id}/estado", [$controlador, 'cambiarEstado'])->whereNumber('id')->middleware("permiso:$permiso.cambiar_estado")->name("$recurso.estado");
+}

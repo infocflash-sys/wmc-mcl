@@ -17,9 +17,9 @@
 
     @include('componentes.acciones', ['modelo' => $guia, 'ruta' => 'aereo.guias.accion'])
 
-    @php $atipico = (float) $guia->peso_bruto_kg > 0 && (float) $guia->peso_cobrable_kg > (float) $guia->peso_bruto_kg * \App\Modulos\Aereo\Modelos\Guia::FACTOR_MAX_COBRABLE; @endphp
+    @php $atipico = (float) $guia->peso_bruto_kg > 0 && (float) $guia->peso_cobrable_kg > (float) $guia->peso_bruto_kg * \App\Modulos\Aereo\Modelos\Guia::factorMaxCobrable(); @endphp
     @if($atipico && $guia->peso_cobrable_aprobado)
-        <div class="aviso info" style="margin-top:16px">Peso cobrable atípico (más de {{ \App\Modulos\Aereo\Modelos\Guia::FACTOR_MAX_COBRABLE }}× el bruto) <strong>aprobado</strong>.</div>
+        <div class="aviso info" style="margin-top:16px">Peso cobrable atípico (más de {{ \App\Modulos\Aereo\Modelos\Guia::factorMaxCobrable() + 0 }}× el bruto) <strong>aprobado</strong>.</div>
     @endif
     @if(! $guia->peso_cobrable_aprobado && auth()->user()->tienePermiso('aereo.guias.aprobar_cobrable') && ! $guia->estaEn('despachada') && ! $guia->estaEn('cancelada'))
         <details style="margin-top:16px" class="tarjeta">

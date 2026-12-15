@@ -10,6 +10,10 @@
             @if($registro->exists) @method('PUT') @endif
 
             @foreach($config['campos'] as $campo)
+                @if($campo['tipo'] === 'checkbox')
+                    <label class="check"><input type="checkbox" name="{{ $campo['campo'] }}" value="1" @checked(old($campo['campo'], $registro->exists ? $registro->{$campo['campo']} : ($campo['defecto'] ?? false)))> {{ $campo['etiqueta'] }}</label>
+                    @continue
+                @endif
                 <label for="{{ $campo['campo'] }}">{{ $campo['etiqueta'] }}</label>
                 <input type="{{ $campo['tipo'] === 'number' ? 'number' : 'text' }}"
                        id="{{ $campo['campo'] }}" name="{{ $campo['campo'] }}"

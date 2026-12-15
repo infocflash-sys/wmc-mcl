@@ -23,7 +23,7 @@
             <tbody>
             @foreach($registros as $r)
                 <tr>
-                    @foreach($config['campos'] as $campo)@if(! empty($campo['listar']))<td>{{ $r->{$campo['campo']} }}</td>@endif @endforeach
+                    @foreach($config['campos'] as $campo)@if(! empty($campo['listar']))<td>{{ ($campo['tipo'] ?? '') === 'checkbox' ? ($r->{$campo['campo']} ? 'Sí' : 'No') : $r->{$campo['campo']} }}</td>@endif @endforeach
                     <td><span class="etiqueta {{ $r->estado->codigo }}">{{ $r->estado->nombre }}</span></td>
                     <td>
                         @if(auth()->user()->tienePermiso($config['permiso'] . '.modificar'))

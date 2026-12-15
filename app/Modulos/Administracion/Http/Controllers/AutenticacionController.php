@@ -19,7 +19,6 @@ use Illuminate\View\View;
 class AutenticacionController extends Controller
 {
     private const MAX_INTENTOS = 5;     // intentos fallidos permitidos...
-    private const MAX_FALLOS_CUENTA = 10;  // fallos consecutivos que bloquean la cuenta (la desbloquea un administrador)
     private const VENTANA_SEG = 60;     // ...por cada minuto, por correo + IP
 
     public function mostrarLogin(): View
@@ -96,8 +95,10 @@ class AutenticacionController extends Controller
             return;
         }
         $usuario->forceFill(['intentos_fallidos' => $usuario->intentos_fallidos + 1])->save();
-        if ($usuario->intentos_fallidos >= self::MAX_FALLOS_CUENTA) {
-            $usuario->cambiarEstado('bloqueado', 'Bloqueo automatico: ' . self::MAX_FALLOS_CUENTA . ' intentos de ingreso fallidos consecutivos');
+        // Tope editable en Parametros ('seguridad.max_fallos_cuenta', por defecto 10): la cuenta la desbloquea un administrador.
+        $tope = (int) \App\Nucleo\Configuracion\Parametros::obtener('seguridad.max_fallos_cuenta', 10);
+        if ($usuario->intentos_fallidos >= $tope) {
+            $usuario->cambiarEstado('bloqueado', "Bloqueo automatico: {$tope} intentos de ingreso fallidos consecutivos");
         }
     }
 

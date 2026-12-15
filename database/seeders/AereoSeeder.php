@@ -84,11 +84,19 @@ class AereoSeeder extends Seeder
             $permisos["aereo.$recurso.cambiar_estado"] = "Cambiar el estado de $nombre (cerrar, despachar, anular, cancelar)";
         }
         // Control propio contra pesos cobrables absurdos (defecto #6 de la referencia): solo el administrador.
+        foreach (['tipos_booking' => 'tipos de booking', 'tipos_carga' => 'tipos de carga'] as $rec => $txt) {
+            foreach (['ver' => 'Ver', 'crear' => 'Crear', 'modificar' => 'Modificar', 'cambiar_estado' => 'Activar / desactivar'] as $acc => $verbo) {
+                $permisos["aereo.$rec.$acc"] = "$verbo $txt";
+            }
+        }
         $permisos['aereo.guias.aprobar_cobrable'] = 'Aprobar un peso cobrable muy superior al bruto';
         RegistradorPermisos::registrar('aereo', 'Carga aérea', 'activo', $permisos);
 
         // Gerente: solo consulta. Operador: opera todo menos cancelar/cerrar vuelos (eso queda para el administrador).
         RegistradorPermisos::conceder('gerente', array_filter(array_keys($permisos), fn ($c) => str_ends_with($c, '.ver')));
-        RegistradorPermisos::conceder('operador', array_filter(array_keys($permisos), fn ($c) => $c !== 'aereo.guias.aprobar_cobrable' && (! str_starts_with($c, 'aereo.vuelos.') || str_ends_with($c, '.ver'))));
+        // Los catalogos de configuracion (tipos de booking/carga) los administra el administrador: el operador solo los consulta.
+        RegistradorPermisos::conceder('operador', array_filter(array_keys($permisos), fn ($c) => $c !== 'aereo.guias.aprobar_cobrable'
+            && (! str_starts_with($c, 'aereo.vuelos.') || str_ends_with($c, '.ver'))
+            && (! str_starts_with($c, 'aereo.tipos_') || str_ends_with($c, '.ver'))));
     }
 }

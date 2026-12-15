@@ -28,7 +28,11 @@ class Guia extends Model
     ];
 
     /** Maximo de veces que el peso cobrable puede superar al bruto sin aprobacion (corrige pesos absurdos). */
-    public const FACTOR_MAX_COBRABLE = 5;
+    /** Factor maximo de peso cobrable sobre el bruto: parametro editable 'aereo.factor_max_cobrable' (por defecto 5). */
+    public static function factorMaxCobrable(): float
+    {
+        return (float) \App\Nucleo\Configuracion\Parametros::obtener('aereo.factor_max_cobrable', 5);
+    }
 
     protected function casts(): array
     {
@@ -62,9 +66,9 @@ class Guia extends Model
         static::saving(function (Guia $guia) {
             $bruto = (float) $guia->peso_bruto_kg;
             $cobrable = (float) $guia->peso_cobrable_kg;
-            if ($bruto > 0 && $cobrable > $bruto * self::FACTOR_MAX_COBRABLE && ! $guia->peso_cobrable_aprobado) {
+            if ($bruto > 0 && $cobrable > $bruto * self::factorMaxCobrable() && ! $guia->peso_cobrable_aprobado) {
                 throw new OperacionNoPermitida(
-                    "El peso cobrable ({$cobrable} kg) supera " . self::FACTOR_MAX_COBRABLE . " veces el bruto ({$bruto} kg): requiere aprobacion."
+                    "El peso cobrable ({$cobrable} kg) supera " . self::factorMaxCobrable() . " veces el bruto ({$bruto} kg): requiere aprobacion."
                 );
             }
         });

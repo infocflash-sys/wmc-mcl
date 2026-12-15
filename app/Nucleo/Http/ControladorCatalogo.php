@@ -99,6 +99,12 @@ abstract class ControladorCatalogo extends Controller
         foreach ($this->config()['campos'] as $campo) {
             $nombre = $campo['campo'];
 
+            // Casillas: sin marcar no llega nada; se normaliza a verdadero/falso antes de validar.
+            if (($campo['tipo'] ?? '') === 'checkbox') {
+                $peticion->merge([$nombre => $peticion->boolean($nombre)]);
+                $campo['reglas'] = ['boolean'];
+            }
+
             // Codigos en mayusculas y sin espacios sobrantes, antes de validar.
             if (! empty($campo['mayusculas']) && $peticion->has($nombre)) {
                 $peticion->merge([$nombre => mb_strtoupper(trim((string) $peticion->input($nombre)))]);

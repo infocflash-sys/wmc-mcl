@@ -78,6 +78,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/administracion/estados/{entidad}/transiciones', [$E, 'crearTransicion'])->where('entidad', '[a-z_]+')->middleware('permiso:administracion.estados.transiciones')->name('estados.transiciones.store');
     Route::post('/administracion/estados/{entidad}/transiciones/{transicion}', [$E, 'cambiarTransicion'])->where('entidad', '[a-z_]+')->whereNumber('transicion')->middleware('permiso:administracion.estados.transiciones')->name('estados.transiciones.update');
 
+    // Administracion: parametros y numeraciones (sin borrado)
+    $P = \App\Modulos\Administracion\Http\Controllers\ParametroController::class;
+    Route::get('/administracion/parametros', [$P, 'index'])->middleware('permiso:administracion.parametros.ver')->name('parametros.index');
+    Route::put('/administracion/parametros/{parametro}', [$P, 'update'])->middleware('permiso:administracion.parametros.modificar')->name('parametros.update');
+    Route::post('/administracion/parametros/{parametro}/restaurar', [$P, 'restaurar'])->middleware('permiso:administracion.parametros.modificar')->name('parametros.restaurar');
+    Route::post('/administracion/parametros/{parametro}/estado', [$P, 'cambiarEstado'])->middleware('permiso:administracion.parametros.modificar')->name('parametros.estado');
+    $N = \App\Modulos\Administracion\Http\Controllers\NumeracionController::class;
+    Route::get('/administracion/numeraciones', [$N, 'index'])->middleware('permiso:administracion.numeraciones.ver')->name('numeraciones.index');
+    Route::put('/administracion/numeraciones/{numeracion}', [$N, 'update'])->middleware('permiso:administracion.numeraciones.modificar')->name('numeraciones.update');
+
     Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])
         ->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
 });

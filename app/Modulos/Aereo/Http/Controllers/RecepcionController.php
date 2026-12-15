@@ -93,7 +93,7 @@ class RecepcionController extends ControladorAereo
     {
         $recepcion = Recepcion::findOrFail($id);
         $d = $peticion->validate([
-            'cantidad' => ['required', 'integer', 'min:1', 'max:500'],
+            'cantidad' => ['required', 'integer', 'min:1', 'max:' . \App\Nucleo\Configuracion\Parametros::obtener('aereo.max_bultos_por_carga', 500)],
             'numero_inicial' => ['required', 'integer', 'min:1', 'max:100000'],
             'peso_kg' => ['nullable', 'numeric', 'min:0', 'max:99999'],
             'largo_cm' => ['nullable', 'numeric', 'min:0', 'max:9999'],

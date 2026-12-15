@@ -21,7 +21,6 @@ use Illuminate\View\View;
  */
 class RecuperacionClaveController extends Controller
 {
-    private const VIGENCIA_MIN = 60;
     private const MAX_SOLICITUDES_HORA = 3;
 
     public function formularioSolicitud(): View
@@ -44,17 +43,18 @@ class RecuperacionClaveController extends Controller
         $usuario = Usuario::where('email', $email)->where('estado_id', Estado::idDe('usuario', 'activo'))->first();
         if ($usuario) {
             $token = Str::random(64);
-            DB::transaction(function () use ($usuario, $token, $peticion) {
+            $vigenciaMin = (int) \App\Nucleo\Configuracion\Parametros::obtener('seguridad.vigencia_recuperacion_min', 60);   // editable en Parametros
+            DB::transaction(function () use ($usuario, $token, $peticion, $vigenciaMin) {
                 // Las solicitudes anteriores sin usar quedan invalidadas (se marcan, no se borran).
                 DB::table('recuperaciones_clave')->where('usuario_id', $usuario->id)->whereNull('usada_en')->update(['usada_en' => now()]);
                 DB::table('recuperaciones_clave')->insert([
                     'usuario_id' => $usuario->id, 'token_hash' => hash('sha256', $token),
-                    'expira_en' => now()->addMinutes(self::VIGENCIA_MIN), 'ip_solicitud' => $peticion->ip(),
+                    'expira_en' => now()->addMinutes($vigenciaMin), 'ip_solicitud' => $peticion->ip(),
                     'created_at' => now(), 'updated_at' => now(),
                 ]);
             });
             $enlace = route('clave.restablecer', ['token' => $token]);
-            Mail::raw("Para restablecer su clave de WMS MCL ingrese a:\n{$enlace}\n\nEl enlace vence en " . self::VIGENCIA_MIN . " minutos y sirve una sola vez. Si no lo pidió, ignore este mensaje.",
+            Mail::raw("Para restablecer su clave de WMS MCL ingrese a:\n{$enlace}\n\nEl enlace vence en {$vigenciaMin} minutos y sirve una sola vez. Si no lo pidió, ignore este mensaje.",
                 fn ($m) => $m->to($usuario->email)->subject('Restablecer clave - WMS MCL'));
             ServicioAuditoria::registrar('recuperacion_clave_solicitada', 'usuarios', $usuario->id, null, ['ip' => $peticion->ip()]);
         }
