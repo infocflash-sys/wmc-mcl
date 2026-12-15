@@ -16,12 +16,15 @@
     </div>
 
     @include('componentes.acciones', ['modelo' => $guia, 'ruta' => 'aereo.guias.accion'])
-    @if(auth()->user()->tienePermiso('aereo.guias.corregir') || auth()->user()->tienePermiso('aereo.guias.forzar_estado'))
-        <p><a class="btn secundario chico" href="{{ route('correcciones.show', ['guia', $guia->id]) }}">Corregir datos / estado…</a></p>
-    @endif
-    @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))
-        <p><a class="btn secundario chico" href="{{ route('auditoria.registro', ['aereo_guias', $guia->id]) }}">Historial completo</a></p>
-    @endif
+    {{-- Herramientas de contingencia y trazabilidad, en una sola fila (solo a quien tiene el permiso) --}}
+    <div class="acciones" style="margin-top:10px">
+        @if(auth()->user()->tienePermiso('aereo.guias.corregir') || auth()->user()->tienePermiso('aereo.guias.forzar_estado'))
+            <a class="btn secundario chico" href="{{ route('correcciones.show', ['guia', $guia->id]) }}">Corregir datos / estado…</a>
+        @endif
+        @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))
+            <a class="btn secundario chico" href="{{ route('auditoria.registro', ['aereo_guias', $guia->id]) }}">Historial completo</a>
+        @endif
+    </div>
 
     @php $atipico = (float) $guia->peso_bruto_kg > 0 && (float) $guia->peso_cobrable_kg > (float) $guia->peso_bruto_kg * \App\Modulos\Aereo\Modelos\Guia::factorMaxCobrable(); @endphp
     @if($atipico && $guia->peso_cobrable_aprobado)

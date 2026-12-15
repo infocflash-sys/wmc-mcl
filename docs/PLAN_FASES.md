@@ -12,7 +12,7 @@ Reglas: ver `../CLAUDE.md`. Principio: respetar el circuito de la plataforma de 
 | **2b — Facturación** | La factura es el **producto de la liquidación**: replica sus valores (snapshot inmutable) con validez legal. Una por vuelo+cliente, numeración secuencial, notas de crédito, recibos e imputaciones (cobranza), tablero de pendientes. | Pendiente (al final, orden pedido por el usuario) |
 | **3 — Operación aérea** | ULD (cierre obligatorio), screening y K9 con cola de resolución, holds con SLA, DO y tracking del camión (6 hitos con GPS/foto). | Pendiente |
 | **4 — Almacén** | Recibos de almacén (WR), despachos en contenedor, servicios de bodega, un solo pipeline cargo→factura. | Pendiente |
-| **5 — Marítimo** | En la referencia hay acceso `seafreight` (15 usuarios cliente de LI-Sodimac y personal) pero **ninguna colección con datos** (relevamiento 2026-12-16): se diseña con las reglas que aporte el usuario. | Pendiente de requisitos |
+| **5 — Marítimo** | **Decisión del usuario (2026-12-16): módulo aparte, con tablas propias (`maritimo_*`) relacionadas con `clientes`, `estados`, `documentos` y auditoría.** Maqueta en `public/maqueta-maritimo.html`. En la referencia hay acceso `seafreight` (15 usuarios cliente de LI-Sodimac y personal) pero **ninguna colección con datos** (relevamiento 2026-12-16): se diseña con las reglas que aporte el usuario. | Pendiente de requisitos |
 | **6 — Integraciones** | Lectura de hojas de clientes, API para clientes, mails de screening, interfaz con contabilidad. | Pendiente |
 
 ## Decisiones de diseño
@@ -57,3 +57,6 @@ Pendiente del portal (cuando llegue el Excel): permisos de **carga** (booking/gu
 
 ### Impacto del relevamiento 2026-12-16 (ver `../wms/relevamiento/RELEVAMIENTO.md`)
 Entran antes de Operación aérea: (1) **Documentos con versiones** por guía/vuelo/retiro (ccsp, 7512, hawb, do_tsa, import_awb, manifiesto, distribución); (2) **Pedidos de retiro** como entidad con sus documentos; (3) **Portal de cliente**: carga limitada a lo propio + importación de Excel (cuando llegue el ejemplo) + **API v1 de consulta con claves** (la referencia es solo GET); (4) **permisos por usuario** además de por rol (`ver cargos`); (5) mapear los 5 maestros de clientes de la referencia a `clientes`; (6) revisar la doble factura de GVM antes de migrar; (7) aclarar con el usuario dónde viven los datos de marítimo (Fase 5).
+
+### Marítimo — decisión (2026-12-16)
+El usuario aclaró que **marítimo es otro módulo, separado en otras tablas pero relacionadas**. Se modela como el aéreo: prefijo `maritimo_` (embarques, contenedores, conocimientos/BL, navieras, puertos, viajes), `cliente_id` hacia el maestro único `clientes`, mismos estados/auditoría/no-borrado, aislamiento por cliente (`LimitadoPorCliente`) y documentos compartidos. Maqueta visual: `public/maqueta-maritimo.html`; galería de renders: `public/render-front.html`. Las reglas y estados del circuito marítimo los define el usuario (la referencia no tiene datos marítimos).

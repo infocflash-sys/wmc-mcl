@@ -15,12 +15,15 @@
     </div>
 
     @include('componentes.acciones', ['modelo' => $booking, 'ruta' => 'aereo.bookings.accion'])
-    @if(auth()->user()->tienePermiso('aereo.bookings.corregir') || auth()->user()->tienePermiso('aereo.bookings.forzar_estado'))
-        <p><a class="btn secundario chico" href="{{ route('correcciones.show', ['booking', $booking->id]) }}">Corregir datos / estado…</a></p>
-    @endif
-    @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))
-        <p><a class="btn secundario chico" href="{{ route('auditoria.registro', ['aereo_bookings', $booking->id]) }}">Historial completo</a></p>
-    @endif
+    {{-- Herramientas de contingencia y trazabilidad, en una sola fila (solo a quien tiene el permiso) --}}
+    <div class="acciones" style="margin-top:10px">
+        @if(auth()->user()->tienePermiso('aereo.bookings.corregir') || auth()->user()->tienePermiso('aereo.bookings.forzar_estado'))
+            <a class="btn secundario chico" href="{{ route('correcciones.show', ['booking', $booking->id]) }}">Corregir datos / estado…</a>
+        @endif
+        @if(auth()->user()->tienePermiso('administracion.auditoria.ver'))
+            <a class="btn secundario chico" href="{{ route('auditoria.registro', ['aereo_bookings', $booking->id]) }}">Historial completo</a>
+        @endif
+    </div>
 
     <div class="grilla g-lateral" style="margin-top:16px">
         <div class="tarjeta tabla-wrap">

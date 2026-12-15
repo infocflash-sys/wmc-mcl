@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render del front · WMS MCL</title>
+<link rel="stylesheet" href="css/wms.css">
+<style>
+  main { max-width: 1280px; }
+  .fig { margin: 0 0 26px; }
+  .fig img { width: 100%; border-radius: 12px; border: 1px solid var(--linea); box-shadow: 0 10px 30px rgba(16,24,40,.14); display: block; background: #fff; }
+  .fig figcaption { margin: 10px 4px 0; color: #475467; }
+  .fig figcaption strong { color: var(--texto); font-family: var(--fuente-titulo); }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  @media (max-width: 900px) { .dos { grid-template-columns: 1fr; } }
+  h2.bloque { font: 800 20px var(--fuente-titulo); margin: 34px 0 14px; padding: 8px 16px; background: rgba(255,255,255,.78); backdrop-filter: blur(8px); border-radius: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="fondo-imagen" aria-hidden="true"></div>
+<main>
+  <div class="cabecera"><div><h1>Render del front — WMS MCL</h1><div class="sub">Capturas reales del sistema en funcionamiento (datos de desarrollo) y la maqueta del módulo marítimo. Se regeneran con cada cambio de diseño.</div></div></div>
+
+  <h2 class="bloque">1 · Acceso</h2>
+  <figure class="fig"><img src="render/login.png" alt="Pantalla de acceso"><figcaption><strong>Acceso.</strong> Foto HD de carga aérea con más presencia, tarjeta de vidrio, captcha propio que aparece tras varios fallos, protección anti-robots invisible.</figcaption></figure>
+
+  <h2 class="bloque">2 · Vista interna (personal)</h2>
+  <figure class="fig"><img src="render/admin_panel.png" alt="Panel"><figcaption><strong>Panel.</strong> Indicadores con icono, guías por estado y bultos de los últimos 7 días.</figcaption></figure>
+  <div class="dos">
+    <figure class="fig"><img src="render/admin_vuelos.png" alt="Vuelos"><figcaption><strong>Listado con filtros.</strong> Etiquetas de estado con color y texto (nunca solo color).</figcaption></figure>
+    <figure class="fig"><img src="render/admin_guia.png" alt="Ficha de guía"><figcaption><strong>Ficha de guía.</strong> Acciones según estado y permiso, progreso de recepción, historial de estados.</figcaption></figure>
+    <figure class="fig"><img src="render/admin_cliente.png" alt="Ficha de cliente"><figcaption><strong>Ficha de cliente.</strong> Contactos con uno principal, direcciones, notas.</figcaption></figure>
+    <figure class="fig"><img src="render/admin_roles.png" alt="Roles"><figcaption><strong>Roles y permisos.</strong> Ámbito interno o cliente; el rol del sistema está protegido.</figcaption></figure>
+  </div>
+  <figure class="fig"><img src="render/admin_estados.png" alt="Estados"><figcaption><strong>Estados y circuito.</strong> El administrador define estados y transiciones sin tocar código; nada se borra.</figcaption></figure>
+
+  <h2 class="bloque">3 · Vista del cliente (usuario de Express Line)</h2>
+  <p class="suave" style="background:rgba(255,255,255,.78); display:inline-block; padding:4px 14px; border-radius:20px">Menú reducido, la empresa arriba, y solo se ve lo propio. Hoy solo consulta; la carga y la importación de Excel llegan con el portal.</p>
+  <figure class="fig"><img src="render/cliente_panel.png" alt="Panel del cliente"><figcaption><strong>Panel del cliente.</strong> Mismos indicadores, pero calculados solo con su información.</figcaption></figure>
+  <div class="dos">
+    <figure class="fig"><img src="render/cliente_guias.png" alt="Guías del cliente"><figcaption><strong>Sus guías.</strong> Las de otros clientes no existen para él (ni por id).</figcaption></figure>
+    <figure class="fig"><img src="render/cliente_bookings.png" alt="Bookings del cliente"><figcaption><strong>Sus bookings.</strong></figcaption></figure>
+  </div>
+
+  <h2 class="bloque">4 · Módulo marítimo (maqueta)</h2>
+  <figure class="fig"><img src="render/maqueta_maritimo.png" alt="Maqueta marítima"><figcaption><strong>Boceto de estructura.</strong> Módulo aparte, con tablas propias relacionadas con <em>clientes</em>. <a href="maqueta-maritimo.html">Abrir la maqueta en vivo</a>.</figcaption></figure>
+</main>
+</body>
+</html>
