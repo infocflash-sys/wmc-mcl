@@ -69,3 +69,10 @@ La estructura difiere a propósito (documental → relacional), pero **toda la i
 - **Idempotente y re-ejecutable** (id de origen guardado en cada fila: `origen_id`), con corrida de ensayo antes de la definitiva.
 - **Requiere autorización del usuario antes de hacerse:** (1) bajar completas las colecciones hoy en muestra (≈ US$ 0,15); (2) migrar datos de personal/salarios (`hp_*`) y choferes con cifrado y permisos propios; (3) `_api_keys`: no se copian las claves, se regeneran; (4) reglas y datos de **marítimo**, que en Firebase no existen.
 - Orden: maestros (clientes unificando los 5 orígenes) → aéreo operativo → documentos y archivos → facturación y cobranza → almacén y bodega → resto.
+
+## Replica del esquema completo de la referencia (2026-12-18)
+Generado por `node wms/migracion/generar_esquema.mjs` (solo lee `wms/relevamiento/perfil.json`; 0 lecturas a Firestore). Produce 53 migraciones `2026_12_18_*_replica_*` (tablas por modulo y claves foraneas al final), `wms/migracion/mapa_campos.json` (cada campo de Firebase -> su columna) e informe `wms/migracion/ESQUEMA_MIGRACION.md`.
+- 170 colecciones -> 170 tablas principales + 115 hijas (arreglos de objetos). `_api_keys` no se replica (se regenera). Campos secretos omitidos (37).
+- De las 10.348 rutas de campo del perfil, 10.398 entradas del mapa cubren todas (incl. agrupadores): ~4.250 en columna propia y ~6.100 dentro de columnas JSON (mapas dinamicos, arreglos de valores y anidados profundos). Falta: **importar los datos** (nada se importo aun) y normalizar a columnas los JSON de mayor uso.
+- Las 5 colecciones ya modeladas (clientes, vuelos, bookings, recepciones, bultos) tienen ademas una tabla `*_firebase` con la copia completa de sus campos.
+- Datos personales (`hp_*`, choferes) y salarios: tabla creada, **no se importa** sin autorizacion explicita del usuario.

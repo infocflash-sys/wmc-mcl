@@ -25,6 +25,10 @@ class ConfiguracionSeeder extends Seeder
             DeclaradorEstados::declarar($entidad, ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']]);
         }
 
+        // Estado de cada registro de las tablas replicadas de la plataforma de referencia (nunca se borra: se archiva).
+        DeclaradorEstados::declarar('registro_replica', ['activo' => 'Activo', 'inactivo' => 'Inactivo', 'archivado' => 'Archivado'],
+            [['activo', 'inactivo'], ['inactivo', 'activo'], ['activo', 'archivado'], ['inactivo', 'archivado']]);
+
         // [clave, modulo, nombre, descripcion, tipo, valor por defecto, minimo, maximo]
         $parametros = [
             ['aereo.factor_max_cobrable', 'aereo', 'Factor máximo de peso cobrable', 'Un peso cobrable mayor a este múltiplo del bruto exige aprobación especial.', 'decimal', '5', 1, 50],
