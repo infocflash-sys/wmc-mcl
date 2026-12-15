@@ -2,6 +2,7 @@
 
 use App\Modulos\Aereo\Http\Controllers\BookingController;
 use App\Modulos\Aereo\Http\Controllers\GuiaController;
+use App\Modulos\Aereo\Http\Controllers\HoldController;
 use App\Modulos\Aereo\Http\Controllers\RecepcionController;
 use App\Modulos\Aereo\Http\Controllers\VueloController;
 use Illuminate\Support\Facades\Route;
@@ -64,3 +65,13 @@ Route::get('/aereo/clientes/{id}/configuracion', [\App\Modulos\Aereo\Http\Contro
     ->middleware('permiso:aereo.clientes_config.ver')->name('aereo.clientes.config');
 Route::put('/aereo/clientes/{id}/configuracion', [\App\Modulos\Aereo\Http\Controllers\ClienteConfigAereoController::class, 'update'])->whereNumber('id')
     ->middleware('permiso:aereo.clientes_config.modificar')->name('aereo.clientes.config.guardar');
+
+// Holds de carga (retencion por la autoridad): alta sobre una guia, foto versionada, instruccion y liberacion.
+Route::get('/aereo/holds', [HoldController::class, 'index'])->middleware('permiso:aereo.holds.ver')->name('aereo.holds.index');
+Route::get('/aereo/holds/nuevo', [HoldController::class, 'create'])->middleware('permiso:aereo.holds.crear')->name('aereo.holds.create');
+Route::post('/aereo/holds', [HoldController::class, 'store'])->middleware('permiso:aereo.holds.crear')->name('aereo.holds.store');
+Route::get('/aereo/holds/{id}', [HoldController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.holds.ver')->name('aereo.holds.show');
+Route::post('/aereo/holds/{id}/accion', [HoldController::class, 'accion'])->whereNumber('id')->name('aereo.holds.accion');
+Route::post('/aereo/holds/{id}/foto', [HoldController::class, 'subirFoto'])->whereNumber('id')->middleware('permiso:aereo.holds.modificar')->name('aereo.holds.foto');
+Route::post('/aereo/holds/{id}/instruccion', [HoldController::class, 'instruir'])->whereNumber('id')->middleware('permiso:aereo.holds.cambiar_estado')->name('aereo.holds.instruccion');
+Route::post('/aereo/holds/{id}/liberar', [HoldController::class, 'liberar'])->whereNumber('id')->middleware('permiso:aereo.holds.cambiar_estado')->name('aereo.holds.liberar');

@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             ConfiguracionSeeder::class,
             MaestrosSeeder::class,
             AereoSeeder::class,
+            HoldsSeeder::class,
             CorreccionesSeeder::class,
             ClientesExternosSeeder::class,
         ]);

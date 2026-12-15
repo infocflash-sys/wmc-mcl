@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
+            $t->foreign('estado_id', 'fk_0gg02ch')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0z9dnmt')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1abc0i4')->references('id')->on('usuarios');
         });
@@ -82,7 +83,6 @@ return new class extends Migration
             $t->foreign('semana_cot_tarifa_id', 'fk_0h3scrr')->references('id')->on('transp_tarifas');
             $t->foreign('estado_id', 'fk_1dtvidn')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0eabi1b')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_13vy8me')->references('id')->on('usuarios');
         });
     }
 
@@ -90,6 +90,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
+            $t->dropForeign('fk_0gg02ch');
             $t->dropForeign('fk_0z9dnmt');
             $t->dropForeign('fk_1abc0i4');
         });
@@ -154,7 +155,6 @@ return new class extends Migration
             $t->dropForeign('fk_0h3scrr');
             $t->dropForeign('fk_1dtvidn');
             $t->dropForeign('fk_0eabi1b');
-            $t->dropForeign('fk_13vy8me');
         });
     }
 };

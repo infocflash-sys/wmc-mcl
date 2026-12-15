@@ -76,3 +76,9 @@ Generado por `node wms/migracion/generar_esquema.mjs` (solo lee `wms/relevamient
 - De las 10.348 rutas de campo del perfil, 10.398 entradas del mapa cubren todas (incl. agrupadores): ~4.250 en columna propia y ~6.100 dentro de columnas JSON (mapas dinamicos, arreglos de valores y anidados profundos). Falta: **importar los datos** (nada se importo aun) y normalizar a columnas los JSON de mayor uso.
 - Las 5 colecciones ya modeladas (clientes, vuelos, bookings, recepciones, bultos) tienen ademas una tabla `*_firebase` con la copia completa de sus campos.
 - Datos personales (`hp_*`, choferes) y salarios: tabla creada, **no se importa** sin autorizacion explicita del usuario.
+
+## Núcleo aéreo: holds y documentos con versiones (2026-12-19)
+- **Documentos con versiones** (`documentos`, genérico para cualquier elemento): subir de nuevo el mismo tipo crea la versión siguiente y la anterior pasa a "reemplazado"; nunca se borra. Archivos en disco privado, descarga autenticada que respeta el aislamiento por cliente. `app/Nucleo/Documentos/`.
+- **Holds** (`aereo_holds`): carga retenida por la autoridad. Estados informado → foto tomada → (pendiente de instrucción) → completado (reabrir con motivo). Foto versionada, instrucción "volar en otro vuelo", liberación. El cliente solo ve lo suyo. Los estados son una inferencia de la referencia: **confirmar con el usuario**.
+- Convención nueva: las migraciones de módulos diseñados a mano se fechan antes del `2026_12_31` (donde van las claves foráneas generadas de la réplica); la colección de Firebase que un módulo reemplaza pasa a tabla `*_firebase` (`YA_MODELADAS` en `wms/migracion/generar_esquema.mjs`).
+- Siguen en el núcleo aéreo: manifiestos y splits, pedidos de retiro, chofer/camión de la recepción, screening del booking.

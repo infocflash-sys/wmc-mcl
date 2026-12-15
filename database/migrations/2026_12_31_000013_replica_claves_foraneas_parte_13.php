@@ -17,6 +17,9 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('transp_ts_envios', function (Blueprint $t) {
+            $t->foreign('actualizado_por_id', 'fk_0cxq3dj')->references('id')->on('usuarios');
+        });
         Schema::table('transp_ts_envios_correos', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_03wgc6y')->references('id')->on('transp_ts_envios');
         });
@@ -82,13 +85,15 @@ return new class extends Migration
             $t->foreign('excepcion_id', 'fk_1hpjkjx')->references('id')->on('fact_freight_tarifa_excepciones');
             $t->foreign('cliente_id', 'fk_1jl47f5')->references('id')->on('clientes_firebase');
             $t->foreign('por_id', 'fk_1nvch9c')->references('id')->on('acceso_roles');
-            $t->foreign('por_uid_id', 'fk_1j81r1j')->references('id')->on('acceso_usuario_roles');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('transp_ts_envios', function (Blueprint $t) {
+            $t->dropForeign('fk_0cxq3dj');
+        });
         Schema::table('transp_ts_envios_correos', function (Blueprint $t) {
             $t->dropForeign('fk_03wgc6y');
         });
@@ -154,7 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_1hpjkjx');
             $t->dropForeign('fk_1jl47f5');
             $t->dropForeign('fk_1nvch9c');
-            $t->dropForeign('fk_1j81r1j');
         });
     }
 };

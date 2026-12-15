@@ -17,7 +17,7 @@ class ClientesExternosSeeder extends Seeder
 {
     /** Lo unico que un cliente puede hacer por ahora: ver sus vuelos, bookings, guias, recepciones y su ficha de empresa. */
     private const PERMISOS_EXTERNOS = [
-        'aereo.vuelos.ver', 'aereo.bookings.ver', 'aereo.guias.ver', 'aereo.recepciones.ver', 'maestros.clientes.ver',
+        'aereo.vuelos.ver', 'aereo.bookings.ver', 'aereo.guias.ver', 'aereo.recepciones.ver', 'aereo.holds.ver', 'maestros.clientes.ver',
     ];
 
     /**

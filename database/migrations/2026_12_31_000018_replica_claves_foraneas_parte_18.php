@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
+            $t->foreign('estado_id', 'fk_1hj4pwh')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_1boi3ol')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0x6ypfw')->references('id')->on('usuarios');
         });
@@ -84,7 +85,6 @@ return new class extends Migration
             $t->foreign('pallet_id', 'fk_1r0jxhr')->references('id')->on('personal_pallet_valor');
             $t->foreign('uld_id', 'fk_09nqrki')->references('id')->on('personal_pallet_valor');
             $t->foreign('estado_id', 'fk_1y4kfpj')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0vp0hc3')->references('id')->on('usuarios');
         });
     }
 
@@ -92,6 +92,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
+            $t->dropForeign('fk_1hj4pwh');
             $t->dropForeign('fk_1boi3ol');
             $t->dropForeign('fk_0x6ypfw');
         });
@@ -158,7 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_1r0jxhr');
             $t->dropForeign('fk_09nqrki');
             $t->dropForeign('fk_1y4kfpj');
-            $t->dropForeign('fk_0vp0hc3');
         });
     }
 };

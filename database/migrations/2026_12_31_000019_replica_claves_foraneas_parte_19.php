@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('personal_acciones', function (Blueprint $t) {
+            $t->foreign('creado_por_id', 'fk_0vp0hc3')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1wx40dm')->references('id')->on('usuarios');
         });
         Schema::table('personal_aparatos', function (Blueprint $t) {
@@ -88,7 +89,6 @@ return new class extends Migration
         });
         Schema::table('personal_pendientes', function (Blueprint $t) {
             $t->foreign('jefe_id', 'fk_1bjpzhf')->references('id')->on('acceso_usuario_roles');
-            $t->foreign('entrada_id', 'fk_1l055hi')->references('id')->on('personal_fichajes');
         });
     }
 
@@ -96,6 +96,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('personal_acciones', function (Blueprint $t) {
+            $t->dropForeign('fk_0vp0hc3');
             $t->dropForeign('fk_1wx40dm');
         });
         Schema::table('personal_aparatos', function (Blueprint $t) {
@@ -166,7 +167,6 @@ return new class extends Migration
         });
         Schema::table('personal_pendientes', function (Blueprint $t) {
             $t->dropForeign('fk_1bjpzhf');
-            $t->dropForeign('fk_1l055hi');
         });
     }
 };

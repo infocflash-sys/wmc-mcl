@@ -2,24 +2,21 @@
 
 namespace App\Providers;
 
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 
-/** Proveedor de servicios de la aplicacion. Hoy no registra nada propio: los modulos se enganchan por rutas, rasgos y configuracion. */
+/** Proveedor de servicios de la aplicacion: registra los alias de los modelos con documentos; el resto se engancha por rutas, rasgos y configuracion. */
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    /** Nada que registrar en el contenedor por ahora. */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+    /** Alias cortos de los modelos que tienen documentos: la tabla `documentos` guarda el alias, no el nombre de la clase. */
     public function boot(): void
     {
-        //
+        Relation::morphMap(['hold' => \App\Modulos\Aereo\Modelos\Hold::class]);
     }
 }

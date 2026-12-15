@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
+            $t->foreign('duplicada_de_id', 'fk_0njidrl')->references('id')->on('screening_k9_facturas');
             $t->foreign('espera_correccion_por_id', 'fk_074pg0g')->references('id')->on('acceso_roles');
             $t->foreign('revisada_por_id', 'fk_1r6vom9')->references('id')->on('acceso_roles');
             $t->foreign('estado_id', 'fk_0m19fqc')->references('id')->on('estados');
@@ -97,15 +98,13 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_0csun0w')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0h33n4p')->references('id')->on('usuarios');
         });
-        Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
-            $t->foreign('padre_id', 'fk_053xvzy')->references('id')->on('av_manifiesto_checks');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
+            $t->dropForeign('fk_0njidrl');
             $t->dropForeign('fk_074pg0g');
             $t->dropForeign('fk_1r6vom9');
             $t->dropForeign('fk_0m19fqc');
@@ -184,9 +183,6 @@ return new class extends Migration
             $t->dropForeign('fk_0nn0djo');
             $t->dropForeign('fk_0csun0w');
             $t->dropForeign('fk_0h33n4p');
-        });
-        Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
-            $t->dropForeign('fk_053xvzy');
         });
     }
 };

@@ -17,6 +17,9 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('bodega_clientes', function (Blueprint $t) {
+            $t->foreign('actualizado_por_id', 'fk_0k2kch4')->references('id')->on('usuarios');
+        });
         Schema::table('bodega_clientes_correo_recipients', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_0ifbdnl')->references('id')->on('bodega_clientes');
         });
@@ -91,14 +94,14 @@ return new class extends Migration
             $t->foreign('padre_id', 'fk_1p6v218')->references('id')->on('bodega_ordenes');
             $t->foreign('tarifa_id', 'fk_08waorr')->references('id')->on('bodega_tarifa_tarifario');
         });
-        Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
-            $t->foreign('estado_id', 'fk_1hj4pwh')->references('id')->on('estados');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('bodega_clientes', function (Blueprint $t) {
+            $t->dropForeign('fk_0k2kch4');
+        });
         Schema::table('bodega_clientes_correo_recipients', function (Blueprint $t) {
             $t->dropForeign('fk_0ifbdnl');
         });
@@ -172,9 +175,6 @@ return new class extends Migration
         Schema::table('bodega_ordenes_wr_servicios', function (Blueprint $t) {
             $t->dropForeign('fk_1p6v218');
             $t->dropForeign('fk_08waorr');
-        });
-        Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
-            $t->dropForeign('fk_1hj4pwh');
         });
     }
 };

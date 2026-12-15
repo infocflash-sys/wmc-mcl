@@ -86,11 +86,11 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_0scexip')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_01eh97c')->references('id')->on('usuarios');
         });
-        Schema::table('aereo_holds', function (Blueprint $t) {
-            $t->foreign('cliente_id', 'fk_0gr7k44')->references('id')->on('clientes_firebase');
-            $t->foreign('instruction_por_id', 'fk_0h9a9vm')->references('id')->on('acceso_roles');
-            $t->foreign('estado_id', 'fk_196sgio')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_1tcwo6c')->references('id')->on('usuarios');
+        Schema::table('aereo_holds_firebase', function (Blueprint $t) {
+            $t->foreign('registro_principal_id', 'fk_0nwarzo')->references('id')->on('aereo_holds');
+            $t->foreign('cliente_id', 'fk_110d412')->references('id')->on('clientes_firebase');
+            $t->foreign('instruction_por_id', 'fk_15mx3zk')->references('id')->on('acceso_roles');
+            $t->foreign('estado_id', 'fk_09ekedu')->references('id')->on('estados');
         });
     }
 
@@ -166,11 +166,11 @@ return new class extends Migration
             $t->dropForeign('fk_0scexip');
             $t->dropForeign('fk_01eh97c');
         });
-        Schema::table('aereo_holds', function (Blueprint $t) {
-            $t->dropForeign('fk_0gr7k44');
-            $t->dropForeign('fk_0h9a9vm');
-            $t->dropForeign('fk_196sgio');
-            $t->dropForeign('fk_1tcwo6c');
+        Schema::table('aereo_holds_firebase', function (Blueprint $t) {
+            $t->dropForeign('fk_0nwarzo');
+            $t->dropForeign('fk_110d412');
+            $t->dropForeign('fk_15mx3zk');
+            $t->dropForeign('fk_09ekedu');
         });
     }
 };

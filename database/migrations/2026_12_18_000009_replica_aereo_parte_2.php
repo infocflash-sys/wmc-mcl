@@ -17,17 +17,18 @@ return new class extends Migration
     /** Crea las tablas de este grupo (una por coleccion, mas sus tablas hijas) con proteccion contra borrado. */
     public function up(): void
     {
-        Schema::create('aereo_holds', function (Blueprint $t) {
+        Schema::create('aereo_holds_firebase', function (Blueprint $t) {
             $t->id();
-            $t->string('id_origen', 80)->nullable()->unique('uq_0i2kyt6');   // id del documento en la plataforma de referencia
+            $t->string('id_origen', 80)->nullable()->unique('uq_1qsx7k8');   // id del documento en la plataforma de referencia
             $t->unsignedBigInteger('estado_id')->nullable();
-            $t->unsignedBigInteger('booking_id')->nullable()->index('ix_1tnmav5')->comment('referencia parcial (63 % de los ids existe)');
+            $t->unsignedBigInteger('registro_principal_id')->nullable()->index('ix_0nwarzo')->comment('fila de aereo_holds que corresponde a este documento');
+            $t->unsignedBigInteger('booking_id')->nullable()->index('ix_1aaxo37')->comment('referencia parcial (63 % de los ids existe)');
             $t->string('booking_id_origen', 80)->nullable();
-            $t->unsignedBigInteger('vuelo_id')->nullable()->index('ix_0lc20dp')->comment('referencia parcial (58 % de los ids existe)');
+            $t->unsignedBigInteger('vuelo_id')->nullable()->index('ix_0mdjsin')->comment('referencia parcial (58 % de los ids existe)');
             $t->string('vuelo_id_origen', 80)->nullable();
             $t->string('vuelo_numero', 30)->nullable();
             $t->string('vuelo_fecha', 190)->nullable();
-            $t->unsignedBigInteger('cliente_id')->nullable()->index('ix_0gr7k44');
+            $t->unsignedBigInteger('cliente_id')->nullable()->index('ix_110d412');
             $t->string('cliente_nombre', 22)->nullable()->comment('dato personal');
             $t->string('awb_numero', 25)->nullable();
             $t->string('bolsa', 29)->nullable();
@@ -49,7 +50,7 @@ return new class extends Migration
             $t->string('fly_vuelo_numero', 20)->nullable();
             $t->dateTime('instruction_en', 3)->nullable();
             $t->string('instruction', 20)->nullable();
-            $t->unsignedBigInteger('instruction_por_id')->nullable()->index('ix_0h9a9vm');
+            $t->unsignedBigInteger('instruction_por_id')->nullable()->index('ix_15mx3zk');
             $t->string('fly_vuelo_id', 190)->nullable();
             $t->string('fly_mawb', 20)->nullable();
             $t->string('fly_awb', 20)->nullable();
@@ -58,8 +59,8 @@ return new class extends Migration
             $t->unsignedBigInteger('actualizado_por_id')->nullable();
             $t->timestamps();
         });
-        ProteccionSinBorrado::aplicar('aereo_holds');
-        ProteccionTransiciones::aplicar('aereo_holds', 'registro_replica');   // estado del registro: activo / inactivo / archivado
+        ProteccionSinBorrado::aplicar('aereo_holds_firebase');
+        ProteccionTransiciones::aplicar('aereo_holds_firebase', 'registro_replica');   // estado del registro: activo / inactivo / archivado
 
         Schema::create('aereo_inv_af_guias', function (Blueprint $t) {
             $t->id();
@@ -253,7 +254,7 @@ return new class extends Migration
     /** Quita las tablas de este grupo en orden inverso (solo para deshacer una instalacion de desarrollo). */
     public function down(): void
     {
-        foreach (array_reverse(['aereo_holds', 'aereo_inv_af_guias', 'aereo_inv_guias', 'aereo_manifiestos', 'aereo_manifiestos_bolsas', 'aereo_planes']) as $tabla) {
+        foreach (array_reverse(['aereo_holds_firebase', 'aereo_inv_af_guias', 'aereo_inv_guias', 'aereo_manifiestos', 'aereo_manifiestos_bolsas', 'aereo_planes']) as $tabla) {
             ProteccionTransiciones::quitar($tabla);
             ProteccionSinBorrado::quitar($tabla);
             Schema::dropIfExists($tabla);

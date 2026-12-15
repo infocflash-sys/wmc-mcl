@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('almacen_inventory_doc_bitacoras', function (Blueprint $t) {
+            $t->foreign('vuelo_id', 'fk_0ib4vf8')->references('id')->on('aereo_vuelos_firebase');
             $t->foreign('estado_id', 'fk_0ycldrt')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_1ljsxdp')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1vhbtsk')->references('id')->on('usuarios');
@@ -86,7 +87,6 @@ return new class extends Migration
         Schema::table('bodega_clientes', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_1oqh4at')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0f4fjcx')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_0k2kch4')->references('id')->on('usuarios');
         });
     }
 
@@ -94,6 +94,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('almacen_inventory_doc_bitacoras', function (Blueprint $t) {
+            $t->dropForeign('fk_0ib4vf8');
             $t->dropForeign('fk_0ycldrt');
             $t->dropForeign('fk_1ljsxdp');
             $t->dropForeign('fk_1vhbtsk');
@@ -162,7 +163,6 @@ return new class extends Migration
         Schema::table('bodega_clientes', function (Blueprint $t) {
             $t->dropForeign('fk_1oqh4at');
             $t->dropForeign('fk_0f4fjcx');
-            $t->dropForeign('fk_0k2kch4');
         });
     }
 };

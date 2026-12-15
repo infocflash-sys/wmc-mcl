@@ -4,6 +4,7 @@ namespace App\Modulos\Aereo\Http;
 
 use App\Modulos\Aereo\Modelos\Booking;
 use App\Modulos\Aereo\Modelos\Guia;
+use App\Modulos\Aereo\Modelos\Hold;
 use App\Modulos\Aereo\Modelos\Recepcion;
 use App\Modulos\Aereo\Modelos\Vuelo;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
@@ -42,6 +43,10 @@ class Acciones
                 'deshacer' => ['Deshacer despacho', 'secundario', true, fn (Guia $g) => $g->estaEn('despachada'), fn (Guia $g, $m) => $g->deshacerDespacho($m)],
                 'cancelar' => ['Cancelar guía', 'peligro', true, fn (Guia $g) => ! $g->estaEn('despachada') && ! $g->estaEn('cancelada'), fn (Guia $g, $m) => $g->cancelar($m)],
             ],
+            'hold' => [
+                'pedir_instruccion' => ['Pedir instrucción al cliente', 'secundario', false, fn (Hold $h) => $h->estaEn('informado') || $h->estaEn('foto_tomada'), fn (Hold $h, $m) => $h->pedirInstruccion()],
+                'reabrir' => ['Reabrir hold', 'secundario', true, fn (Hold $h) => $h->estaEn('completado'), fn (Hold $h, $m) => $h->cambiarEstado('foto_tomada', $m)],
+            ],
             'recepcion' => [
                 'completar' => ['Completar recepción', 'primario', false, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->completar()],
                 'forzar' => ['Cierre forzado', 'secundario', true, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->forzarCierre($m)],
@@ -77,7 +82,7 @@ class Acciones
     /** Permiso necesario para cualquier accion de cambio de estado de la entidad. */
     public static function permiso(string $entidad): string
     {
-        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos'][$entidad];
+        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds'][$entidad];
 
         return "aereo.$recurso.cambiar_estado";
     }

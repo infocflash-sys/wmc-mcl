@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
+            $t->foreign('por_uid_id', 'fk_1j81r1j')->references('id')->on('acceso_usuario_roles');
             $t->foreign('estado_id', 'fk_1jq75fp')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0uydx4x')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_13t5j3c')->references('id')->on('usuarios');
@@ -85,15 +86,13 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_12n3fg6')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1ivmd6n')->references('id')->on('usuarios');
         });
-        Schema::table('almacen_clientes', function (Blueprint $t) {
-            $t->foreign('estado_id', 'fk_1qntyw6')->references('id')->on('estados');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
         Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
+            $t->dropForeign('fk_1j81r1j');
             $t->dropForeign('fk_1jq75fp');
             $t->dropForeign('fk_0uydx4x');
             $t->dropForeign('fk_13t5j3c');
@@ -160,9 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_04s7qnm');
             $t->dropForeign('fk_12n3fg6');
             $t->dropForeign('fk_1ivmd6n');
-        });
-        Schema::table('almacen_clientes', function (Blueprint $t) {
-            $t->dropForeign('fk_1qntyw6');
         });
     }
 };

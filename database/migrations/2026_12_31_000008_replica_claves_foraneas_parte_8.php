@@ -17,6 +17,9 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('screening_awb_screenings', function (Blueprint $t) {
+            $t->foreign('actualizado_por_id', 'fk_0pqg9px')->references('id')->on('usuarios');
+        });
         Schema::table('screening_awb_screenings_certificado_pdfs', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_0m8egbg')->references('id')->on('screening_awb_screenings');
         });
@@ -104,13 +107,15 @@ return new class extends Migration
         });
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
             $t->foreign('subida_por_id', 'fk_1wy0k7q')->references('id')->on('acceso_roles');
-            $t->foreign('duplicada_de_id', 'fk_0njidrl')->references('id')->on('screening_k9_facturas');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('screening_awb_screenings', function (Blueprint $t) {
+            $t->dropForeign('fk_0pqg9px');
+        });
         Schema::table('screening_awb_screenings_certificado_pdfs', function (Blueprint $t) {
             $t->dropForeign('fk_0m8egbg');
         });
@@ -198,7 +203,6 @@ return new class extends Migration
         });
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
             $t->dropForeign('fk_1wy0k7q');
-            $t->dropForeign('fk_0njidrl');
         });
     }
 };

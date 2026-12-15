@@ -17,6 +17,9 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_053xvzy')->references('id')->on('av_manifiesto_checks');
+        });
         Schema::table('av_manual_cargos', function (Blueprint $t) {
             $t->foreign('vuelo_id', 'fk_0ypcxec')->references('id')->on('av_vuelos');
             $t->foreign('origen_creado_por_id', 'fk_19grhp6')->references('id')->on('acceso_roles');
@@ -88,13 +91,15 @@ return new class extends Migration
         });
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
             $t->foreign('proveedor_id', 'fk_1xi5nt7')->references('id')->on('transp_proveedores_vendors');
-            $t->foreign('estado_id', 'fk_0gg02ch')->references('id')->on('estados');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
+            $t->dropForeign('fk_053xvzy');
+        });
         Schema::table('av_manual_cargos', function (Blueprint $t) {
             $t->dropForeign('fk_0ypcxec');
             $t->dropForeign('fk_19grhp6');
@@ -166,7 +171,6 @@ return new class extends Migration
         });
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
             $t->dropForeign('fk_1xi5nt7');
-            $t->dropForeign('fk_0gg02ch');
         });
     }
 };

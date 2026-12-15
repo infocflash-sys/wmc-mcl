@@ -18,6 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('personal_pendientes', function (Blueprint $t) {
+            $t->foreign('entrada_id', 'fk_1l055hi')->references('id')->on('personal_fichajes');
             $t->foreign('salida_id', 'fk_02yaucd')->references('id')->on('personal_fichajes');
             $t->foreign('resuelto_por_uid_id', 'fk_1bobfqx')->references('id')->on('acceso_usuario_roles');
             $t->foreign('estado_id', 'fk_02qo0av')->references('id')->on('estados');
@@ -66,6 +67,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('personal_pendientes', function (Blueprint $t) {
+            $t->dropForeign('fk_1l055hi');
             $t->dropForeign('fk_02yaucd');
             $t->dropForeign('fk_1bobfqx');
             $t->dropForeign('fk_02qo0av');

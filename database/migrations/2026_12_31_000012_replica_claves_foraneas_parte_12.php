@@ -17,6 +17,9 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('transp_kpi_dia', function (Blueprint $t) {
+            $t->foreign('actualizado_por_id', 'fk_13vy8me')->references('id')->on('usuarios');
+        });
         Schema::table('transp_meta', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_0v7gtdj')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0ih2r03')->references('id')->on('usuarios');
@@ -90,13 +93,15 @@ return new class extends Migration
         Schema::table('transp_ts_envios', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_0tm0gbe')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_1n1hqqm')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_0cxq3dj')->references('id')->on('usuarios');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('transp_kpi_dia', function (Blueprint $t) {
+            $t->dropForeign('fk_13vy8me');
+        });
         Schema::table('transp_meta', function (Blueprint $t) {
             $t->dropForeign('fk_0v7gtdj');
             $t->dropForeign('fk_0ih2r03');
@@ -170,7 +175,6 @@ return new class extends Migration
         Schema::table('transp_ts_envios', function (Blueprint $t) {
             $t->dropForeign('fk_0tm0gbe');
             $t->dropForeign('fk_1n1hqqm');
-            $t->dropForeign('fk_0cxq3dj');
         });
     }
 };

@@ -2,7 +2,7 @@
 
 Generado por `php artisan wms:estructura-db` leyendo la base real (wms_mcl, 2026-12-15). **No editar a mano.**
 
-**320 tablas · 980 claves foráneas · 508 triggers · 248 restricciones CHECK · 192 tablas con `estado_id`.**
+**322 tablas · 989 claves foráneas · 512 triggers · 248 restricciones CHECK · 194 tablas con `estado_id`.**
 
 Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE` (trigger `*_no_delete`); toda tabla con `estado_id` valida el cambio de estado contra `estado_transiciones` (trigger `*_transicion`); `auditoria_movimientos`, `historial_estados` y `correcciones` son además inmutables (no se actualizan). Los nombres están en español y en plural; la clave foránea es `<tabla_singular>_id`.
 
@@ -12,11 +12,11 @@ Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE`
 
 | Tabla | Para qué sirve | Columnas | Filas | Relaciones (→ tabla) | Protecciones |
 |---|---|---:|---:|---|---|
-| **auditoria_movimientos** | Bitacora inmutable de todo movimiento (antes/despues, IP, motivo) | 12 | 220 | `usuario_id` → usuarios | inmutable, no-borrar, CHECK |
+| **auditoria_movimientos** | Bitacora inmutable de todo movimiento (antes/despues, IP, motivo) | 12 | 234 | `usuario_id` → usuarios | inmutable, no-borrar, CHECK |
 | **correcciones** | Libro inmutable de correcciones de campos y estados forzados | 10 | 0 | `revierte_id` → correcciones<br>`usuario_id` → usuarios | inmutable, no-borrar |
-| **estados** | Catalogo unico de estados por tipo de elemento (usuario, vuelo, guia...) | 12 | 61 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios | no-borrar |
-| **estado_transiciones** | Maquina de estados en datos: a que estado puede pasar cada estado | 10 | 80 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_destino_id` → estados<br>`estado_origen_id` → estados | no-borrar |
-| **historial_estados** | Linea de tiempo inmutable de cada cambio de estado (quien, cuando, motivo) | 8 | 108 | `estado_anterior_id` → estados<br>`estado_nuevo_id` → estados<br>`usuario_id` → usuarios | inmutable, no-borrar |
+| **estados** | Catalogo unico de estados por tipo de elemento (usuario, vuelo, guia...) | 12 | 67 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios | no-borrar |
+| **estado_transiciones** | Maquina de estados en datos: a que estado puede pasar cada estado | 10 | 87 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_destino_id` → estados<br>`estado_origen_id` → estados | no-borrar |
+| **historial_estados** | Linea de tiempo inmutable de cada cambio de estado (quien, cuando, motivo) | 8 | 112 | `estado_anterior_id` → estados<br>`estado_nuevo_id` → estados<br>`usuario_id` → usuarios | inmutable, no-borrar |
 | **puntos_no_retorno** | Reglas editables: desde que estado ya no se corrige | 11 | 8 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_bloqueante_id` → estados<br>`estado_id` → estados | transiciones, no-borrar |
 
 ### Acceso y configuracion
@@ -26,10 +26,10 @@ Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE`
 | **modulos** | Modulos del sistema (administracion, aereo, almacen, maritimo) | 8 | 5 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **numeraciones** | Contadores de documentos (factura, recibo...), solo avanzan | 12 | 4 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **parametros** | Parametros de configuracion con tipo, rango y valor por defecto | 15 | 4 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
-| **permisos** | Permisos modulo.recurso.accion (algunos marcados externos) | 10 | 70 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`modulo_id` → modulos | transiciones, no-borrar |
+| **permisos** | Permisos modulo.recurso.accion (algunos marcados externos) | 10 | 74 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`modulo_id` → modulos | transiciones, no-borrar |
 | **recuperaciones_clave** | Enlaces de recuperacion de clave (solo el hash, de un solo uso) | 8 | 0 | `usuario_id` → usuarios | no-borrar |
 | **roles** | Roles (ambito interno o cliente) | 10 | 4 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
-| **rol_permiso** | Que permisos tiene cada rol (quitar = inactivo) | 8 | 111 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`permiso_id` → permisos<br>`rol_id` → roles | transiciones, no-borrar |
+| **rol_permiso** | Que permisos tiene cada rol (quitar = inactivo) | 8 | 121 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`permiso_id` → permisos<br>`rol_id` → roles | transiciones, no-borrar |
 | **usuarios** | Usuarios; los externos pertenecen a UN cliente | 15 | 1 | `actualizado_por_id` → usuarios<br>`cliente_id` → clientes<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **usuario_rol** | Que roles tiene cada usuario (quitar = inactivo) | 8 | 1 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`rol_id` → roles<br>`usuario_id` → usuarios | transiciones, no-borrar |
 
@@ -62,7 +62,8 @@ Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE`
 | **aereo_destinos** |  | 11 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **aereo_embarcadores_consignatarios** |  | 11 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **aereo_guias** | Guias aereas (AWB): unidad que se recibe y despacha | 15 | 0 | `actualizado_por_id` → usuarios<br>`booking_id` → aereo_bookings<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar, CHECK |
-| **aereo_holds** |  | 40 | 0 | `actualizado_por_id` → usuarios<br>`cliente_id` → clientes_firebase<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`instruction_por_id` → acceso_roles | transiciones, no-borrar, CHECK |
+| **aereo_holds** |  | 19 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`guia_id` → aereo_guias<br>`instruccion_por_id` → usuarios | transiciones, no-borrar |
+| **aereo_holds_firebase** |  | 41 | 0 | `actualizado_por_id` → usuarios<br>`cliente_id` → clientes_firebase<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`instruction_por_id` → acceso_roles<br>`registro_principal_id` → aereo_holds | transiciones, no-borrar, CHECK |
 | **aereo_inv_af_guias** |  | 57 | 0 | `actualizado_por_id` → usuarios<br>`av_vuelo_id` → av_vuelos<br>`booking_id` → aereo_bookings_firebase<br>`cliente_id` → clientes_firebase<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`vuelo_id` → aereo_vuelos_firebase | transiciones, no-borrar, CHECK |
 | **aereo_inv_guias** |  | 49 | 0 | `actualizado_por_id` → usuarios<br>`af_vuelo_id` → aereo_vuelos_firebase<br>`av_awb_id` → av_vuelo_awbs<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`vuelo_id` → av_vuelos | transiciones, no-borrar, CHECK |
 | **aereo_manifiestos** |  | 25 | 0 | `actualizado_por_id` → usuarios<br>`awb_normalized_id` → aereo_manifiestos<br>`cliente_id` → integ_hoja_sincronizacion_configs<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
@@ -95,7 +96,7 @@ Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE`
 | **failed_jobs** | Trabajos fallidos del framework | 7 | 0 | — | — |
 | **jobs** | Cola de trabajos del framework | 7 | 0 | — | — |
 | **job_batches** | Lotes de trabajos del framework | 10 | 0 | — | — |
-| **migrations** | Registro de migraciones aplicadas | 3 | 70 | — | — |
+| **migrations** | Registro de migraciones aplicadas | 3 | 71 | — | — |
 | **sessions** | Sesiones del framework (unica excepcion a no-borrado) | 6 | 0 | — | — |
 
 ### Otras
@@ -189,6 +190,7 @@ Reglas que atraviesan todo el esquema: ninguna tabla de negocio permite `DELETE`
 | **bodega_tarifa_tarifario** |  | 25 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **clientes_firebase** |  | 35 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`registro_principal_id` → clientes | transiciones, no-borrar, CHECK |
 | **clientes_firebase_contactos** |  | 6 | 0 | `padre_id` → clientes_firebase | no-borrar |
+| **documentos** |  | 15 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados | transiciones, no-borrar |
 | **fact_cargos** |  | 55 | 0 | `actualizado_por_id` → usuarios<br>`booking_id` → aereo_bookings_firebase<br>`cliente_id` → clientes_firebase<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`factura_id` → fact_facturas<br>`freight_excepcion_id` → fact_freight_tarifa_excepciones<br>`freight_tarifa_id` → fact_freight_tarifas<br>`minimo_waived_por_id` → acceso_roles<br>`tarifa_ajustado_por_id` → acceso_roles<br>`tarifa_id` → fact_tarifa_tarifario | transiciones, no-borrar, CHECK |
 | **fact_cliente_notices** |  | 28 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`origen_actualizado_por_id` → acceso_roles | transiciones, no-borrar |
 | **fact_credito_notas** |  | 25 | 0 | `actualizado_por_id` → usuarios<br>`creado_por_id` → usuarios<br>`estado_id` → estados<br>`factura_id` → fact_facturas | transiciones, no-borrar |
@@ -426,9 +428,14 @@ erDiagram
     aereo_bookings ||--o{ aereo_guias : "booking_id"
     usuarios ||--o{ aereo_guias : "creado_por_id"
     usuarios ||--o{ aereo_holds : "actualizado_por_id"
-    clientes_firebase ||--o{ aereo_holds : "cliente_id"
     usuarios ||--o{ aereo_holds : "creado_por_id"
-    acceso_roles ||--o{ aereo_holds : "instruction_por_id"
+    aereo_guias ||--o{ aereo_holds : "guia_id"
+    usuarios ||--o{ aereo_holds : "instruccion_por_id"
+    usuarios ||--o{ aereo_holds_firebase : "actualizado_por_id"
+    clientes_firebase ||--o{ aereo_holds_firebase : "cliente_id"
+    usuarios ||--o{ aereo_holds_firebase : "creado_por_id"
+    acceso_roles ||--o{ aereo_holds_firebase : "instruction_por_id"
+    aereo_holds ||--o{ aereo_holds_firebase : "registro_principal_id"
     usuarios ||--o{ aereo_inv_af_guias : "actualizado_por_id"
     av_vuelos ||--o{ aereo_inv_af_guias : "av_vuelo_id"
     aereo_bookings_firebase ||--o{ aereo_inv_af_guias : "booking_id"
@@ -697,6 +704,8 @@ erDiagram
     clientes ||--o{ cliente_direcciones : "cliente_id"
     usuarios ||--o{ cliente_direcciones : "creado_por_id"
     correcciones ||--o{ correcciones : "revierte_id"
+    usuarios ||--o{ documentos : "actualizado_por_id"
+    usuarios ||--o{ documentos : "creado_por_id"
     usuarios ||--o{ estados : "actualizado_por_id"
     usuarios ||--o{ estados : "creado_por_id"
     usuarios ||--o{ estado_transiciones : "actualizado_por_id"
@@ -1226,10 +1235,16 @@ erDiagram
 | aereo_guias | `creado_por_id` | usuarios |
 | aereo_guias | `estado_id` | estados |
 | aereo_holds | `actualizado_por_id` | usuarios |
-| aereo_holds | `cliente_id` | clientes_firebase |
 | aereo_holds | `creado_por_id` | usuarios |
 | aereo_holds | `estado_id` | estados |
-| aereo_holds | `instruction_por_id` | acceso_roles |
+| aereo_holds | `guia_id` | aereo_guias |
+| aereo_holds | `instruccion_por_id` | usuarios |
+| aereo_holds_firebase | `actualizado_por_id` | usuarios |
+| aereo_holds_firebase | `cliente_id` | clientes_firebase |
+| aereo_holds_firebase | `creado_por_id` | usuarios |
+| aereo_holds_firebase | `estado_id` | estados |
+| aereo_holds_firebase | `instruction_por_id` | acceso_roles |
+| aereo_holds_firebase | `registro_principal_id` | aereo_holds |
 | aereo_inv_af_guias | `actualizado_por_id` | usuarios |
 | aereo_inv_af_guias | `av_vuelo_id` | av_vuelos |
 | aereo_inv_af_guias | `booking_id` | aereo_bookings_firebase |
@@ -1564,6 +1579,9 @@ erDiagram
 | cliente_direcciones | `estado_id` | estados |
 | correcciones | `revierte_id` | correcciones |
 | correcciones | `usuario_id` | usuarios |
+| documentos | `actualizado_por_id` | usuarios |
+| documentos | `creado_por_id` | usuarios |
+| documentos | `estado_id` | estados |
 | estados | `actualizado_por_id` | usuarios |
 | estados | `creado_por_id` | usuarios |
 | estado_transiciones | `actualizado_por_id` | usuarios |
@@ -2148,7 +2166,7 @@ erDiagram
 | aereo_destinos | uq_17aawrf | id_origen |
 | aereo_embarcadores_consignatarios | uq_0ym07f3 | id_origen |
 | aereo_guias | aereo_guias_unica_por_booking | booking_id,awb_normalizado |
-| aereo_holds | uq_0i2kyt6 | id_origen |
+| aereo_holds_firebase | uq_1qsx7k8 | id_origen |
 | aereo_inv_af_guias | uq_0z3vfix | id_origen |
 | aereo_inv_guias | uq_0nx4ta9 | id_origen |
 | aereo_manifiestos | uq_1fcp7ek | id_origen |
@@ -2211,6 +2229,7 @@ erDiagram
 | bodega_tarifa_tarifario | uq_1ptn1nf | id_origen |
 | clientes | clientes_codigo_unique | codigo |
 | clientes_firebase | uq_09vof6g | id_origen |
+| documentos | uq_documentos_version | documentable_type,documentable_id,tipo,version |
 | estados | estados_entidad_codigo_unique | entidad,codigo |
 | estado_transiciones | estado_transiciones_estado_origen_id_estado_destino_id_unique | estado_origen_id,estado_destino_id |
 | fact_cargos | uq_0aesg3l | id_origen |
@@ -2352,7 +2371,7 @@ erDiagram
 | aereo_bultos | chk_bulto_pieza | ``numero_pieza` >= 1` |
 | aereo_guias | chk_guia_pesos | ``peso_bruto_kg` >= 0 and `peso_cobrable_kg` >= 0` |
 | aereo_guias | chk_guia_awb | ``awb_normalizado` regexp '^[0-9]{11}$'` |
-| aereo_holds | hold_foto_historial | `json_valid(`hold_foto_historial`)` |
+| aereo_holds_firebase | hold_foto_historial | `json_valid(`hold_foto_historial`)` |
 | aereo_inv_af_guias | busqueda | `json_valid(`busqueda`)` |
 | aereo_inv_guias | busqueda | `json_valid(`busqueda`)` |
 | aereo_planes | manual_vuelos | `json_valid(`manual_vuelos`)` |
@@ -3312,13 +3331,40 @@ erDiagram
 
 </details>
 
-<details><summary><strong>aereo_holds</strong> — 40 columnas</summary>
+<details><summary><strong>aereo_holds</strong> — 19 columnas</summary>
+
+| Columna | Tipo | Nulo | Clave |
+|---|---|---|---|
+| id | bigint(20) unsigned | no | PRI |
+| guia_id | bigint(20) unsigned | no | MUL |
+| tiene_bolsa | tinyint(1) | no |  |
+| tiene_caja | tinyint(1) | no |  |
+| notas_cbp | text | sí |  |
+| liberado_por | varchar(120) | sí |  |
+| liberado_en | datetime | sí |  |
+| instruccion | varchar(20) | sí |  |
+| instruccion_por_id | bigint(20) unsigned | sí | MUL |
+| instruccion_en | datetime | sí |  |
+| vuelo_alterno_numero | varchar(30) | sí |  |
+| vuelo_alterno_mawb | varchar(30) | sí |  |
+| vuelo_alterno_awb | varchar(30) | sí |  |
+| vuelo_alterno_fecha | datetime | sí |  |
+| estado_id | bigint(20) unsigned | no | MUL |
+| creado_por_id | bigint(20) unsigned | sí | MUL |
+| actualizado_por_id | bigint(20) unsigned | sí | MUL |
+| created_at | timestamp | sí |  |
+| updated_at | timestamp | sí |  |
+
+</details>
+
+<details><summary><strong>aereo_holds_firebase</strong> — 41 columnas</summary>
 
 | Columna | Tipo | Nulo | Clave |
 |---|---|---|---|
 | id | bigint(20) unsigned | no | PRI |
 | id_origen | varchar(80) | sí | UNI |
 | estado_id | bigint(20) unsigned | sí | MUL |
+| registro_principal_id | bigint(20) unsigned | sí | MUL |
 | booking_id | bigint(20) unsigned | sí | MUL |
 | booking_id_origen | varchar(80) | sí |  |
 | vuelo_id | bigint(20) unsigned | sí | MUL |
@@ -6389,6 +6435,28 @@ erDiagram
 | padre_id | bigint(20) unsigned | no | MUL |
 | nombre | varchar(38) | sí |  |
 | correo | varchar(43) | sí |  |
+| created_at | timestamp | sí |  |
+| updated_at | timestamp | sí |  |
+
+</details>
+
+<details><summary><strong>documentos</strong> — 15 columnas</summary>
+
+| Columna | Tipo | Nulo | Clave |
+|---|---|---|---|
+| id | bigint(20) unsigned | no | PRI |
+| documentable_type | varchar(40) | no | MUL |
+| documentable_id | bigint(20) unsigned | no |  |
+| tipo | varchar(40) | no |  |
+| version | int(10) unsigned | no |  |
+| nombre_original | varchar(190) | no |  |
+| ruta | varchar(255) | no |  |
+| mime | varchar(100) | sí |  |
+| tamano_bytes | bigint(20) unsigned | no |  |
+| hash_sha256 | char(64) | no |  |
+| estado_id | bigint(20) unsigned | no | MUL |
+| creado_por_id | bigint(20) unsigned | sí | MUL |
+| actualizado_por_id | bigint(20) unsigned | sí | MUL |
 | created_at | timestamp | sí |  |
 | updated_at | timestamp | sí |  |
 
