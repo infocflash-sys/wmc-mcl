@@ -1,22 +1,36 @@
 /* WMS MCL - estilos propios (sin librerias externas). Estructura: variables > base > layout > componentes. */
 
+/* ---------- Tipografias propias (autoalojadas, OFL): Inter para texto y datos, Manrope para titulos e indicadores ---------- */
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url('../fonts/inter-vf-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url('../fonts/inter-vf-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-vf-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-vf-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 /* ---------- Variables (un solo lugar para cambiar la marca) ---------- */
 :root {
   --fondo: #f3f5f9; --tarjeta: #fff; --texto: #1a2233; --suave: #667085; --linea: #e3e7ee;
   --marca: #1b4aa0; --marca-osc: #12336f; --marca-clara: #e8effb;
   --ok: #16794c; --ok-fondo: #e3f5ec; --error: #b42318; --error-fondo: #fdeceb;
   --aviso: #8a5a00; --aviso-fondo: #fff4d6; --info: #175cd3; --info-fondo: #e6efff;
-  --menu: 232px; --radio: 10px;
+  --menu: 244px; --radio: 12px;
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulo: "Manrope", "Inter", system-ui, sans-serif;
 }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
-body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+body { margin: 0; font: 14px/1.55 var(--fuente); letter-spacing: -.003em; background: var(--fondo); color: var(--texto); -webkit-font-smoothing: antialiased; }
+/* Cifras de ancho fijo: las columnas de numeros se alinean y no "bailan". */
+table, .kpi, .mono, input[type=number] { font-variant-numeric: tabular-nums; }
 /* Fondo de imagen: foto HD de carga aerea (NASA/KSC, dominio publico) desenfocada y fija.
    La capa clara (::after) garantiza contraste: el texto que cae directo sobre el fondo (titulos, migas) sigue en AA.
    Las tarjetas y tablas son blancas opacas, asi los datos nunca dependen de la foto. */
-.fondo-imagen { position: fixed; inset: -40px; z-index: -1; background: var(--fondo) url('../img/fondo-carga-aerea.jpg') center 40% / cover no-repeat; filter: blur(9px) saturate(.9); pointer-events: none; }
-.fondo-imagen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243,245,249,.70) 0%, rgba(243,245,249,.52) 100%); }
+.fondo-imagen { position: fixed; inset: -40px; z-index: -1; background: var(--fondo) url('../img/fondo-carga-aerea.jpg') center 40% / cover no-repeat; filter: blur(7px) saturate(1.05); pointer-events: none; }
+.fondo-imagen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243,245,249,.52) 0%, rgba(243,245,249,.30) 100%); }
 /* Titulos y migas sobre "cristal" blanco translucido: su contraste (>= 5:1 en el peor caso) no depende de la foto. */
 .cabecera, .migas { background: rgba(255,255,255,.74); backdrop-filter: blur(8px); border-radius: var(--radio); }
 .cabecera { padding: 12px 16px; }
@@ -30,8 +44,8 @@ main.centrado .tarjeta { background: rgba(255,255,255,.94); backdrop-filter: blu
 
 a { color: var(--marca); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1 { font-size: 21px; margin: 0; }
-h2 { font-size: 15px; margin: 0 0 12px; }
+h1 { font: 700 23px/1.25 var(--fuente-titulo); letter-spacing: -.02em; margin: 0; }
+h2 { font: 700 15px/1.3 var(--fuente-titulo); letter-spacing: -.01em; margin: 0 0 12px; }
 code, pre { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 pre { white-space: pre-wrap; margin: 0 0 4px; padding: 6px 8px; max-width: 420px; overflow: auto; }
 .suave { color: var(--suave); }
@@ -42,14 +56,18 @@ pre { white-space: pre-wrap; margin: 0 0 4px; padding: 6px 8px; max-width: 420px
 /* ---------- Layout: menu lateral + contenido ---------- */
 .app { display: flex; min-height: 100vh; }
 .menu { width: var(--menu); background: var(--marca-osc); color: #cfdcf5; flex-shrink: 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.menu .logo { padding: 18px 18px 14px; color: #fff; font-weight: 700; letter-spacing: .6px; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.menu .logo { padding: 20px 18px 16px; color: #fff; font: 800 18px/1.2 var(--fuente-titulo); letter-spacing: .5px; border-bottom: 1px solid rgba(255,255,255,.1); }
 .menu .logo small { display: block; font-weight: 400; font-size: 11px; color: #9db4e0; letter-spacing: 0; }
 .menu .grupo { padding: 14px 18px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #8aa3d6; }
-.menu a { display: block; padding: 7px 18px; color: #dbe6ff; border-left: 3px solid transparent; }
+.menu a { display: flex; align-items: center; gap: 11px; padding: 8px 18px; color: #dbe6ff; border-left: 3px solid transparent; }
+.ico { flex-shrink: 0; opacity: .9; }
+.menu a.activo .ico { opacity: 1; color: #9cc4ff; }
 .menu a:hover { background: rgba(255,255,255,.07); text-decoration: none; }
 .menu a.activo { background: rgba(255,255,255,.13); border-left-color: #7fb0ff; color: #fff; font-weight: 600; }
 .menu .pie { margin-top: auto; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12px; }
-.menu .pie button { margin-top: 8px; width: 100%; background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; padding: 6px; border-radius: 6px; cursor: pointer; }
+.menu .pie .usuario { font-weight: 600; color: #fff; }
+.menu .pie .enlace-pie { display: inline; padding: 0; border: 0; color: #b9cff7; font-size: 12px; text-decoration: underline; }
+.menu .pie button { margin-top: 8px; width: 100%; background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; padding: 6px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; }
 .contenido { flex: 1; min-width: 0; }
 .barra-movil { display: none; background: var(--marca-osc); color: #fff; padding: 10px 16px; }
 main { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; }
@@ -60,16 +78,36 @@ main.centrado { max-width: 420px; padding-top: 70px; }
 .migas { font-size: 12px; color: #475467; margin-bottom: 6px; }
 
 /* ---------- Tarjetas, grillas ---------- */
-.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px; margin-bottom: 16px; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 .grilla { display: grid; gap: 16px; }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .g-lateral { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-.kpi { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; }
-.kpi .n { font-size: 28px; font-weight: 700; line-height: 1.1; }
-.kpi .t { color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+.kpi { display: flex; align-items: center; gap: 14px; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; color: inherit; }
+a.kpi { transition: transform .12s, box-shadow .12s, border-color .12s; }
+a.kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: #b9cdf3; box-shadow: 0 8px 22px rgba(18,51,111,.12); }
+.kpi .ico-c { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--marca-clara); color: var(--marca); flex-shrink: 0; }
+.kpi .ico-c .ico { width: 22px; height: 22px; opacity: 1; }
+.kpi .n { font: 800 28px/1.05 var(--fuente-titulo); letter-spacing: -.02em; }
+.kpi .t { color: var(--suave); font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
 .kpi.alerta .n { color: var(--error); }
+.kpi.alerta .ico-c { background: var(--error-fondo); color: var(--error); }
+.kpi.ok .ico-c { background: var(--ok-fondo); color: var(--ok); }
+.kpi.kpi-aviso .ico-c { background: var(--aviso-fondo); color: var(--aviso); }
+
+/* Barra apilada (distribucion) y barras por dia: SVG-free, solo CSS; cada segmento lleva su rotulo y valor (no solo color). */
+.apilada { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #e6eaf1; gap: 2px; }
+.apilada > span { display: block; min-width: 4px; }
+.leyenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 8px 22px; margin-top: 14px; }
+.leyenda div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.leyenda i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.leyenda b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seg-pendiente { background: #667085; } .seg-recibida_parcial { background: #b57b00; } .seg-recibida { background: #175cd3; } .seg-armada { background: #5b8def; } .seg-despachada { background: #16794c; }
+.barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; margin-top: 8px; }
+.barras .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 12px; color: var(--suave); }
+.barras .col .b { width: 100%; max-width: 46px; background: linear-gradient(180deg, #3b78d8, var(--marca)); border-radius: 7px 7px 3px 3px; min-height: 3px; }
+.barras .col .v { font: 700 13px var(--fuente-titulo); color: var(--texto); }
 .datos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
 .datos dt { color: var(--suave); }
 .datos dd { margin: 0; }

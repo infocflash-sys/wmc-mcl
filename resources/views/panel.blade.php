@@ -8,14 +8,37 @@
 
     @if($aereo)
         <div class="grilla g4" style="margin-bottom:16px">
-            <a class="kpi" href="{{ route('aereo.vuelos.index') }}"><div class="n">{{ $aereo['vuelosOperativos'] }}</div><div class="t">Vuelos operativos</div></a>
-            <a class="kpi" href="{{ route('aereo.bookings.index') }}"><div class="n">{{ $aereo['bookingsAbiertos'] }}</div><div class="t">Bookings abiertos</div></a>
-            <a class="kpi" href="{{ route('aereo.guias.index') }}"><div class="n">{{ $aereo['guiasPendientes'] }}</div><div class="t">Guías sin despachar</div></a>
-            <a class="kpi" href="{{ route('aereo.guias.index', ['estado' => 'pendiente']) }}"><div class="n">{{ $aereo['guiasPorRecibir'] }}</div><div class="t">Guías por recibir</div></a>
-            <a class="kpi" href="{{ route('aereo.recepciones.index') }}"><div class="n">{{ $aereo['recepcionesEnCurso'] }}</div><div class="t">Recepciones en curso</div></a>
-            <div class="kpi"><div class="n">{{ $aereo['bultosHoy'] }}</div><div class="t">Bultos recibidos hoy</div></div>
-            <div class="kpi {{ $aereo['cortesVencidos']->isNotEmpty() ? 'alerta' : '' }}"><div class="n">{{ $aereo['cortesVencidos']->count() }}</div><div class="t">Cortes vencidos</div></div>
-            <div class="kpi {{ $aereo['recepcionesForzadas']->isNotEmpty() ? 'alerta' : '' }}"><div class="n">{{ $aereo['recepcionesForzadas']->count() }}</div><div class="t">Recepciones forzadas (últ.)</div></div>
+            <a class="kpi" href="{{ route('aereo.vuelos.index') }}"><span class="ico-c">@include('componentes.icono', ['n' => 'avion'])</span><div><div class="n">{{ $aereo['vuelosOperativos'] }}</div><div class="t">Vuelos operativos</div></div></a>
+            <a class="kpi" href="{{ route('aereo.bookings.index') }}"><span class="ico-c">@include('componentes.icono', ['n' => 'booking'])</span><div><div class="n">{{ $aereo['bookingsAbiertos'] }}</div><div class="t">Bookings abiertos</div></div></a>
+            <a class="kpi" href="{{ route('aereo.guias.index') }}"><span class="ico-c">@include('componentes.icono', ['n' => 'guia'])</span><div><div class="n">{{ $aereo['guiasPendientes'] }}</div><div class="t">Guías sin despachar</div></div></a>
+            <a class="kpi kpi-aviso" href="{{ route('aereo.guias.index', ['estado' => 'pendiente']) }}"><span class="ico-c">@include('componentes.icono', ['n' => 'recepcion'])</span><div><div class="n">{{ $aereo['guiasPorRecibir'] }}</div><div class="t">Guías por recibir</div></div></a>
+            <a class="kpi" href="{{ route('aereo.recepciones.index') }}"><span class="ico-c">@include('componentes.icono', ['n' => 'recepcion'])</span><div><div class="n">{{ $aereo['recepcionesEnCurso'] }}</div><div class="t">Recepciones en curso</div></div></a>
+            <div class="kpi ok"><span class="ico-c">@include('componentes.icono', ['n' => 'bulto'])</span><div><div class="n">{{ $aereo['bultosHoy'] }}</div><div class="t">Bultos recibidos hoy</div></div></div>
+            <div class="kpi {{ $aereo['cortesVencidos']->isNotEmpty() ? 'alerta' : '' }}"><span class="ico-c">@include('componentes.icono', ['n' => 'alerta'])</span><div><div class="n">{{ $aereo['cortesVencidos']->count() }}</div><div class="t">Cortes vencidos</div></div></div>
+            <div class="kpi {{ $aereo['recepcionesForzadas']->isNotEmpty() ? 'alerta' : '' }}"><span class="ico-c">@include('componentes.icono', ['n' => 'rayo'])</span><div><div class="n">{{ $aereo['recepcionesForzadas']->count() }}</div><div class="t">Recepciones forzadas (últ.)</div></div></div>
+        </div>
+
+        <div class="grilla g2" style="margin-bottom:16px">
+            <div class="tarjeta" style="margin:0">
+                <h2>Guías por estado <span class="suave" style="font-weight:500">· {{ $aereo['guiasTotal'] }} en total</span></h2>
+                @if($aereo['guiasTotal'] > 0)
+                    <div class="apilada" role="img" aria-label="Distribución de guías por estado">
+                        @foreach($aereo['guiasPorEstado'] as $g)@if($g['n'] > 0)<span class="seg-{{ $g['codigo'] }}" style="flex:{{ $g['n'] }}" title="{{ $g['nombre'] }}: {{ $g['n'] }}"></span>@endif @endforeach
+                    </div>
+                    <div class="leyenda">
+                        @foreach($aereo['guiasPorEstado'] as $g)<div><i class="seg-{{ $g['codigo'] }}"></i>{{ $g['nombre'] }}<b>{{ $g['n'] }} · {{ $g['pct'] }}%</b></div>@endforeach
+                    </div>
+                @else
+                    <p class="suave">Todavía no hay guías cargadas.</p>
+                @endif
+            </div>
+            <div class="tarjeta" style="margin:0">
+                <h2>Bultos recibidos · últimos 7 días</h2>
+                <div class="barras">
+                    @php $max = max(1, collect($aereo['bultosSemana'])->max('n')); @endphp
+                    @foreach($aereo['bultosSemana'] as $d)<div class="col"><span class="v">{{ $d['n'] }}</span><div class="b" style="height:{{ round($d['n'] * 100 / $max) }}%"></div><span>{{ $d['dia'] }}</span></div>@endforeach
+                </div>
+            </div>
         </div>
 
         <div class="grilla g-lateral">
