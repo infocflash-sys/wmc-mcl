@@ -13,6 +13,7 @@ use App\Console\Conciliacion\ConciliaPedidosRetiro;
 use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaScreenings;
 use App\Console\Conciliacion\ConciliaTarifario;
+use App\Console\Conciliacion\ConciliaUlds;
 use App\Console\Conciliacion\ConciliaVuelos;
 use App\Console\Conciliacion\Contexto;
 use Illuminate\Console\Command;
@@ -57,6 +58,7 @@ class ConciliarReferencia extends Command
                 'screenings' => fn () => (new ConciliaScreenings($ctx))->ejecutar(),
                 'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),
                 'tarifario' => fn () => (new ConciliaTarifario($ctx))->ejecutar(),
+                'ulds' => fn () => (new ConciliaUlds($ctx))->ejecutar(),
             ] as $etapa => $accion) {
                 $inicio = microtime(true);
                 $accion();

@@ -10,6 +10,7 @@ use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
 use App\Modulos\Aereo\Http\Controllers\ScreeningController;
 use App\Modulos\Aereo\Http\Controllers\TarifarioController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
+use App\Modulos\Aereo\Http\Controllers\UldController;
 use Illuminate\Support\Facades\Route;
 
 // Manifiestos de bolsas (subida de Excel como version nueva) y splits (control de bolsas por escaneo). Sin rutas de borrado.
@@ -53,3 +54,11 @@ Route::post('/aereo/tarifario/clientes/{id}/facturacion', [TarifarioController::
 // Cargos (liquidacion previa): listado y descarte con motivo; los cargos nacen al despachar la guia. Sin borrado.
 Route::get('/aereo/cargos', [CargoController::class, 'index'])->middleware('permiso:aereo.cargos.ver')->name('aereo.cargos.index');
 Route::post('/aereo/cargos/{id}/descartar', [CargoController::class, 'descartar'])->whereNumber('id')->middleware('permiso:aereo.cargos.descartar')->name('aereo.cargos.descartar');
+
+// Armado de ULD: lista, alta, ficha, carga y quita de guias, cerrar/reabrir. Quitar = pasar a inactiva (sin borrado).
+Route::get('/aereo/ulds', [UldController::class, 'index'])->middleware('permiso:aereo.ulds.ver')->name('aereo.ulds.index');
+Route::post('/aereo/ulds', [UldController::class, 'store'])->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.store');
+Route::get('/aereo/ulds/{id}', [UldController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.ulds.ver')->name('aereo.ulds.show');
+Route::post('/aereo/ulds/{id}/cargar', [UldController::class, 'cargar'])->whereNumber('id')->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.cargar');
+Route::post('/aereo/ulds/{id}/quitar/{cargaId}', [UldController::class, 'quitar'])->whereNumber(['id', 'cargaId'])->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.quitar');
+Route::post('/aereo/ulds/{id}/{accion}', [UldController::class, 'accion'])->whereNumber('id')->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.accion');
