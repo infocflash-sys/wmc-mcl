@@ -16,6 +16,7 @@
 @php
     /* Menu: cada entrada aparece solo si el usuario tiene el permiso de verla. [ruta base, etiqueta, permiso, icono] */
     $grupos = [
+        'Mantenimiento' => [['mantenimiento', 'Mantenimiento', 'mantenimiento.ver', 'estados']],
         'Carga aérea' => [['aereo.vuelos', 'Vuelos', 'aereo.vuelos.ver', 'avion'], ['aereo.bookings', 'Bookings', 'aereo.bookings.ver', 'booking'], ['aereo.guias', 'Guías (AWB)', 'aereo.guias.ver', 'guia'], ['aereo.recepciones', 'Recepciones', 'aereo.recepciones.ver', 'recepcion'], ['aereo.holds', 'Holds', 'aereo.holds.ver', 'candado'], ['aereo.retiros', 'Retiros', 'aereo.retiros.ver', 'camion'], ['aereo.manifiestos', 'Manifiestos', 'aereo.manifiestos.ver', 'booking'], ['aereo.splits', 'Splits', 'aereo.splits.ver', 'recepcion'], ['aereo.pedidos_retiro', 'Pedidos de retiro', 'aereo.pedidos_retiro.ver', 'camion'], ['aereo.tarifario', 'Tarifario', 'aereo.tarifario.ver', 'booking'], ['aereo.cargos', 'Cargos', 'aereo.cargos.ver', 'booking']],
         'Maestros' => [['clientes', 'Clientes', 'maestros.clientes.ver', 'clientes'], ['aerolineas', 'Aerolíneas', 'maestros.aerolineas.ver', 'aerolineas'], ['aeropuertos', 'Aeropuertos', 'maestros.aeropuertos.ver', 'aeropuertos']],
         'Configuración' => [['parametros', 'Parámetros', 'administracion.parametros.ver', 'parametros'], ['numeraciones', 'Numeraciones', 'administracion.numeraciones.ver', 'numeraciones'], ['tipos_booking', 'Tipos de booking', 'aereo.tipos_booking.ver', 'tipos'], ['tipos_carga', 'Tipos de carga', 'aereo.tipos_carga.ver', 'tipos']],

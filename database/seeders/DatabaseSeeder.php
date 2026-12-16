@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             TarifarioSeeder::class,
             CargosSeeder::class,
             CorreccionesSeeder::class,
+            MantenimientoSeeder::class,
             ClientesExternosSeeder::class,
         ]);
     }

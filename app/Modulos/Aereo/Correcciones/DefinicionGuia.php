@@ -28,6 +28,8 @@ class DefinicionGuia
                 'guia' => fn (Guia $g) => $g,
                 'booking' => fn (Guia $g) => $g->booking,
                 'vuelo' => fn (Guia $g) => $g->booking->vuelo,
+                // Manifiesto vigente de la guia (null si no tiene): con manifiesto cargado ya no se cambian pesos ni piezas.
+                'manifiesto' => fn (Guia $g) => \App\Modulos\Aereo\Modelos\Manifiesto::withoutGlobalScopes()->where('guia_id', $g->id)->conEstado('vigente')->first(),
             ],
             'campos' => self::campos(),
             'validar' => fn (Guia $g, string $campo, mixed $valor) => self::validar($g, $campo, $valor),

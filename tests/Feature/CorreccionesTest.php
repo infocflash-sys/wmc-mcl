@@ -202,14 +202,14 @@ class CorreccionesTest extends TestCase
         $admin = $this->crearUsuario('administrador');
         $this->actingAs($admin)->get(route('puntos_no_retorno.index'))->assertOk()->assertSee('despachada');
 
-        $datos = ['combinacion' => 'guia|guia', 'estado_bloqueante_id' => Estado::idDe('guia', 'armada'), 'campo' => 'peso_bruto_kg', 'descripcion' => 'Con la guía armada no se cambia el peso.'];
+        $datos = ['combinacion' => 'guia|guia', 'estado_bloqueante_id' => Estado::idDe('guia', 'armada'), 'campo' => 'booking_id', 'descripcion' => 'Con la guía armada no se cambia de booking.'];
         $this->actingAs($admin)->post(route('puntos_no_retorno.store'), $datos)->assertSessionHasNoErrors();
         $this->actingAs($admin)->post(route('puntos_no_retorno.store'), $datos)->assertSessionHasErrors('combinacion');                                   // repetida
         $this->actingAs($admin)->post(route('puntos_no_retorno.store'), ['estado_bloqueante_id' => Estado::idDe('vuelo', 'cerrado')] + $datos)->assertSessionHasErrors('estado_bloqueante_id'); // estado de otra entidad
         $this->actingAs($admin)->post(route('puntos_no_retorno.store'), ['campo' => 'inventado'] + $datos)->assertSessionHasErrors('campo');
         $this->actingAs($admin)->post(route('puntos_no_retorno.store'), ['combinacion' => 'nada|nada'] + $datos)->assertSessionHasErrors('combinacion');
 
-        $regla = PuntoNoRetorno::where('campo', 'peso_bruto_kg')->firstOrFail();
+        $regla = PuntoNoRetorno::where('campo', 'booking_id')->firstOrFail();
         $this->actingAs($admin)->post(route('puntos_no_retorno.estado', $regla), ['estado' => 'inactivo'])->assertSessionHasErrors('motivo');
         $this->actingAs($admin)->post(route('puntos_no_retorno.estado', $regla), ['estado' => 'inactivo', 'motivo' => 'ya no aplica'])->assertSessionHasNoErrors();
         $this->assertTrue($regla->refresh()->estaEn('inactivo'));

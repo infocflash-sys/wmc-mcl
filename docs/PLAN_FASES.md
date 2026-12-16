@@ -137,3 +137,9 @@ Maestro `empresas_transporte` (69, normalizado para no duplicar «GEO&P»/«GEO 
 
 ## Cargos / liquidación previa (2026-12-16) — v1 HECHA
 `aereo_cargos` (un cargo activo por guía+concepto, `es_activo`), `ServicioCargos` (gancho en `Guia::despachar`; `deshacerDespacho` descarta los pendientes con motivo), pantalla «Cargos». Supuestos: solo `por_kg` y `por_awb` se calculan solos; `airfreight` excluido; monto = max(cantidad×tarifa, mínimo). **Validación contra `fact_cargos`: NO coincide** (Express Line simulado 3,18 M vs real 0,71 M; IVI 115 k vs 158 k; Merflex 378 k vs 445 k): MCL elige los conceptos por tipo de carga (LOOSE/BUP/all-in) y por booking, y cobra pallets/ULD. Siguiente paso: regla por tipo de carga + cantidades de pallet/ULD, y repetir la validación. La factura vuelo+cliente queda para facturación.
+
+## Mantenimiento (2026-12-16) — v1 HECHA
+Rol `mantenimiento` + pantalla `/mantenimiento` (buscador de guía por AWB o booking, matriz «qué se edita y hasta cuándo» generada de los puntos de no retorno activos, libro de las últimas correcciones). Sobre el motor `ServicioCorrecciones` ya existente. Reglas por campo sembradas (supuestos editables en Administración > Puntos de no retorno): pesos y piezas bloqueados con guía armada, vuelo en proceso o manifiesto vigente; mercancía peligrosa/baterías bloqueadas con guía armada. Falta: definiciones de más entidades (vuelo, recepción, retiro, hold, pedido de retiro, screening, cargo) y re-subida de documentos desde la pantalla.
+
+## DECISIÓN DEL USUARIO (2026-12-16): Portal de clientes SIN importación de Excel propia
+No se hará la importación de XLS del cliente. Cada cliente ingresa con su login (perfil cliente) y carga la información en su cuenta, **individual o masiva** (masiva = varias filas/guías en una pantalla de carga dentro de su cuenta, no un circuito de archivos aparte). Reemplaza lo anotado arriba sobre «importación de Excel» del portal; ya no se espera el Excel de ejemplo.
