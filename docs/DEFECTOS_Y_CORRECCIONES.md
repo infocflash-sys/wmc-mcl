@@ -25,3 +25,9 @@ Leyenda de estado: **Hecho** = en código con prueba · **Parcial** = base lista
 ## Limitaciones conocidas (no son defectos de la referencia, son del motor)
 - MariaDB no dispara triggers con `TRUNCATE`/`DROP`: el usuario de la aplicación en producción NO debe tener esos privilegios.
 - El borrado lógico depende de que todo cambio de estado pase por `cambiarEstado()` (la base lo refuerza con triggers de transiciones).
+
+## Conciliación de datos reales (2026-12-16): cómo quedaron los defectos en los datos históricos
+- **#8 (integridad referencial):** los 55 bookings sin vuelo cuelgan del vuelo comodín `SIN-VUELO`; 50 recepciones, 6.902 piezas y 79 holds sin enlace quedan solo en la réplica, anotados en `conciliacion_pendientes`.
+- **#4 (despacho no propagado):** no se inventa historia: una guía figura despachada solo si su línea lo dice; los casos siguen visibles para decidir.
+- **#6 (cobrables absurdos):** 2 guías con cobrable sobre 5 veces el bruto entran sin aprobar y anotadas; cualquier edición posterior exige aprobación.
+- **#18 (zona horaria):** las fechas sin zona se toman como hora de Miami y se guardan en UTC; los días sin hora y los cortes irreconocibles quedan anotados.

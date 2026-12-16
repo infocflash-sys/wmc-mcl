@@ -14,6 +14,8 @@ Plan por fases: `docs/PLAN_FASES.md`.
 7. **Front en HTML** (vistas Blade renderizadas en el servidor, CSS propio); sin frameworks de JavaScript.
 8. **Composer es obligatorio** (gestor de dependencias de Laravel/PHP); corre dentro del contenedor.
 9. **Flujo de trabajo (pedido 2026-12-14):** proyecto largo → **un commit (y push) al terminar cada tarea** y actualizar la memoria de Claude (`MEMORY.md` + archivo del proyecto). Antes de cerrar una tarea, las pruebas deben pasar.
+10. **Seguimiento visible (pedido 2026-12-16):** al cerrar cada tarea se actualiza `docs/seguimiento_plataforma.html` (fila del módulo: MCL actual vs plataforma nueva vs mejora o corrección, y una línea en la bitácora). Incluye todo lo nuevo, también login, auditoría y seguridad.
+11. **La producción de MCL cambia (aviso del usuario 2026-12-16):** un equipo de soporte la está actualizando. El caché `wms/datos` es una foto fechada (14/12; 5 colecciones del 15/12). Antes de la migración definitiva se pide un refresco de solo lectura (costo calculado y avisado); la conciliación es idempotente (`origen_id`). Las reglas relevadas de MCL se anotan con su fecha.
 
 ## Stack y entorno local (Docker)
 - Laravel **13** (exige PHP ≥ 8.3), PHP 8.4 en contenedor, **MariaDB 11.4 LTS** (decisión del usuario 2026-12-14; se evaluó PostgreSQL 17 y se volvió a MariaDB). Vistas Blade en HTML, sin frameworks JS.

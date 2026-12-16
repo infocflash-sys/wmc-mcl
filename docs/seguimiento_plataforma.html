@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  SEGUIMIENTO DE EVOLUCION de la plataforma propia WMS MCL frente a la plataforma de referencia (MCL actual).
+  Una fila por modulo ya construido: que hace MCL hoy, que hace la plataforma nueva y que se mejoro o corrigio.
+  Se abre con doble clic (usa la foto de fondo de ../public/img). Se actualiza al cerrar cada tarea (regla del proyecto).
+  Fuentes: docs/PLAN_FASES.md, docs/DEFECTOS_Y_CORRECCIONES.md, wms/CIRCUITO_ESTADOS_Y_REPLICA.md, wms/LIQUIDACION_METODO_REFERENCIA.md.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMS MCL propio — Seguimiento de evolución</title>
+<style>
+  :root { --txt:#eaf1f8; --suave:#b7c6d6; --panel:rgba(11,19,31,.86); --linea:rgba(160,190,220,.22); --ok:#7be3a1; --par:#ffd479; --pen:#aab8c8; --acento:#6fc3ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--txt); background:#0b1320; }
+  /* Foto de carga aerea HD, difuminada y oscurecida para que el texto mantenga contraste alto. */
+  body::before { content:""; position:fixed; inset:-20px; z-index:-1; background:url("../public/img/fondo-carga-aerea.jpg") center/cover; filter:blur(7px) brightness(.42); }
+  header, section { max-width:1240px; margin:22px auto; padding:22px 26px; background:var(--panel); border:1px solid var(--linea); border-radius:14px; backdrop-filter:blur(3px); }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:600; } h2 { margin:0 0 12px; font-size:20px; font-weight:600; color:var(--acento); }
+  p.sub { margin:0; color:var(--suave); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:18px; }
+  .kpi { padding:12px 14px; border:1px solid var(--linea); border-radius:10px; background:rgba(255,255,255,.04); }
+  .kpi b { display:block; font-size:26px; font-weight:600; } .kpi span { color:var(--suave); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 10px; border-bottom:1px solid var(--linea); }
+  th { color:var(--suave); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+  td.mod { font-weight:600; min-width:150px; } td ul { margin:0; padding-left:18px; } td li { margin-bottom:3px; }
+  .chip { display:inline-block; padding:2px 10px; border-radius:99px; font-size:12.5px; font-weight:600; border:1px solid currentColor; white-space:nowrap; }
+  .ok { color:var(--ok); } .par { color:var(--par); } .pen { color:var(--pen); }
+  .tabla-def td:first-child { width:44px; font-weight:600; }
+  .nota { margin-top:12px; color:var(--suave); font-size:13.5px; }
+  @media (max-width:900px) { header, section { margin:12px; padding:16px; } table { font-size:13px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>WMS MCL propio — Seguimiento de evolución</h1>
+  <p class="sub">Qué hace hoy la plataforma de referencia (MCL actual), qué hace la nueva y qué se mejoró o corrigió, módulo por módulo. Regla del proyecto: se replica el QUÉ de MCL; el CÓMO lo decidimos nosotros para optimizarlo.</p>
+  <div class="kpis">
+    <div class="kpi"><b>172</b><span>pruebas automáticas OK (1.693 aserciones)</span></div>
+    <div class="kpi"><b>159 / 159</b><span>colecciones de MCL cargadas en la base local, con el mismo conteo</span></div>
+    <div class="kpi"><b>522.679</b><span>filas reales cargadas (395.103 principales + 127.576 hijas)</span></div>
+    <div class="kpi"><b>6 de 18</b><span>defectos de MCL corregidos y probados (2 parciales, 10 pendientes)</span></div>
+    <div class="kpi"><b>0</b><span>escrituras a Firebase: la referencia es solo lectura</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Aviso · la producción de MCL cambia</h2>
+  <p class="sub" style="color:var(--txt)">Un equipo de soporte está actualizando la plataforma de referencia. Todo lo de este documento sobre MCL es <b>una foto con fecha</b>: el caché local es del <b>14/12/2026</b> (165 colecciones) y del <b>15/12/2026</b> (las 5 colecciones grandes que se completaron después). Las tarifas, estados y reglas relevadas pueden haber cambiado desde entonces.</p>
+  <ul class="nota">
+    <li>Antes de la migración definitiva se pide un <b>refresco de solo lectura</b> de lo que haya cambiado, con costo calculado y avisado de antemano.</li>
+    <li>La conciliación se puede repetir sin duplicar nada (cada fila guarda su id de origen), así que una foto nueva se carga sin rehacer el trabajo.</li>
+    <li>Si soporte cambia el circuito (estados, cargos, tarifas), se actualiza el relevamiento y se anota en la bitácora de la sección 5.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>1 · Módulos ya construidos frente a MCL actual</h2>
+  <table>
+    <tr><th>Módulo</th><th>MCL actual (referencia)</th><th>Plataforma nueva</th><th>Mejora / corrección</th><th>Estado</th></tr>
+
+    <tr><td class="mod">Login, usuarios y permisos</td>
+      <td><ul><li>Acceso por usuario y rol (`user_roles`, `module_access`: aéreo, marítimo, almacén, Avianca).</li><li>Permisos finos por usuario (`can_view_charges`, `must_change_password`).</li></ul></td>
+      <td><ul><li>Login con roles base (administrador, gerente, operador, cliente) y permisos por módulo con formato `modulo.recurso.accion`, comprobados en cada ruta.</li><li>Correo único sin distinguir mayúsculas; claves siempre con hash.</li></ul></td>
+      <td><ul><li>Clave inicial o reseteada obliga a cambiarla antes de operar; recuperación por enlace de un solo uso (60 min, solo se guarda el hash).</li><li>Usuarios completos y ABM de roles con rol de sistema protegido y sin escalada de privilegios.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Auditoría y "nada se borra"</td>
+      <td><ul><li>Auditoría en dos formatos distintos (`change_log`) y scripts de reparación manual (#12).</li><li>Borrado físico de documentos (`_deletion_log`: 5.645).</li></ul></td>
+      <td><ul><li>Cada movimiento queda en una bitácora única: quién, qué, cuándo, IP, antes y después, motivo.</li><li>Toda tabla de negocio lleva estado, creado por y actualizado por.</li></ul></td>
+      <td><ul><li>Bitácora inmutable (modelo y triggers de la base). <b>Nada se borra: se cambia de estado</b>, reforzado con triggers.</li><li>Cada alta, cambio o cambio de estado deja rastro con su autor; la suite lo verifica.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Seguridad de acceso</td>
+      <td><ul><li>Acceso protegido por el proveedor de identidad de Firebase, sin controles propios.</li></ul></td>
+      <td><ul><li>Límite de 5 fallos por minuto por correo+IP y 20 por IP.</li><li>Bloqueo de cuenta tras 10 fallos consecutivos; lo desbloquea un administrador.</li></ul></td>
+      <td><ul><li>Captcha propio (imagen en trazos, un solo uso) desde el tercer fallo, honeypot, token de tiempo y bloqueo de scripts y bots.</li><li>Política de claves (10 o más caracteres, sin palabras comunes), respuestas genéricas, cabeceras CSP, anti-clickjacking y HSTS, sesión de 30 minutos.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Estados y transiciones</td>
+      <td><ul><li>Banderas sueltas por documento (`dispatched`, `closed`, `hold` booleano o texto…) (#13).</li><li>El booking vale siempre `submitted` (#3).</li></ul></td>
+      <td><ul><li>Un estado por entidad en un catálogo, con las transiciones permitidas definidas en datos.</li><li>Historial inmutable de cada cambio, con motivo cuando corresponde.</li></ul></td>
+      <td><ul><li>Se administran desde pantalla (altas, cambios, activar/desactivar) sin tocar código.</li><li>La base rechaza una transición no permitida aunque se intente saltar la aplicación.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Maestros (clientes, aerolíneas, aeropuertos)</td>
+      <td><ul><li>El maestro de clientes está repartido en 5 lugares.</li><li>Zonas horarias mezcladas (#18).</li></ul></td>
+      <td><ul><li>Un solo maestro de clientes con ficha completa: contactos, direcciones, notas y configuración aérea.</li><li>Aerolíneas con prefijo AWB y aeropuertos con zona horaria propia.</li></ul></td>
+      <td><ul><li>Cada aeropuerto declara su zona; todo se guarda en UTC y se muestra en hora local.</li><li>Unificación de los 5 orígenes de clientes: en curso (conciliación).</li></ul></td>
+      <td><span class="chip ok">Hecho</span> <span class="chip par">unificación en curso</span></td></tr>
+
+    <tr><td class="mod">Aéreo núcleo: vuelos, bookings, guías, recepciones y bultos</td>
+      <td><ul><li>Booking sin estado real (#3); despacho del vuelo no se propaga a las guías: 915 guías sin despachar en vuelos cerrados (#4).</li><li>Cobrables absurdos: 276.466 kg contra 2.885 brutos (#6).</li><li>Sin integridad referencial: bookings sin vuelo, recepciones sin booking (#8).</li></ul></td>
+      <td><ul><li>Panel con KPIs y alertas, y pantallas de vuelos, bookings, guías, recepciones y bultos con acciones de estado, historial y permisos.</li><li>Guía con dos tramos (AWB propio y AWB del primer tramo).</li></ul></td>
+      <td><ul><li>El estado del booking se deriva de sus guías (#3).</li><li>Un vuelo no se cierra con guías sin despachar; el error lista los AWB (#4).</li><li>Cobrable mayor a 5 veces el bruto exige aprobación con permiso propio (#6).</li><li>Claves foráneas reales y CHECK en la base; los bultos se anulan, no se borran (#8).</li><li>Además: AWB validado con prefijo y dígito verificador; cancelar un booking cancela en cascada; no se recibe más de lo declarado; cierre forzado de recepción con motivo.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Acceso de clientes externos</td>
+      <td><ul><li>40 usuarios con rol `client`, limitados por `client_id`.</li><li>El cliente consulta por una API v1 solo de lectura.</li></ul></td>
+      <td><ul><li>Cada usuario de cliente pertenece a UN solo cliente (inmutable) y solo consulta.</li></ul></td>
+      <td><ul><li>Filtro global por cliente en toda consulta: un id ajeno devuelve 404 (no revela que existe).</li><li>Un rol de cliente solo admite permisos externos. 17 pruebas de aislamiento.</li></ul></td>
+      <td><span class="chip ok">Hecho</span> <span class="chip pen">carga y Excel pendientes</span></td></tr>
+
+    <tr><td class="mod">Documentos con versiones</td>
+      <td><ul><li>Documentos tipificados (ccsp, 7512, hawb, do_tsa, manifiesto…) repetidos como campos de cada vuelo o guía.</li></ul></td>
+      <td><ul><li>Una sola tabla de documentos para cualquier elemento, con versión.</li></ul></td>
+      <td><ul><li>Subir de nuevo el mismo tipo crea la versión siguiente y la anterior queda "reemplazada": nunca se pierde.</li><li>Descarga autenticada que respeta el aislamiento por cliente.</li></ul></td>
+      <td><span class="chip ok">Hecho</span> <span class="chip pen">archivos de MCL sin migrar</span></td></tr>
+
+    <tr><td class="mod">Holds de carga</td>
+      <td><ul><li>137 de 172 holds sin completar, con mediana de 221 días (#10).</li><li>Bandera `hold` mezclada entre booleano y texto.</li></ul></td>
+      <td><ul><li>Secuencia confirmada por el usuario: informado → foto tomada → pendiente de instrucción → completado.</li><li>Foto versionada, instrucción "volar en otro vuelo" y liberación.</li></ul></td>
+      <td><ul><li>Estados tipados y reabrir un hold completado exige motivo.</li><li>Falta el SLA con alertas para los holds abandonados.</li></ul></td>
+      <td><span class="chip ok">Hecho</span> <span class="chip par">SLA pendiente</span></td></tr>
+
+    <tr><td class="mod">Administración y contingencia</td>
+      <td><ul><li>Correcciones por scripts de reparación fuera de la plataforma (`system_recovery`) (#12).</li></ul></td>
+      <td><ul><li>Usuarios completos, ABM de roles y permisos, ABM de estados y transiciones, parámetros y numeraciones atómicas.</li></ul></td>
+      <td><ul><li>Corrección controlada con puntos de no retorno editables y forzado de estado, siempre con motivo.</li><li>Ficha de auditoría por registro con reversión segura. Autonomía sin desarrollador.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Réplica de datos de MCL</td>
+      <td><ul><li>173 colecciones y unos 400.000 documentos en Firebase, sin esquema relacional.</li></ul></td>
+      <td><ul><li>170 tablas principales y 115 hijas, con mapa campo por campo (10.348 rutas de campo).</li><li>Carga completa del caché a la base local, con verificador y respaldo.</li></ul></td>
+      <td><ul><li>Cada documento conserva su id de origen para trazarlo y repetir la carga sin duplicar.</li><li>Quedan fuera a propósito: sueldos y personal (`hp_*`), choferes, patentes, PIN y secretos.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
+    <tr><td class="mod">Conciliación de datos reales (aéreo)</td>
+      <td><ul><li>Datos operativos en documentos sueltos: bookings con las guías adentro (3.337 líneas), recepciones, 260.011 piezas físicas, holds.</li><li>Referencias rotas: 55 bookings y 68 holds apuntan a vuelos o bookings que ya no existen; 50 recepciones sin booking.</li></ul></td>
+      <td><ul><li>Las pantallas ya muestran datos reales: 15 clientes, 746 vuelos, 1.149 bookings, 3.531 guías, 2.626 recepciones, 253.111 bultos y 94 holds.</li><li>Comando repetible `conciliar:referencia`, con modo de ensayo que no graba.</li></ul></td>
+      <td><ul><li>El estado de cada booking y guía se deriva de los datos reales (833 bookings despachados, 168 en proceso, 148 solicitados).</li><li>Nada se descarta: lo que no encaja queda anotado con su motivo en la lista de pendientes (7.485) para revisar: fechas sin hora, aerolíneas con una dirección en lugar del nombre, vuelos duplicados fusionados, pesos cobrables sospechosos.</li><li>Cierra por totales: kilos de bultos 6.131.551 más 876.883 no enlazables igual a 7.008.434 contra 7.008.433 de MCL. Repetirlo no duplica nada.</li></ul></td>
+      <td><span class="chip ok">Hecho</span> <span class="chip par">revisión de pendientes</span></td></tr>
+  </table>
+  <p class="nota">Cobertura medida el 15/12 contra las 173 colecciones: 7,2 % funcional por colecciones. Subestima lo transversal (seguridad, estados, auditoría, acceso de clientes), que MCL no tiene como colección. Detalle en `docs/COBERTURA_VS_RELEVAMIENTO.md`.</p>
+</section>
+
+<section>
+  <h2>2 · Defectos de MCL: situación</h2>
+  <table class="tabla-def">
+    <tr><th>#</th><th>Defecto en MCL</th><th>Situación en la plataforma nueva</th><th>Estado</th></tr>
+    <tr><td>3</td><td>Booking sin estado real</td><td>Máquina de estados; estado derivado de sus guías</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>4</td><td>El despacho del vuelo no se propaga</td><td>El vuelo no se cierra con guías sin despachar</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>6</td><td>Peso cobrable erróneo</td><td>Tope de 5 veces el bruto, salvo aprobación</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>8</td><td>Integridad referencial rota</td><td>Claves foráneas, CHECK y anulación en vez de borrado</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>13</td><td>Estados y banderas mezclados</td><td>Un estado tipado por entidad</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>18</td><td>Zona horaria</td><td>UTC y zona declarada por aeropuerto</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>10</td><td>Holds abandonados</td><td>Estados y foto hechos; falta SLA y alertas</td><td><span class="chip par">Parcial</span></td></tr>
+    <tr><td>12</td><td>Auditoría inconsistente</td><td>Auditoría única e inmutable hecha; falta absorber los logs históricos de MCL</td><td><span class="chip par">Parcial</span></td></tr>
+    <tr><td>1, 2, 5, 7, 11</td><td>Sin cobranza aérea; almacén con dos fuentes de verdad; cargos duplicados; facturas anuladas sin reemplazo; fecha de factura retroactiva</td><td>Diseñado para tarifario, liquidación y facturación</td><td><span class="chip pen">Pendiente</span></td></tr>
+    <tr><td>9, 14, 15, 16, 17</td><td>ULD sin cerrar; datos de prueba en producción; pendientes viejos de facturar; integraciones frágiles; pesos y medidas sin unidad</td><td>Operación aérea, almacén e integraciones</td><td><span class="chip pen">Pendiente</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3 · En curso y siguiente</h2>
+  <table>
+    <tr><th>Tarea</th><th>Qué es</th><th>Estado</th></tr>
+    <tr><td class="mod">Conciliación de datos reales</td><td>Pasar los datos de MCL de las tablas de réplica a las tablas diseñadas (clientes, vuelos, bookings, guías, recepciones, bultos, holds) con las reglas de la plataforma nueva. Lo dudoso se normaliza y queda en una lista de pendientes para revisar; nada se descarta.</td><td><span class="chip ok">Grabada</span> <span class="chip par">falta verificar pantallas</span></td></tr>
+    <tr><td class="mod">Prueba de carga</td><td>500 clientes y operadores simultáneos sobre toda la base, con la carga más pesada. Si algo se rompe, que sea ahora.</td><td><span class="chip pen">Después de la conciliación</span></td></tr>
+    <tr><td class="mod">Núcleo aéreo pendiente</td><td>Manifiestos y splits, pedidos de retiro, chofer y camión de la recepción, screening del booking.</td><td><span class="chip pen">Pendiente</span></td></tr>
+    <tr><td class="mod">Tarifario y liquidación previa</td><td>Cumple el QUÉ de MCL (ver sección 4). La factura sale de la liquidación.</td><td><span class="chip pen">Pendiente</span></td></tr>
+    <tr><td class="mod">Portal de clientes</td><td>Carga de bookings y guías, importación de Excel y API de consulta.</td><td><span class="chip pen">Espera el Excel de ejemplo</span></td></tr>
+    <tr><td class="mod">Operación aérea, almacén, marítimo</td><td>ULD, screening y K9, DO y tracking del camión; recibos de almacén; marítimo como módulo aparte.</td><td><span class="chip pen">Pendiente</span></td></tr>
+    <tr><td class="mod">Facturación e integraciones</td><td>Van al final por decisión del usuario.</td><td><span class="chip pen">Al final</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>4 · Liquidación: lo que hace MCL hoy (relevado, solo el QUÉ)</h2>
+  <table>
+    <tr><th>Tema</th><th>Qué hace MCL</th></tr>
+    <tr><td class="mod">Dónde está la tarifa</td><td>En la ficha de facturación de cada cliente (handling, screening, drop off, breakdown, pickup, tarifa plana y overrides por aerolínea). La lista general es solo un catálogo.</td></tr>
+    <tr><td class="mod">Tarifas compuestas</td><td>Un concepto suma componentes (por ejemplo build up + K9 + drop off). El override por aerolínea reemplaza solo el handling y puede ser negativo.</td></tr>
+    <tr><td class="mod">Vigencias</td><td>No hay: el precio se congela en el cargo al generarlo. El único escalón documentado es el fuel surcharge del 15/10/2026.</td></tr>
+    <tr><td class="mod">Cuándo nace el cargo</td><td>Al despachar la línea del booking (mediana 2,4 segundos). 458 de 460 vuelo+cliente despachados tienen cargos.</td></tr>
+    <tr><td class="mod">Estados y factura</td><td>Solo pendiente y facturado. La factura es una por vuelo+cliente y su total es la suma de los cargos más impuesto y ajuste (cierra en 634 de 634).</td></tr>
+    <tr><td class="mod">Verificación con datos reales</td><td>Tarifa aplicada igual a la esperada en 4.849 de 4.859 cargos (99,79 %); cantidad por tarifa igual al total en el 100 %.</td></tr>
+    <tr><td class="mod">Fallas de MCL a evitar</td><td>Sin restricción de unicidad (17 pares duplicados) y 778 cargos pendientes por USD 271.217,84, de los cuales unos USD 243 mil son de abril y mayo.</td></tr>
+  </table>
+  <p class="nota">Preguntas abiertas para decidir juntos: ¿los USD 271 mil pendientes son deuda real o residuo?; ¿las tarifas llevan vigencia versionada?; ¿qué peso se usa en Tampa (cobrable, bruto o de recibo)?; ¿cómo se aplican los mínimos aéreos?; ¿se activan los tramos escalonados de Tampa?; ¿el fuel surcharge va como línea aparte?; ¿qué circuito de almacén se replica?; ¿la fórmula de pallets de IVI y Merflex? Documento completo: `wms/LIQUIDACION_METODO_REFERENCIA.md`.</p>
+</section>
+
+<section>
+  <h2>5 · Bitácora de avance (se agrega una línea al cerrar cada tarea)</h2>
+  <table>
+    <tr><th>Fecha</th><th>Módulo</th><th>Qué se hizo</th></tr>
+    <tr><td>14/12</td><td>Fundación</td><td>Laravel 13 y MariaDB 11.4 en Docker; usuarios, login, roles, auditoría inmutable y no-borrado en la base.</td></tr>
+    <tr><td>15–16/12</td><td>Maestros y aéreo</td><td>Máquina de estados, clientes, aerolíneas, aeropuertos, y vuelos, bookings, guías, recepciones y bultos con las correcciones #3, #4, #6, #8, #13 y #18.</td></tr>
+    <tr><td>16/12</td><td>Administración y seguridad</td><td>Los 7 puntos de administración y contingencia, más captcha, anti-bots y cabeceras de seguridad. Acceso de clientes con aislamiento.</td></tr>
+    <tr><td>19/12</td><td>Documentos y holds</td><td>Documentos con versiones y holds de carga; secuencia de estados confirmada por el usuario.</td></tr>
+    <tr><td>Hasta el 15/12</td><td>Réplica de datos</td><td>Esquema de 170 tablas y carga de 159 colecciones (395.103 filas principales y 127.576 hijas), 159 de 159 con el mismo conteo; respaldo validado de 106 MB.</td></tr>
+    <tr><td>Hoy</td><td>Conciliación</td><td>Conciliación grabada: clientes, vuelos, bookings, guías, recepciones, bultos y holds con id de origen, ensayo previo y repetible; 7.485 pendientes anotados con su motivo. Relevamiento del método de liquidación de MCL entregado. Este seguimiento y el aviso de que la producción de MCL cambia.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

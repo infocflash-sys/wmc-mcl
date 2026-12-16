@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Console\Conciliacion\ConciliaBookings;
+use App\Console\Conciliacion\ConciliaBultos;
+use App\Console\Conciliacion\ConciliaHolds;
+use App\Console\Conciliacion\ConciliaMaestros;
+use App\Console\Conciliacion\ConciliaRecepciones;
+use App\Console\Conciliacion\ConciliaVuelos;
+use App\Console\Conciliacion\Contexto;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+
+/*
+ * COMANDO `php artisan conciliar:referencia [--ensayo]`: pasa los datos reales de la referencia (tablas de replica `*_firebase`,
+ * ya cargadas en la base local) a las tablas diseñadas que usan las pantallas, en este orden: clientes → vuelos → bookings y
+ * guias → recepciones → bultos → holds. Solo lee la base local (0 lecturas a Firebase).
+ * Es IDEMPOTENTE (cada fila guarda su `origen_id`): repetirlo no duplica nada y completa lo que falte. Con `--ensayo` todo
+ * ocurre dentro de una transaccion que se deshace al final: sirve para ver los numeros y los pendientes antes de grabar.
+ * Cada tabla tocada deja UNA fila en la auditoria (evento `conciliar`) con el resumen; las filas creadas son en bloque y
+ * se identifican por su `origen_id`.
+ */
+class ConciliarReferencia extends Command
+{
+    protected $signature = 'conciliar:referencia {--ensayo : Hace todo y lo deshace al final (solo informa)}';
+
+    protected $description = 'Pasa los datos reales de la replica de Firebase a las tablas diseñadas (idempotente).';
+
+    /** Ejecuta las etapas dentro de una transaccion y informa el resumen. */
+    public function handle(): int
+    {
+        ini_set('memory_limit', '2G');
+        $ensayo = (bool) $this->option('ensayo');
+        DB::beginTransaction();
+        try {
+            $corridaId = DB::table('conciliacion_corridas')->insertGetId([
+                'modo' => $ensayo ? 'ensayo' : 'definitiva', 'iniciada_en' => now(), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            $ctx = new Contexto($corridaId);
+            $maestros = new ConciliaMaestros($ctx);
+            $vuelos = new ConciliaVuelos($ctx, $maestros);
+            foreach ([
+                'clientes' => fn () => $maestros->clientes(), 'vuelos' => fn () => $vuelos->ejecutar(),
+                'bookings y guias' => fn () => (new ConciliaBookings($ctx, $vuelos))->ejecutar(),
+                'recepciones' => fn () => (new ConciliaRecepciones($ctx))->ejecutar(),
+                'bultos' => fn () => (new ConciliaBultos($ctx))->ejecutar(), 'holds' => fn () => (new ConciliaHolds($ctx))->ejecutar(),
+            ] as $etapa => $accion) {
+                $inicio = microtime(true);
+                $accion();
+                $this->line(sprintf('  %-18s %5.1f s', $etapa, microtime(true) - $inicio));
+            }
+            $ctx->volcarPendientes();
+            $this->cerrarCorrida($ctx, $corridaId, $ensayo);
+            $this->informar($ctx);
+            $ensayo ? DB::rollBack() : DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
+        }
+        $this->info($ensayo ? 'ENSAYO terminado: no se grabo nada.' : 'Conciliacion grabada.');
+
+        return self::SUCCESS;
+    }
+
+    /** Guarda el resumen en la corrida y deja una fila de auditoria por tabla que recibio filas. */
+    private function cerrarCorrida(Contexto $ctx, int $corridaId, bool $ensayo): void
+    {
+        DB::table('conciliacion_corridas')->where('id', $corridaId)->update(['terminada_en' => now(), 'resumen' => json_encode($ctx->resumen)]);
+        if ($ensayo) {
+            return;
+        }
+        foreach ($ctx->resumen as $tabla => $datos) {
+            if (($datos['creadas'] ?? 0) > 0) {
+                DB::table('auditoria_movimientos')->insert([
+                    'usuario_id' => null, 'evento' => 'conciliar', 'entidad' => $tabla, 'entidad_id' => null,
+                    'valores_nuevos' => json_encode(['corrida_id' => $corridaId] + $datos), 'motivo' => 'Conciliacion de datos reales de la referencia',
+                    'ruta' => 'artisan conciliar:referencia', 'created_at' => now(),
+                ]);
+            }
+        }
+    }
+
+    /** Muestra el resumen por tabla: creadas, ya existian y pendientes por motivo. */
+    private function informar(Contexto $ctx): void
+    {
+        foreach ($ctx->resumen as $tabla => $datos) {
+            $this->line("<info>{$tabla}</info>: " . json_encode($datos, JSON_UNESCAPED_UNICODE));
+        }
+    }
+}
