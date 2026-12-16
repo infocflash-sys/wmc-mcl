@@ -7,6 +7,7 @@
 use App\Modulos\Aereo\Http\Controllers\ManifiestoController;
 use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
 use App\Modulos\Aereo\Http\Controllers\ScreeningController;
+use App\Modulos\Aereo\Http\Controllers\TarifarioController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,3 +41,10 @@ Route::get('/aereo/bookings/{id}/screening', [ScreeningController::class, 'show'
 Route::post('/aereo/bookings/{id}/screening', [ScreeningController::class, 'guardar'])->whereNumber('id')->middleware('permiso:aereo.screenings.modificar')->name('aereo.screenings.guardar');
 Route::post('/aereo/bookings/{id}/screening/certificado', [ScreeningController::class, 'certificado'])->whereNumber('id')->middleware('permiso:aereo.screenings.modificar')->name('aereo.screenings.certificado');
 Route::post('/aereo/screenings/{id}/accion', [ScreeningController::class, 'accion'])->whereNumber('id')->name('aereo.screenings.accion');
+
+// Tarifario: catalogo de conceptos, tarifas por cliente con vigencia y datos de facturacion. Sin borrado: las tarifas se reemplazan.
+Route::get('/aereo/tarifario', [TarifarioController::class, 'index'])->middleware('permiso:aereo.tarifario.ver')->name('aereo.tarifario.index');
+Route::post('/aereo/tarifario/conceptos', [TarifarioController::class, 'crearConcepto'])->middleware('permiso:aereo.tarifario.modificar')->name('aereo.tarifario.concepto');
+Route::get('/aereo/tarifario/clientes/{id}', [TarifarioController::class, 'cliente'])->whereNumber('id')->middleware('permiso:aereo.tarifario.ver')->name('aereo.tarifario.cliente');
+Route::post('/aereo/tarifario/clientes/{id}/tarifa', [TarifarioController::class, 'cambiar'])->whereNumber('id')->middleware('permiso:aereo.tarifario.modificar')->name('aereo.tarifario.cambiar');
+Route::post('/aereo/tarifario/clientes/{id}/facturacion', [TarifarioController::class, 'facturacion'])->whereNumber('id')->middleware('permiso:aereo.tarifario.modificar')->name('aereo.tarifario.facturacion');

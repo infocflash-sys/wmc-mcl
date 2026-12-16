@@ -128,3 +128,6 @@ Tabla `aereo_screenings` (un registro por booking): estado automático pendiente
 
 ## Núcleo aéreo: empresas de transporte (2026-12-16) — HECHO
 Maestro `empresas_transporte` (69, normalizado para no duplicar «GEO&P»/«GEO & P»), enlazado a recepciones (2.417) y retiros (222); selector en la recepción. El chofer, su documento y su patente NO se modelan (regla de datos personales; el usuario no los autorizó). El nombre de la empresa se extrajo de la caché local (0 lecturas) a `storage/app/conciliacion/` (ignorado por git).
+
+## Tarifario (2026-12-16) — HECHO (la liquidación previa sigue)
+`tarifa_conceptos` (32), `tarifas_cliente` (45, con vigencia por fechas y unicidad de la vigente garantizada por la base), `clientes_facturacion` (14). Servicio `ServicioTarifario` (cambiar con versión / vigente por fecha y aerolínea). Decisiones tomadas como supuestos (a confirmar con las 10 preguntas de `wms/LIQUIDACION_METODO_REFERENCIA.md` §6.3): tarifa con vigencia versionada (P2), base de peso por cliente con «cobrable» por defecto (P3), unicidad por cliente+concepto+aerolínea (P4). Siguiente: liquidación previa = cargos al despachar (P1, P5, P6, P7, P9, P10 siguen abiertas).
