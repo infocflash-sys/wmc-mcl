@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             ScreeningsSeeder::class,
             TransporteSeeder::class,
             TarifarioSeeder::class,
+            CargosSeeder::class,
             CorreccionesSeeder::class,
             ClientesExternosSeeder::class,
         ]);

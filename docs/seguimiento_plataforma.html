@@ -151,6 +151,11 @@
       <td><ul><li>Catálogo de 32 conceptos, 45 tarifas por cliente y 14 fichas de facturación ya cargados. Pantallas: lista de clientes, tarifas vigentes, cambio de precio e historial, datos de facturación.</li></ul></td>
       <td><ul><li>Un solo modelo relacional con <b>vigencia por fechas</b>: cambiar un precio crea una versión nueva y cierra la anterior; el historial explica cualquier cargo viejo.</li><li>La base garantiza <b>una sola tarifa vigente</b> por cliente + concepto + aerolínea; la tarifa de la aerolínea gana a la general.</li><li>Supuestos a confirmar: cada tarifa vige desde el alta del cliente (MCL no guarda fechas); 6 excepciones que chocan con tarifas existentes quedaron anotadas como pendientes.</li><li>Falta la liquidación previa (cargos al despachar) y la factura por vuelo y cliente.</li></ul></td>
       <td><span class="chip par">Tarifario hecho; falta liquidación previa</span></td></tr>
+    <tr><td class="mod">Cargos / liquidación previa</td>
+      <td><ul><li>Los cargos se generan solos al despachar la guía (5.871 cargos: 5.813 automáticos, 52 manuales); sin unicidad garantizada ni historial del cálculo.</li></ul></td>
+      <td><ul><li>Cargo por guía + concepto con tarifa aplicada y su versión, kilos usados, mínimo, fecha. Pantalla «Cargos» con filtros, totales y descarte con motivo.</li></ul></td>
+      <td><ul><li>Un solo cargo activo por guía + concepto (lo garantiza la base). Al deshacer el despacho los pendientes se descartan con motivo (no se borran) y al re-despachar se regeneran.</li><li><b>Pendiente:</b> MCL elige los conceptos según el tipo de carga (LOOSE vs BUP); la v1 aplica todas las tarifas por kg/AWB del cliente y sobrecobra (Express Line: simulado 3,18 M vs real 0,71 M). Falta la regla por tipo de carga y la cantidad de pallets/ULD.</li></ul></td>
+      <td><span class="chip par">Motor hecho; regla por tipo de carga pendiente</span></td></tr>
 
     <tr><td class="mod">Administración y contingencia</td>
       <td><ul><li>Correcciones por scripts de reparación fuera de la plataforma (`system_recovery`) (#12).</li></ul></td>
@@ -238,6 +243,7 @@
     <tr><td>Hoy</td><td>Prueba de carga</td><td>500 usuarios virtuales sobre toda la base: 0 errores. Hallado y corregido un error de la ficha del booking. El tiempo depende del entorno de desarrollo; el rendimiento fino se mide en el host.</td></tr>
     <tr><td>Hoy</td><td>Empresas de transporte</td><td>Maestro de 69 empresas (de 94 variantes), enlace en recepciones y retiros, selector en la recepción. Núcleo aéreo cerrado.</td></tr>
     <tr><td>Hoy</td><td>Tarifario</td><td>Catálogo de conceptos, tarifas por cliente con vigencia y unicidad garantizada, datos de facturación; 32 conceptos y 45 tarifas conciliados.</td></tr>
+    <tr><td>Hoy</td><td>Cargos</td><td>Liquidación previa: cargos al despachar (por kg y por AWB), descarte con motivo, unicidad; validación contra MCL mostró que falta la regla por tipo de carga.</td></tr>
   </table>
 </section>
 

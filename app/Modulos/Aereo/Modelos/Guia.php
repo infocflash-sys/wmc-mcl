@@ -140,12 +140,14 @@ class Guia extends Model
         }
 
         $this->cambiarEstado('despachada', 'Despacho de la guia');
+        \App\Modulos\Aereo\Servicios\ServicioCargos::generarPara($this);   // liquidacion previa: cargos automaticos del cliente
         $this->booking->sincronizarEstadoPorGuias();
     }
 
     /** Deshace un despacho (ocurrio por error). Exige motivo y deja la guia 'recibida'. */
     public function deshacerDespacho(string $motivo): void
     {
+        \App\Modulos\Aereo\Servicios\ServicioCargos::descartarPendientes($this, "Despacho deshecho: " . $motivo);
         $this->cambiarEstado('recibida', $motivo);
         $this->booking->sincronizarEstadoPorGuias();
     }

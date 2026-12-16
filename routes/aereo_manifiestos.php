@@ -4,6 +4,7 @@
  * Rutas de manifiestos de bolsas y splits (control por escaneo) del modulo aereo. Sin rutas de borrado.
  */
 
+use App\Modulos\Aereo\Http\Controllers\CargoController;
 use App\Modulos\Aereo\Http\Controllers\ManifiestoController;
 use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
 use App\Modulos\Aereo\Http\Controllers\ScreeningController;
@@ -48,3 +49,7 @@ Route::post('/aereo/tarifario/conceptos', [TarifarioController::class, 'crearCon
 Route::get('/aereo/tarifario/clientes/{id}', [TarifarioController::class, 'cliente'])->whereNumber('id')->middleware('permiso:aereo.tarifario.ver')->name('aereo.tarifario.cliente');
 Route::post('/aereo/tarifario/clientes/{id}/tarifa', [TarifarioController::class, 'cambiar'])->whereNumber('id')->middleware('permiso:aereo.tarifario.modificar')->name('aereo.tarifario.cambiar');
 Route::post('/aereo/tarifario/clientes/{id}/facturacion', [TarifarioController::class, 'facturacion'])->whereNumber('id')->middleware('permiso:aereo.tarifario.modificar')->name('aereo.tarifario.facturacion');
+
+// Cargos (liquidacion previa): listado y descarte con motivo; los cargos nacen al despachar la guia. Sin borrado.
+Route::get('/aereo/cargos', [CargoController::class, 'index'])->middleware('permiso:aereo.cargos.ver')->name('aereo.cargos.index');
+Route::post('/aereo/cargos/{id}/descartar', [CargoController::class, 'descartar'])->whereNumber('id')->middleware('permiso:aereo.cargos.descartar')->name('aereo.cargos.descartar');
