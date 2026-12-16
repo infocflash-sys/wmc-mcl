@@ -155,3 +155,6 @@ No se hará la importación de XLS del cliente. Cada cliente ingresa con su logi
 
 ## Operación aérea — cierre (2026-12-16): devolución de ULD HECHA
 `aereo_uld_devoluciones` + `aereo_uld_devolucion_ulds` (+ `ConciliaUldDevoluciones`: 185 devoluciones, 1.797 ULD). **El punto 4 (operación aérea) queda completo**: ULD, DO + seguimiento, K9, devolución. Siguen almacén (pto 5) y marítimo (pto 6).
+
+## Almacén 1/3 — Recibos de almacén (WR) (2026-12-16) HECHO
+Módulo `app/Modulos/Almacen`, tablas `alm_recibos`, `alm_recibo_lineas`, `alm_recibo_sku_lineas` (prefijo alm_: las almacen_* son el volcado). `ConciliaAlmacenRecibos` (497 recibos, 1.703 líneas, 797 SKU; líneas desde `storage/app/conciliacion/almacen_lineas.json`, preparado del cache local porque el volcado perdió el recibo padre). Hallazgo: las fotos de WR están en la carpeta Storage `seafreight/`: el módulo "seafreight" de MCL es este almacén/contenedores. Siguen: despachos en contenedor, checklist documental, alertas de almacenaje.

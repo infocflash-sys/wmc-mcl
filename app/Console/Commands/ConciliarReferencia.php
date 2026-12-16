@@ -14,6 +14,7 @@ use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaScreenings;
 use App\Console\Conciliacion\ConciliaTarifario;
 use App\Console\Conciliacion\ConciliaUlds;
+use App\Console\Conciliacion\ConciliaAlmacenRecibos;
 use App\Console\Conciliacion\ConciliaUldDevoluciones;
 use App\Console\Conciliacion\ConciliaK9;
 use App\Console\Conciliacion\ConciliaOrdenesEntrega;
@@ -62,6 +63,7 @@ class ConciliarReferencia extends Command
                 'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),
                 'tarifario' => fn () => (new ConciliaTarifario($ctx))->ejecutar(),
                 'ulds' => fn () => (new ConciliaUlds($ctx))->ejecutar(),
+                'recibos de almacen' => fn () => (new ConciliaAlmacenRecibos($ctx))->ejecutar(),
                 'devoluciones de uld' => fn () => (new ConciliaUldDevoluciones($ctx))->ejecutar(),
                 'k9' => fn () => (new ConciliaK9($ctx))->ejecutar(),
                 'ordenes de entrega' => fn () => (new ConciliaOrdenesEntrega($ctx))->ejecutar(),
