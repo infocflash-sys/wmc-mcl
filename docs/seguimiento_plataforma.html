@@ -169,6 +169,11 @@
       <td><ul><li>FK real DO→seguimiento (uno por DO), hitos solo en orden y una vez, despacho solo con guías, DO despachada no se modifica. No se replican chofer ni GPS (regla de datos personales).</li><li>Pendientes de la conciliación: 12 DO con número repetido y 740 seguimientos sin DO.</li></ul></td>
       <td><span class="chip ok">Hecho</span></td></tr>
       <td><ul><li>Correcciones por scripts de reparación fuera de la plataforma (`system_recovery`) (#12).</li></ul></td>
+    <tr><td class="mod">Servicio K9 (plan diario y facturas del proveedor)</td>
+      <td><ul><li>Plan por día con lista anidada de franjas, mails al proveedor, lectura de facturas con IA y reclamos.</li></ul></td>
+      <td><ul><li>105 días, 241 franjas, 6 facturas y 230 líneas conciliados (todo, sin pendientes). Pantallas: plan por mes con horas, alta de franja, quitar con motivo, facturas del proveedor.</li></ul></td>
+      <td><ul><li>Franja con fin &gt; inicio y sin solape en el día; adhoc exige motivo; quitar = inactiva con motivo.</li><li><b>Falta:</b> mails al proveedor, lectura con IA y reclamos de las facturas (quedan en la referencia hasta definirlos).</li></ul></td>
+      <td><span class="chip par">Plan y facturas hechos; reclamos pendientes</span></td></tr>
       <td><ul><li>Usuarios completos, ABM de roles y permisos, ABM de estados y transiciones, parámetros y numeraciones atómicas.</li></ul></td>
       <td><ul><li>Corrección controlada con puntos de no retorno editables y forzado de estado, siempre con motivo.</li><li>Ficha de auditoría por registro con reversión segura. Autonomía sin desarrollador.</li></ul></td>
       <td><span class="chip ok">Hecho</span></td></tr>

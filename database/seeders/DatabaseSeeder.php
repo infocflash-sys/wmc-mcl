@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             TarifarioSeeder::class,
             CargosSeeder::class,
             UldsSeeder::class,
+            K9Seeder::class,
             OrdenesEntregaSeeder::class,
             CorreccionesSeeder::class,
             MantenimientoSeeder::class,

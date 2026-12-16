@@ -11,6 +11,7 @@ use App\Modulos\Aereo\Http\Controllers\ScreeningController;
 use App\Modulos\Aereo\Http\Controllers\TarifarioController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use App\Modulos\Aereo\Http\Controllers\UldController;
+use App\Modulos\Aereo\Http\Controllers\K9Controller;
 use App\Modulos\Aereo\Http\Controllers\OrdenEntregaController;
 use Illuminate\Support\Facades\Route;
 
@@ -73,3 +74,10 @@ Route::post('/aereo/ordenes-entrega/{id}/uld', [OrdenEntregaController::class, '
 Route::post('/aereo/ordenes-entrega/{id}/quitar/{tipo}/{itemId}', [OrdenEntregaController::class, 'quitar'])->whereNumber(['id', 'itemId'])->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.quitar');
 Route::post('/aereo/ordenes-entrega/{id}/despachar', [OrdenEntregaController::class, 'despachar'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.despachar');
 Route::post('/aereo/ordenes-entrega/{id}/hito/{hito}', [OrdenEntregaController::class, 'hito'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.hito');
+
+// Servicio K9: plan diario (franjas por dia) y facturas del proveedor (solo lectura). Quitar franja = pasar a inactiva con motivo.
+Route::get('/aereo/k9', [K9Controller::class, 'index'])->middleware('permiso:aereo.k9.ver')->name('aereo.k9.index');
+Route::post('/aereo/k9/bloques', [K9Controller::class, 'agregarBloque'])->middleware('permiso:aereo.k9.modificar')->name('aereo.k9.bloque');
+Route::post('/aereo/k9/bloques/{id}/quitar', [K9Controller::class, 'quitarBloque'])->whereNumber('id')->middleware('permiso:aereo.k9.modificar')->name('aereo.k9.quitar');
+Route::get('/aereo/k9/facturas', [K9Controller::class, 'facturas'])->middleware('permiso:aereo.k9.ver')->name('aereo.k9.facturas');
+Route::get('/aereo/k9/facturas/{id}', [K9Controller::class, 'factura'])->whereNumber('id')->middleware('permiso:aereo.k9.ver')->name('aereo.k9.factura');

@@ -149,3 +149,6 @@ No se hará la importación de XLS del cliente. Cada cliente ingresa con su logi
 
 ## Operación aérea 2/3 — Orden de entrega (DO) y seguimiento del camión (2026-12-16) HECHO
 `aereo_ordenes_entrega`, `aereo_orden_entrega_guias`, `aereo_orden_entrega_ulds`, `aereo_entregas_seguimiento` (+ `ConciliaOrdenesEntrega`: 1.135 DO, 2.990 guías, 3.280 ULD, 1.096 seguimientos; pendientes 12 DO repetidas, 740 seguimientos sin DO). Sin chofer ni GPS. Sigue: K9 / plan diario y devolución de ULD.
+
+## Operación aérea 3/3 — Servicio K9 (2026-12-16) HECHO (plan y facturas)
+`aereo_k9_dias`, `aereo_k9_bloques`, `aereo_k9_facturas`, `aereo_k9_factura_lineas` (+ `ConciliaK9`: 105 días, 241 franjas, 6 facturas, 230 líneas, sin pendientes). Faltan mails al proveedor, lectura con IA y reclamos. Sigue: devolución de ULD.
