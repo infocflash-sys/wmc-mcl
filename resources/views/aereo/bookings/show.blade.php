@@ -12,6 +12,7 @@
         <div class="acciones">
             @if($booking->admiteGuias() && auth()->user()->tienePermiso('aereo.bookings.modificar'))<a class="btn secundario" href="{{ route('aereo.bookings.edit', $booking->id) }}">Editar</a>@endif
             @if($booking->admiteGuias() && auth()->user()->tienePermiso('aereo.guias.crear'))<a class="btn" href="{{ route('aereo.guias.create', ['booking' => $booking->id]) }}">Agregar guía</a>@endif
+            @if(auth()->user()->tienePermiso('aereo.pedidos_retiro.crear'))<a class="btn secundario" href="{{ route('aereo.pedidos_retiro.create', ['booking' => $booking->id]) }}">Pedir retiro</a>@endif
         </div>
     </div>
 

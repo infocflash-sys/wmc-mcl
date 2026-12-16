@@ -5,6 +5,7 @@
  */
 
 use App\Modulos\Aereo\Http\Controllers\ManifiestoController;
+use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,3 +22,14 @@ Route::get('/aereo/splits/{id}/informe', [SplitController::class, 'informe'])->w
 Route::post('/aereo/splits/{id}/escanear', [SplitController::class, 'escanear'])->whereNumber('id')->middleware('permiso:aereo.splits.modificar')->name('aereo.splits.escanear');
 Route::post('/aereo/splits/{id}/retirar', [SplitController::class, 'retirar'])->whereNumber('id')->middleware('permiso:aereo.splits.modificar')->name('aereo.splits.retirar');
 Route::post('/aereo/splits/{id}/accion', [SplitController::class, 'accion'])->whereNumber('id')->name('aereo.splits.accion');
+
+// Pedidos de retiro del cliente dentro del booking (alta, edicion mientras esta solicitado, documentos, proceso y acciones).
+Route::get('/aereo/pedidos-retiro', [PedidoRetiroController::class, 'index'])->middleware('permiso:aereo.pedidos_retiro.ver')->name('aereo.pedidos_retiro.index');
+Route::get('/aereo/pedidos-retiro/nuevo', [PedidoRetiroController::class, 'create'])->middleware('permiso:aereo.pedidos_retiro.crear')->name('aereo.pedidos_retiro.create');
+Route::post('/aereo/pedidos-retiro', [PedidoRetiroController::class, 'store'])->middleware('permiso:aereo.pedidos_retiro.crear')->name('aereo.pedidos_retiro.store');
+Route::get('/aereo/pedidos-retiro/{id}', [PedidoRetiroController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.ver')->name('aereo.pedidos_retiro.show');
+Route::get('/aereo/pedidos-retiro/{id}/editar', [PedidoRetiroController::class, 'edit'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.modificar')->name('aereo.pedidos_retiro.edit');
+Route::put('/aereo/pedidos-retiro/{id}', [PedidoRetiroController::class, 'update'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.modificar')->name('aereo.pedidos_retiro.update');
+Route::post('/aereo/pedidos-retiro/{id}/documento', [PedidoRetiroController::class, 'subirDocumento'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.modificar')->name('aereo.pedidos_retiro.documento');
+Route::post('/aereo/pedidos-retiro/{id}/procesar', [PedidoRetiroController::class, 'procesar'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.cambiar_estado')->name('aereo.pedidos_retiro.procesar');
+Route::post('/aereo/pedidos-retiro/{id}/accion', [PedidoRetiroController::class, 'accion'])->whereNumber('id')->name('aereo.pedidos_retiro.accion');

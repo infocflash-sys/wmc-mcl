@@ -30,6 +30,6 @@ class DocumentoController extends Controller
     /** Permiso de lectura segun el tipo de dueno (hold hoy; se agregan al sumar duenos nuevos). */
     private function permisoVer(string $tipo): string
     {
-        return ['hold' => 'aereo.holds.ver', 'manifiesto' => 'aereo.manifiestos.ver'][$tipo] ?? abort(404);
+        return ['hold' => 'aereo.holds.ver', 'manifiesto' => 'aereo.manifiestos.ver', 'pedido_retiro' => 'aereo.pedidos_retiro.ver'][$tipo] ?? abort(404);
     }
 }

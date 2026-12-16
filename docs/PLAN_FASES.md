@@ -112,3 +112,9 @@ Módulo nuevo para un usuario/rol preferencial (`mantenimiento`) con herramienta
 
 ## Núcleo aéreo: manifiestos y splits (2026-12-16) — HECHO
 Manifiestos de bolsas con versiones (importador Excel/CSV, archivo original como documento), splits de control por escaneo (ok / duplicado / no encontrado, retiro con motivo, cierre con faltantes, reapertura, informe imprimible). Conciliación: 37 de 42 manifiestos (4.739 bolsas), 31 de 36 splits, 1.754 lecturas; 5 manifiestos sin guía enlazable y sus splits quedan como pendientes. Supuesto a confirmar: formato del Excel real de MCL. Retiros ahora con aislamiento por cliente.
+
+### Mantenimiento: regla de edición (decisión del usuario, 2026-12-16)
+Las ediciones se permiten **solo hasta el punto de no retorno del estado** del elemento. Cuanto más avanzó en el circuito, menos campos se pueden tocar: por ejemplo, una guía que ya está en un manifiesto no admite editar peso ni volumen; si ya está en un vuelo, igual; y así con cada etapa (cerrado, despachado, facturado, liquidado). Implementación prevista: una matriz «entidad + estado → campos editables» (editable por administración, como los puntos de no retorno actuales de `ServicioCorrecciones`), validada en el servidor y no solo ocultando campos en pantalla. Todo con motivo y auditoría antes/después. Pendiente de definir con el usuario la matriz concreta por entidad y estado.
+
+## Núcleo aéreo: pedido de retiro del cliente (2026-12-16) — HECHO
+Tabla `aereo_pedidos_retiro` ligada al booking (aerolínea, lugar, listo desde, último día libre, contacto, notas, orden PU, documentos con versiones). Estados solicitado → procesado, cancelar/reabrir con motivo. 69 pedidos conciliados. Pendiente: descargar los adjuntos de Storage (con autorización y costo avisado).
