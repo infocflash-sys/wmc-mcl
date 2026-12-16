@@ -158,3 +158,6 @@ No se hará la importación de XLS del cliente. Cada cliente ingresa con su logi
 
 ## Almacén 1/3 — Recibos de almacén (WR) (2026-12-16) HECHO
 Módulo `app/Modulos/Almacen`, tablas `alm_recibos`, `alm_recibo_lineas`, `alm_recibo_sku_lineas` (prefijo alm_: las almacen_* son el volcado). `ConciliaAlmacenRecibos` (497 recibos, 1.703 líneas, 797 SKU; líneas desde `storage/app/conciliacion/almacen_lineas.json`, preparado del cache local porque el volcado perdió el recibo padre). Hallazgo: las fotos de WR están en la carpeta Storage `seafreight/`: el módulo "seafreight" de MCL es este almacén/contenedores. Siguen: despachos en contenedor, checklist documental, alertas de almacenaje.
+
+## Almacén 2/3 — Despachos en contenedor (2026-12-16) HECHO
+Tablas `alm_despachos`, `alm_despacho_recibos`, `alm_despacho_piezas`; modelo `Despacho` (reservar/salir/cancelar con recibos en transacción), `DespachoController`, permisos `almacen.despachos.{ver,crear,operar}`. `ConciliaAlmacenDespachos`: 84 despachos, 332 vínculos, 316 piezas (pendientes: 19 bookings repetidos, 146 piezas; las piezas del volcado apuntan al id numérico de la réplica). Sin datos del chofer ni patente. Siguen: checklist documental, alertas de almacenaje, facturación de almacén (al final).
