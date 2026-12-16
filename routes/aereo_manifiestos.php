@@ -11,6 +11,7 @@ use App\Modulos\Aereo\Http\Controllers\ScreeningController;
 use App\Modulos\Aereo\Http\Controllers\TarifarioController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use App\Modulos\Aereo\Http\Controllers\UldController;
+use App\Modulos\Aereo\Http\Controllers\OrdenEntregaController;
 use Illuminate\Support\Facades\Route;
 
 // Manifiestos de bolsas (subida de Excel como version nueva) y splits (control de bolsas por escaneo). Sin rutas de borrado.
@@ -62,3 +63,13 @@ Route::get('/aereo/ulds/{id}', [UldController::class, 'show'])->whereNumber('id'
 Route::post('/aereo/ulds/{id}/cargar', [UldController::class, 'cargar'])->whereNumber('id')->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.cargar');
 Route::post('/aereo/ulds/{id}/quitar/{cargaId}', [UldController::class, 'quitar'])->whereNumber(['id', 'cargaId'])->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.quitar');
 Route::post('/aereo/ulds/{id}/{accion}', [UldController::class, 'accion'])->whereNumber('id')->middleware('permiso:aereo.ulds.modificar')->name('aereo.ulds.accion');
+
+// Ordenes de entrega (DO) y seguimiento del camion por hitos. Quitar guias/ULD = pasar a inactiva con motivo (sin borrado).
+Route::get('/aereo/ordenes-entrega', [OrdenEntregaController::class, 'index'])->middleware('permiso:aereo.ordenes_entrega.ver')->name('aereo.ordenes_entrega.index');
+Route::post('/aereo/ordenes-entrega', [OrdenEntregaController::class, 'store'])->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.store');
+Route::get('/aereo/ordenes-entrega/{id}', [OrdenEntregaController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.ver')->name('aereo.ordenes_entrega.show');
+Route::post('/aereo/ordenes-entrega/{id}/guia', [OrdenEntregaController::class, 'agregarGuia'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.guia');
+Route::post('/aereo/ordenes-entrega/{id}/uld', [OrdenEntregaController::class, 'agregarUld'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.uld');
+Route::post('/aereo/ordenes-entrega/{id}/quitar/{tipo}/{itemId}', [OrdenEntregaController::class, 'quitar'])->whereNumber(['id', 'itemId'])->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.quitar');
+Route::post('/aereo/ordenes-entrega/{id}/despachar', [OrdenEntregaController::class, 'despachar'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.despachar');
+Route::post('/aereo/ordenes-entrega/{id}/hito/{hito}', [OrdenEntregaController::class, 'hito'])->whereNumber('id')->middleware('permiso:aereo.ordenes_entrega.modificar')->name('aereo.ordenes_entrega.hito');

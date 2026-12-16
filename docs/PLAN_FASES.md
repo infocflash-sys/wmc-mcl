@@ -146,3 +146,6 @@ No se hará la importación de XLS del cliente. Cada cliente ingresa con su logi
 
 ## Operación aérea 1/3 — Armado de ULD (2026-12-16) HECHO
 `aereo_uld_tipos`, `aereo_ulds`, `aereo_uld_guias` (+ `ConciliaUlds`: 16 tipos, 3.686 ULD, 4.625 guías; pendientes 22 ULD y 89 AWB). Siguen: Delivery Order + tracking del camión, K9 / plan diario y devolución de ULD.
+
+## Operación aérea 2/3 — Orden de entrega (DO) y seguimiento del camión (2026-12-16) HECHO
+`aereo_ordenes_entrega`, `aereo_orden_entrega_guias`, `aereo_orden_entrega_ulds`, `aereo_entregas_seguimiento` (+ `ConciliaOrdenesEntrega`: 1.135 DO, 2.990 guías, 3.280 ULD, 1.096 seguimientos; pendientes 12 DO repetidas, 740 seguimientos sin DO). Sin chofer ni GPS. Sigue: K9 / plan diario y devolución de ULD.
