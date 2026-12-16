@@ -36,6 +36,7 @@ class ScreeningsTest extends TestCase
         Storage::fake('local');
         $admin = $this->crearUsuario('administrador');
         $b = $this->booking('SCR');
+        $this->actingAs($admin)->get(route('aereo.bookings.show', $b->id))->assertOk();   // sin screening cargado tambien debe abrir
         $url = route('aereo.screenings.guardar', $b->id);
 
         $this->actingAs($admin)->post($url, ['piezas_total' => 10, 'piezas_verificadas' => 11])->assertSessionHasErrors('piezas_verificadas');
