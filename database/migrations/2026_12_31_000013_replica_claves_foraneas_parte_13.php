@@ -17,7 +17,12 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('transp_ts_dias_cambios_enviados', function (Blueprint $t) {
+            $t->foreign('envio_id', 'fk_0fxbruz')->references('id')->on('transp_ts_envios');
+        });
         Schema::table('transp_ts_envios', function (Blueprint $t) {
+            $t->foreign('estado_id', 'fk_0tm0gbe')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_1n1hqqm')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0cxq3dj')->references('id')->on('usuarios');
         });
         Schema::table('transp_ts_envios_correos', function (Blueprint $t) {
@@ -81,17 +86,17 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_07bi488')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_008ic4h')->references('id')->on('usuarios');
         });
-        Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
-            $t->foreign('excepcion_id', 'fk_1hpjkjx')->references('id')->on('fact_freight_tarifa_excepciones');
-            $t->foreign('cliente_id', 'fk_1jl47f5')->references('id')->on('clientes_firebase');
-            $t->foreign('por_id', 'fk_1nvch9c')->references('id')->on('acceso_roles');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('transp_ts_dias_cambios_enviados', function (Blueprint $t) {
+            $t->dropForeign('fk_0fxbruz');
+        });
         Schema::table('transp_ts_envios', function (Blueprint $t) {
+            $t->dropForeign('fk_0tm0gbe');
+            $t->dropForeign('fk_1n1hqqm');
             $t->dropForeign('fk_0cxq3dj');
         });
         Schema::table('transp_ts_envios_correos', function (Blueprint $t) {
@@ -154,11 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_00fuxpo');
             $t->dropForeign('fk_07bi488');
             $t->dropForeign('fk_008ic4h');
-        });
-        Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
-            $t->dropForeign('fk_1hpjkjx');
-            $t->dropForeign('fk_1jl47f5');
-            $t->dropForeign('fk_1nvch9c');
         });
     }
 };

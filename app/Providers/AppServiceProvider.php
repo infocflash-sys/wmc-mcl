@@ -17,6 +17,6 @@ class AppServiceProvider extends ServiceProvider
     /** Alias cortos de los modelos que tienen documentos: la tabla `documentos` guarda el alias, no el nombre de la clase. */
     public function boot(): void
     {
-        Relation::morphMap(['hold' => \App\Modulos\Aereo\Modelos\Hold::class]);
+        Relation::morphMap(['hold' => \App\Modulos\Aereo\Modelos\Hold::class, 'manifiesto' => \App\Modulos\Aereo\Modelos\Manifiesto::class]);
     }
 }

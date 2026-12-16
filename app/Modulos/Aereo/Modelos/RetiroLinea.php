@@ -4,8 +4,10 @@ namespace App\Modulos\Aereo\Modelos;
 
 use App\Modulos\Maestros\Modelos\Cliente;
 use App\Nucleo\Concerns\Auditable;
+use App\Nucleo\Concerns\LimitadoPorCliente;
 use App\Nucleo\Concerns\SinBorrado;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -15,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class RetiroLinea extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, LimitadoPorCliente;
 
     protected $table = 'aereo_retiro_lineas';
     protected string $entidadEstados = 'retiro_linea';
@@ -46,5 +48,11 @@ class RetiroLinea extends Model
                 throw new OperacionNoPermitida('La orden no esta en borrador: no admite lineas nuevas.');
             }
         });
+    }
+
+    /** AISLAMIENTO POR CLIENTE: la linea se ve si su carga es del cliente. */
+    public function restringirACliente(Builder $consulta, int $clienteId): void
+    {
+        $consulta->where('cliente_id', $clienteId);
     }
 }

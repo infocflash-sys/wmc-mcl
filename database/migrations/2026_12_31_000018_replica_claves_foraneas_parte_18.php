@@ -17,6 +17,13 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('bodega_ordenes_desarmado_awbs', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_0xblp5x')->references('id')->on('bodega_ordenes');
+        });
+        Schema::table('bodega_ordenes_wr_servicios', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_1p6v218')->references('id')->on('bodega_ordenes');
+            $t->foreign('tarifa_id', 'fk_08waorr')->references('id')->on('bodega_tarifa_tarifario');
+        });
         Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_1hj4pwh')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_1boi3ol')->references('id')->on('usuarios');
@@ -82,15 +89,19 @@ return new class extends Migration
             $t->foreign('jefe_id', 'fk_15xnu8z')->references('id')->on('acceso_usuario_roles');
             $t->foreign('por_uid_id', 'fk_1faxsit')->references('id')->on('acceso_usuario_roles');
             $t->foreign('fichaje_id', 'fk_1n3s7lx')->references('id')->on('personal_fichajes');
-            $t->foreign('pallet_id', 'fk_1r0jxhr')->references('id')->on('personal_pallet_valor');
-            $t->foreign('uld_id', 'fk_09nqrki')->references('id')->on('personal_pallet_valor');
-            $t->foreign('estado_id', 'fk_1y4kfpj')->references('id')->on('estados');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('bodega_ordenes_desarmado_awbs', function (Blueprint $t) {
+            $t->dropForeign('fk_0xblp5x');
+        });
+        Schema::table('bodega_ordenes_wr_servicios', function (Blueprint $t) {
+            $t->dropForeign('fk_1p6v218');
+            $t->dropForeign('fk_08waorr');
+        });
         Schema::table('bodega_tarifa_tarifario', function (Blueprint $t) {
             $t->dropForeign('fk_1hj4pwh');
             $t->dropForeign('fk_1boi3ol');
@@ -156,9 +167,6 @@ return new class extends Migration
             $t->dropForeign('fk_15xnu8z');
             $t->dropForeign('fk_1faxsit');
             $t->dropForeign('fk_1n3s7lx');
-            $t->dropForeign('fk_1r0jxhr');
-            $t->dropForeign('fk_09nqrki');
-            $t->dropForeign('fk_1y4kfpj');
         });
     }
 };

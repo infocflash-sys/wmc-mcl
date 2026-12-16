@@ -4,8 +4,10 @@ namespace App\Modulos\Aereo\Modelos;
 
 use App\Modulos\Administracion\Modelos\Numeracion;
 use App\Nucleo\Concerns\Auditable;
+use App\Nucleo\Concerns\LimitadoPorCliente;
 use App\Nucleo\Concerns\SinBorrado;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -17,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Retiro extends Model
 {
-    use Auditable, SinBorrado;
+    use Auditable, SinBorrado, LimitadoPorCliente;
 
     protected $table = 'aereo_retiros';
     protected string $entidadEstados = 'retiro';
@@ -78,5 +80,11 @@ class Retiro extends Model
             $linea->cambiarEstado('anulada', "Orden {$this->numero} cancelada: {$motivo}");
         }
         $this->cambiarEstado('cancelado', $motivo);
+    }
+
+    /** AISLAMIENTO POR CLIENTE (defensa en profundidad: hoy solo el personal interno tiene permiso de ver retiros): una orden se ve si alguna de sus lineas es del cliente. */
+    public function restringirACliente(Builder $consulta, int $clienteId): void
+    {
+        $consulta->whereHas('lineas', fn ($l) => $l->withoutGlobalScopes()->where('cliente_id', $clienteId));
     }
 }

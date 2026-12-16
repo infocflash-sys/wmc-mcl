@@ -17,7 +17,12 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('personal_pallets_correcciones', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_13avurt')->references('id')->on('personal_pallets');
+            $t->foreign('por_uid_id', 'fk_1spx7dt')->references('id')->on('acceso_usuario_roles');
+        });
         Schema::table('personal_pendientes', function (Blueprint $t) {
+            $t->foreign('jefe_id', 'fk_1bjpzhf')->references('id')->on('acceso_usuario_roles');
             $t->foreign('entrada_id', 'fk_1l055hi')->references('id')->on('personal_fichajes');
             $t->foreign('salida_id', 'fk_02yaucd')->references('id')->on('personal_fichajes');
             $t->foreign('resuelto_por_uid_id', 'fk_1bobfqx')->references('id')->on('acceso_usuario_roles');
@@ -66,7 +71,12 @@ return new class extends Migration
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('personal_pallets_correcciones', function (Blueprint $t) {
+            $t->dropForeign('fk_13avurt');
+            $t->dropForeign('fk_1spx7dt');
+        });
         Schema::table('personal_pendientes', function (Blueprint $t) {
+            $t->dropForeign('fk_1bjpzhf');
             $t->dropForeign('fk_1l055hi');
             $t->dropForeign('fk_02yaucd');
             $t->dropForeign('fk_1bobfqx');

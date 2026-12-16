@@ -18,6 +18,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('screening_awb_screenings', function (Blueprint $t) {
+            $t->foreign('subido_por_id', 'fk_0dkc8w4')->references('id')->on('acceso_roles');
+            $t->foreign('estado_id', 'fk_198k2uw')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_0neztj0')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0pqg9px')->references('id')->on('usuarios');
         });
         Schema::table('screening_awb_screenings_certificado_pdfs', function (Blueprint $t) {
@@ -102,11 +105,6 @@ return new class extends Migration
         });
         Schema::table('screening_k9_envios', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_09ksdex')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0erfi7h')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_1m521dw')->references('id')->on('usuarios');
-        });
-        Schema::table('screening_k9_facturas', function (Blueprint $t) {
-            $t->foreign('subida_por_id', 'fk_1wy0k7q')->references('id')->on('acceso_roles');
         });
     }
 
@@ -114,6 +112,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('screening_awb_screenings', function (Blueprint $t) {
+            $t->dropForeign('fk_0dkc8w4');
+            $t->dropForeign('fk_198k2uw');
+            $t->dropForeign('fk_0neztj0');
             $t->dropForeign('fk_0pqg9px');
         });
         Schema::table('screening_awb_screenings_certificado_pdfs', function (Blueprint $t) {
@@ -198,11 +199,6 @@ return new class extends Migration
         });
         Schema::table('screening_k9_envios', function (Blueprint $t) {
             $t->dropForeign('fk_09ksdex');
-            $t->dropForeign('fk_0erfi7h');
-            $t->dropForeign('fk_1m521dw');
-        });
-        Schema::table('screening_k9_facturas', function (Blueprint $t) {
-            $t->dropForeign('fk_1wy0k7q');
         });
     }
 };

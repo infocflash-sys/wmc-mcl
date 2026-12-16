@@ -18,6 +18,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('personal_acciones', function (Blueprint $t) {
+            $t->foreign('pallet_id', 'fk_1r0jxhr')->references('id')->on('personal_pallet_valor');
+            $t->foreign('uld_id', 'fk_09nqrki')->references('id')->on('personal_pallet_valor');
+            $t->foreign('estado_id', 'fk_1y4kfpj')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0vp0hc3')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1wx40dm')->references('id')->on('usuarios');
         });
@@ -83,19 +86,15 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_1xtujf3')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1oe4ns6')->references('id')->on('usuarios');
         });
-        Schema::table('personal_pallets_correcciones', function (Blueprint $t) {
-            $t->foreign('padre_id', 'fk_13avurt')->references('id')->on('personal_pallets');
-            $t->foreign('por_uid_id', 'fk_1spx7dt')->references('id')->on('acceso_usuario_roles');
-        });
-        Schema::table('personal_pendientes', function (Blueprint $t) {
-            $t->foreign('jefe_id', 'fk_1bjpzhf')->references('id')->on('acceso_usuario_roles');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
         Schema::table('personal_acciones', function (Blueprint $t) {
+            $t->dropForeign('fk_1r0jxhr');
+            $t->dropForeign('fk_09nqrki');
+            $t->dropForeign('fk_1y4kfpj');
             $t->dropForeign('fk_0vp0hc3');
             $t->dropForeign('fk_1wx40dm');
         });
@@ -160,13 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_1fv7157');
             $t->dropForeign('fk_1xtujf3');
             $t->dropForeign('fk_1oe4ns6');
-        });
-        Schema::table('personal_pallets_correcciones', function (Blueprint $t) {
-            $t->dropForeign('fk_13avurt');
-            $t->dropForeign('fk_1spx7dt');
-        });
-        Schema::table('personal_pendientes', function (Blueprint $t) {
-            $t->dropForeign('fk_1bjpzhf');
         });
     }
 };

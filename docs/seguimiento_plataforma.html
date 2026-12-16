@@ -122,6 +122,12 @@
       <td><ul><li>Número PU atómico por numeración (nunca se repite) y reubicado sobre el mayor histórico.</li><li>Completar exige al menos una línea vigente y los lugares de retiro y entrega; reabrir y cancelar exigen motivo; cancelar anula las líneas en cascada.</li><li>Las líneas se anulan, no se borran; el AWB se valida con dígito verificador. Los datos personales del chofer quedan fuera hasta que el usuario autorice su tratamiento.</li><li>Solo personal interno: un usuario de cliente no entra (5 pruebas).</li></ul></td>
       <td><span class="chip ok">Hecho</span></td></tr>
 
+    <tr><td class="mod">Manifiestos y splits (control de bolsas)</td>
+      <td><ul><li>42 manifiestos con 5.368 bolsas (código, paquetes, kg) subidos como Excel; solo se conserva la última versión.</li><li>36 splits de control por escaneo (35 cerrados), 2.328 lecturas (ok, duplicada, no encontrada, retirada) y un PDF de informe en Storage.</li><li>Los splits guardan las lecturas dentro de listas y la pertenencia a la guía es solo por texto del AWB.</li></ul></td>
+      <td><ul><li>Subida de Excel/CSV desde la guía como versión nueva; la anterior queda «reemplazada», nunca se pisa. Se conserva el archivo original.</li><li>Pantalla de escaneo con resultado inmediato, retiro con motivo, cierre con faltantes, reapertura e informe imprimible.</li></ul></td>
+      <td><ul><li>Bolsas y lecturas en tablas propias con clave a la guía; una lectura retirada queda anulada con su motivo (no se pierde el historial).</li><li>Lecturas simultáneas del mismo split serializadas; el split cerrado rechaza escaneos.</li><li>Cargados desde MCL: 37 de 42 manifiestos (4.739 bolsas), 31 de 36 splits y 1.754 lecturas; el resto quedó anotado como pendiente (5 manifiestos sin guía enlazable, 574 lecturas de splits no cargados). Supuesto de formato del Excel a confirmar con un archivo real.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
     <tr><td class="mod">Administración y contingencia</td>
       <td><ul><li>Correcciones por scripts de reparación fuera de la plataforma (`system_recovery`) (#12).</li></ul></td>
       <td><ul><li>Usuarios completos, ABM de roles y permisos, ABM de estados y transiciones, parámetros y numeraciones atómicas.</li></ul></td>
@@ -166,7 +172,8 @@
     <tr><th>Tarea</th><th>Qué es</th><th>Estado</th></tr>
     <tr><td class="mod">Conciliación de datos reales</td><td>Pasar los datos de MCL de las tablas de réplica a las tablas diseñadas (clientes, vuelos, bookings, guías, recepciones, bultos, holds) con las reglas de la plataforma nueva. Lo dudoso se normaliza y queda en una lista de pendientes para revisar; nada se descarta.</td><td><span class="chip ok">Grabada</span> <span class="chip par">falta verificar pantallas</span></td></tr>
     <tr><td class="mod">Prueba de carga</td><td>500 clientes y operadores simultáneos sobre toda la base, con la carga más pesada. Si algo se rompe, que sea ahora.</td><td><span class="chip pen">Después de la conciliación</span></td></tr>
-    <tr><td class="mod">Núcleo aéreo pendiente</td><td>Hecho: órdenes de retiro. Siguen: manifiestos y splits (control de bolsas), pedido de retiro del cliente dentro del booking, chofer y camión de la recepción (sin datos personales hasta autorización) y screening del booking.</td><td><span class="chip par">En curso</span></td></tr>
+    <tr><td class="mod">Núcleo aéreo pendiente</td><td>Hecho: órdenes de retiro y manifiestos y splits. Siguen: pedido de retiro del cliente dentro del booking, chofer y camión de la recepción (sin datos personales hasta autorización) y screening del booking.</td><td><span class="chip par">En curso</span></td></tr>
+    <tr><td class="mod">Mantenimiento de la plataforma</td><td>Módulo nuevo (pedido del usuario, 16/12) para un usuario/rol preferencial («mantenimiento»), con herramientas por pantalla para corregir lo que en MCL se arregla con scripts: editar guías, fechas, valores y pesos; re-subir documentación; corregir estados. Toda corrección de la plataforma se haría desde acá, por un operador, sin desarrollador. Parte de la corrección controlada que ya existe (motivo obligatorio, auditoría antes/después, puntos de no retorno) y la extiende a todas las entidades, con ficha de lo corregido y reversión segura.</td><td><span class="chip pen">Pendiente (diseño a validar)</span></td></tr>
     <tr><td class="mod">Tarifario y liquidación previa</td><td>Cumple el QUÉ de MCL (ver sección 4). La factura sale de la liquidación.</td><td><span class="chip pen">Pendiente</span></td></tr>
     <tr><td class="mod">Portal de clientes</td><td>Carga de bookings y guías, importación de Excel y API de consulta.</td><td><span class="chip pen">Espera el Excel de ejemplo</span></td></tr>
     <tr><td class="mod">Operación aérea, almacén, marítimo</td><td>ULD, screening y K9, DO y tracking del camión; recibos de almacén; marítimo como módulo aparte.</td><td><span class="chip pen">Pendiente</span></td></tr>
@@ -200,6 +207,7 @@
     <tr><td>Hasta el 15/12</td><td>Réplica de datos</td><td>Esquema de 170 tablas y carga de 159 colecciones (395.103 filas principales y 127.576 hijas), 159 de 159 con el mismo conteo; respaldo validado de 106 MB.</td></tr>
     <tr><td>Hoy</td><td>Conciliación</td><td>Conciliación grabada: clientes, vuelos, bookings, guías, recepciones, bultos y holds con id de origen, ensayo previo y repetible; 7.485 pendientes anotados con su motivo. Relevamiento del método de liquidación de MCL entregado. Este seguimiento y el aviso de que la producción de MCL cambia.</td></tr>
     <tr><td>Hoy</td><td>Retiros</td><td>Módulo de órdenes de retiro (PU): migración, estados, numeración, permisos, pantallas y 5 pruebas; 226 órdenes y 814 líneas conciliadas desde MCL.</td></tr>
+    <tr><td>Hoy</td><td>Manifiestos y splits</td><td>Manifiestos con versiones, importador Excel/CSV, splits con escaneo, retiro con motivo e informe; etapa de conciliación escrita. Aislamiento por cliente en retiros.</td></tr>
   </table>
 </section>
 

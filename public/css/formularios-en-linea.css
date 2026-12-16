@@ -1,0 +1,3 @@
+/* Formulario en una sola linea dentro de una celda de tabla (por ejemplo, anular una linea con su motivo). */
+form.en-linea { display:flex; gap:6px; align-items:center; margin:0; }
+form.en-linea input[type=text] { min-width:120px; padding:4px 8px; }

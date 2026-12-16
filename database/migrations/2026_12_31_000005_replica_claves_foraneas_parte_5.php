@@ -38,15 +38,16 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_15za9bz')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1b3d192')->references('id')->on('usuarios');
         });
-        Schema::table('aereo_manifiestos', function (Blueprint $t) {
-            $t->foreign('awb_normalized_id', 'fk_18mswf8')->references('id')->on('aereo_manifiestos');
-            $t->foreign('cliente_id', 'fk_0zot98y')->references('id')->on('integ_hoja_sincronizacion_configs');
-            $t->foreign('estado_id', 'fk_072vpba')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0b1x8gy')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_07xmp2j')->references('id')->on('usuarios');
+        Schema::table('aereo_manifiestos_firebase', function (Blueprint $t) {
+            $t->foreign('registro_principal_id', 'fk_146o4s2')->references('id')->on('aereo_manifiestos');
+            $t->foreign('awb_normalized_id', 'fk_14ld7bq')->references('id')->on('aereo_manifiestos_firebase');
+            $t->foreign('cliente_id', 'fk_1f010ps')->references('id')->on('integ_hoja_sincronizacion_configs');
+            $t->foreign('estado_id', 'fk_0eftpsk')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_0iq03m8')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_1dvduvt')->references('id')->on('usuarios');
         });
-        Schema::table('aereo_manifiestos_bolsas', function (Blueprint $t) {
-            $t->foreign('padre_id', 'fk_0lbkrg3')->references('id')->on('aereo_manifiestos');
+        Schema::table('aereo_manifiestos_firebase_bolsas', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_1o8wflt')->references('id')->on('aereo_manifiestos_firebase');
         });
         Schema::table('aereo_planes', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_0zx495l')->references('id')->on('estados');
@@ -75,16 +76,15 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_0uqy51l')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0nsua5c')->references('id')->on('usuarios');
         });
-        Schema::table('aereo_split_escaneos', function (Blueprint $t) {
-            $t->foreign('split_id', 'fk_1fgoj54')->references('id')->on('aereo_manifiestos');
-            $t->foreign('estado_id', 'fk_16vgh02')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0k7i8ly')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_1px6v4v')->references('id')->on('usuarios');
+        Schema::table('aereo_split_escaneos_firebase', function (Blueprint $t) {
+            $t->foreign('registro_principal_id', 'fk_1tkycxy')->references('id')->on('aereo_split_escaneos');
+            $t->foreign('split_id', 'fk_0frgj4q')->references('id')->on('aereo_manifiestos_firebase');
+            $t->foreign('estado_id', 'fk_1kegew0')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_0wxivc4')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_1nesu99')->references('id')->on('usuarios');
         });
-        Schema::table('aereo_splits', function (Blueprint $t) {
-            $t->foreign('manifiesto_id', 'fk_09lk1to')->references('id')->on('aereo_manifiestos');
-            $t->foreign('estado_id', 'fk_15c58n1')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0gip9mh')->references('id')->on('usuarios');
+        Schema::table('aereo_splits_firebase', function (Blueprint $t) {
+            $t->foreign('registro_principal_id', 'fk_11pynex')->references('id')->on('aereo_splits');
         });
     }
 
@@ -112,15 +112,16 @@ return new class extends Migration
             $t->dropForeign('fk_15za9bz');
             $t->dropForeign('fk_1b3d192');
         });
-        Schema::table('aereo_manifiestos', function (Blueprint $t) {
-            $t->dropForeign('fk_18mswf8');
-            $t->dropForeign('fk_0zot98y');
-            $t->dropForeign('fk_072vpba');
-            $t->dropForeign('fk_0b1x8gy');
-            $t->dropForeign('fk_07xmp2j');
+        Schema::table('aereo_manifiestos_firebase', function (Blueprint $t) {
+            $t->dropForeign('fk_146o4s2');
+            $t->dropForeign('fk_14ld7bq');
+            $t->dropForeign('fk_1f010ps');
+            $t->dropForeign('fk_0eftpsk');
+            $t->dropForeign('fk_0iq03m8');
+            $t->dropForeign('fk_1dvduvt');
         });
-        Schema::table('aereo_manifiestos_bolsas', function (Blueprint $t) {
-            $t->dropForeign('fk_0lbkrg3');
+        Schema::table('aereo_manifiestos_firebase_bolsas', function (Blueprint $t) {
+            $t->dropForeign('fk_1o8wflt');
         });
         Schema::table('aereo_planes', function (Blueprint $t) {
             $t->dropForeign('fk_0zx495l');
@@ -149,16 +150,15 @@ return new class extends Migration
             $t->dropForeign('fk_0uqy51l');
             $t->dropForeign('fk_0nsua5c');
         });
-        Schema::table('aereo_split_escaneos', function (Blueprint $t) {
-            $t->dropForeign('fk_1fgoj54');
-            $t->dropForeign('fk_16vgh02');
-            $t->dropForeign('fk_0k7i8ly');
-            $t->dropForeign('fk_1px6v4v');
+        Schema::table('aereo_split_escaneos_firebase', function (Blueprint $t) {
+            $t->dropForeign('fk_1tkycxy');
+            $t->dropForeign('fk_0frgj4q');
+            $t->dropForeign('fk_1kegew0');
+            $t->dropForeign('fk_0wxivc4');
+            $t->dropForeign('fk_1nesu99');
         });
-        Schema::table('aereo_splits', function (Blueprint $t) {
-            $t->dropForeign('fk_09lk1to');
-            $t->dropForeign('fk_15c58n1');
-            $t->dropForeign('fk_0gip9mh');
+        Schema::table('aereo_splits_firebase', function (Blueprint $t) {
+            $t->dropForeign('fk_11pynex');
         });
     }
 };

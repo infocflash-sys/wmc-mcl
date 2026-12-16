@@ -17,6 +17,11 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('almacen_facturas_cargos', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_039afde')->references('id')->on('almacen_facturas');
+            $t->foreign('id_id', 'fk_0uj2in1')->references('id')->on('almacen_facturacion_cargos');
+            $t->foreign('tarifa_id', 'fk_1ia29kp')->references('id')->on('almacen_tarifa_tarifario');
+        });
         Schema::table('almacen_inventory_doc_bitacoras', function (Blueprint $t) {
             $t->foreign('vuelo_id', 'fk_0ib4vf8')->references('id')->on('aereo_vuelos_firebase');
             $t->foreign('estado_id', 'fk_0ycldrt')->references('id')->on('estados');
@@ -82,17 +87,17 @@ return new class extends Migration
             $t->foreign('tarifa_id', 'fk_0n40l60')->references('id')->on('bodega_tarifa_tarifario');
             $t->foreign('estado_id', 'fk_0ezbrjd')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_1exp54d')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_1j80abo')->references('id')->on('usuarios');
-        });
-        Schema::table('bodega_clientes', function (Blueprint $t) {
-            $t->foreign('estado_id', 'fk_1oqh4at')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0f4fjcx')->references('id')->on('usuarios');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('almacen_facturas_cargos', function (Blueprint $t) {
+            $t->dropForeign('fk_039afde');
+            $t->dropForeign('fk_0uj2in1');
+            $t->dropForeign('fk_1ia29kp');
+        });
         Schema::table('almacen_inventory_doc_bitacoras', function (Blueprint $t) {
             $t->dropForeign('fk_0ib4vf8');
             $t->dropForeign('fk_0ycldrt');
@@ -158,11 +163,6 @@ return new class extends Migration
             $t->dropForeign('fk_0n40l60');
             $t->dropForeign('fk_0ezbrjd');
             $t->dropForeign('fk_1exp54d');
-            $t->dropForeign('fk_1j80abo');
-        });
-        Schema::table('bodega_clientes', function (Blueprint $t) {
-            $t->dropForeign('fk_1oqh4at');
-            $t->dropForeign('fk_0f4fjcx');
         });
     }
 };

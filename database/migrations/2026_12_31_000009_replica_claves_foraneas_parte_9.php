@@ -17,7 +17,12 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('screening_k9_envios', function (Blueprint $t) {
+            $t->foreign('creado_por_id', 'fk_0erfi7h')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_1m521dw')->references('id')->on('usuarios');
+        });
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
+            $t->foreign('subida_por_id', 'fk_1wy0k7q')->references('id')->on('acceso_roles');
             $t->foreign('duplicada_de_id', 'fk_0njidrl')->references('id')->on('screening_k9_facturas');
             $t->foreign('espera_correccion_por_id', 'fk_074pg0g')->references('id')->on('acceso_roles');
             $t->foreign('revisada_por_id', 'fk_1r6vom9')->references('id')->on('acceso_roles');
@@ -93,17 +98,17 @@ return new class extends Migration
         Schema::table('av_facturas_manual_cargos', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_1waylc9')->references('id')->on('av_facturas');
         });
-        Schema::table('av_manifiesto_checks', function (Blueprint $t) {
-            $t->foreign('estado_id', 'fk_0nn0djo')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0csun0w')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_0h33n4p')->references('id')->on('usuarios');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('screening_k9_envios', function (Blueprint $t) {
+            $t->dropForeign('fk_0erfi7h');
+            $t->dropForeign('fk_1m521dw');
+        });
         Schema::table('screening_k9_facturas', function (Blueprint $t) {
+            $t->dropForeign('fk_1wy0k7q');
             $t->dropForeign('fk_0njidrl');
             $t->dropForeign('fk_074pg0g');
             $t->dropForeign('fk_1r6vom9');
@@ -178,11 +183,6 @@ return new class extends Migration
         });
         Schema::table('av_facturas_manual_cargos', function (Blueprint $t) {
             $t->dropForeign('fk_1waylc9');
-        });
-        Schema::table('av_manifiesto_checks', function (Blueprint $t) {
-            $t->dropForeign('fk_0nn0djo');
-            $t->dropForeign('fk_0csun0w');
-            $t->dropForeign('fk_0h33n4p');
         });
     }
 };

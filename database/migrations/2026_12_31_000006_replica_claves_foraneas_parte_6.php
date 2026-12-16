@@ -17,8 +17,11 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
-        Schema::table('aereo_splits', function (Blueprint $t) {
-            $t->foreign('actualizado_por_id', 'fk_11tqn0w')->references('id')->on('usuarios');
+        Schema::table('aereo_splits_firebase', function (Blueprint $t) {
+            $t->foreign('manifiesto_id', 'fk_11jt19q')->references('id')->on('aereo_manifiestos_firebase');
+            $t->foreign('estado_id', 'fk_0toq4j3')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_1asw92j')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_0rdzxdu')->references('id')->on('usuarios');
         });
         Schema::table('aereo_vuelos_firebase', function (Blueprint $t) {
             $t->foreign('registro_principal_id', 'fk_13mqcou')->references('id')->on('aereo_vuelos');
@@ -95,18 +98,16 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_1kuqh8o')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1xir6dd')->references('id')->on('usuarios');
         });
-        Schema::table('screening_ajustes', function (Blueprint $t) {
-            $t->foreign('lock_corrida_id', 'fk_0u9xb8f')->references('id')->on('screening_awb_screening_corridas');
-            $t->foreign('ultimo_corrida_id', 'fk_1yo9o42')->references('id')->on('screening_awb_screening_corridas');
-            $t->foreign('estado_id', 'fk_0u5tlib')->references('id')->on('estados');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
-        Schema::table('aereo_splits', function (Blueprint $t) {
-            $t->dropForeign('fk_11tqn0w');
+        Schema::table('aereo_splits_firebase', function (Blueprint $t) {
+            $t->dropForeign('fk_11jt19q');
+            $t->dropForeign('fk_0toq4j3');
+            $t->dropForeign('fk_1asw92j');
+            $t->dropForeign('fk_0rdzxdu');
         });
         Schema::table('aereo_vuelos_firebase', function (Blueprint $t) {
             $t->dropForeign('fk_13mqcou');
@@ -182,11 +183,6 @@ return new class extends Migration
             $t->dropForeign('fk_070izws');
             $t->dropForeign('fk_1kuqh8o');
             $t->dropForeign('fk_1xir6dd');
-        });
-        Schema::table('screening_ajustes', function (Blueprint $t) {
-            $t->dropForeign('fk_0u9xb8f');
-            $t->dropForeign('fk_1yo9o42');
-            $t->dropForeign('fk_0u5tlib');
         });
     }
 };

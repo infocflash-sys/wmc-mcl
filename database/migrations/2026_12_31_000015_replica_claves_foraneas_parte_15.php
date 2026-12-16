@@ -17,6 +17,11 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('almacen_cliente_facturacion_tarifas', function (Blueprint $t) {
+            $t->foreign('estado_id', 'fk_04s7qnm')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_12n3fg6')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_1ivmd6n')->references('id')->on('usuarios');
+        });
         Schema::table('almacen_clientes', function (Blueprint $t) {
             $t->foreign('estado_id', 'fk_1qntyw6')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_11srpr6')->references('id')->on('usuarios');
@@ -87,16 +92,16 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_0n00z1k')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1xsf1pd')->references('id')->on('usuarios');
         });
-        Schema::table('almacen_facturas_cargos', function (Blueprint $t) {
-            $t->foreign('padre_id', 'fk_039afde')->references('id')->on('almacen_facturas');
-            $t->foreign('id_id', 'fk_0uj2in1')->references('id')->on('almacen_facturacion_cargos');
-            $t->foreign('tarifa_id', 'fk_1ia29kp')->references('id')->on('almacen_tarifa_tarifario');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('almacen_cliente_facturacion_tarifas', function (Blueprint $t) {
+            $t->dropForeign('fk_04s7qnm');
+            $t->dropForeign('fk_12n3fg6');
+            $t->dropForeign('fk_1ivmd6n');
+        });
         Schema::table('almacen_clientes', function (Blueprint $t) {
             $t->dropForeign('fk_1qntyw6');
             $t->dropForeign('fk_11srpr6');
@@ -166,11 +171,6 @@ return new class extends Migration
             $t->dropForeign('fk_0v3x4to');
             $t->dropForeign('fk_0n00z1k');
             $t->dropForeign('fk_1xsf1pd');
-        });
-        Schema::table('almacen_facturas_cargos', function (Blueprint $t) {
-            $t->dropForeign('fk_039afde');
-            $t->dropForeign('fk_0uj2in1');
-            $t->dropForeign('fk_1ia29kp');
         });
     }
 };

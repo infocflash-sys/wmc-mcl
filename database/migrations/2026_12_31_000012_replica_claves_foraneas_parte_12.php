@@ -18,6 +18,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transp_kpi_dia', function (Blueprint $t) {
+            $t->foreign('semana_cot_tarifa_id', 'fk_0h3scrr')->references('id')->on('transp_tarifas');
+            $t->foreign('estado_id', 'fk_1dtvidn')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_0eabi1b')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_13vy8me')->references('id')->on('usuarios');
         });
         Schema::table('transp_meta', function (Blueprint $t) {
@@ -88,11 +91,6 @@ return new class extends Migration
         Schema::table('transp_ts_dias_cambios_enviados', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_0t2vf76')->references('id')->on('transp_ts_dias');
             $t->foreign('por_id', 'fk_1rvwy8t')->references('id')->on('acceso_roles');
-            $t->foreign('envio_id', 'fk_0fxbruz')->references('id')->on('transp_ts_envios');
-        });
-        Schema::table('transp_ts_envios', function (Blueprint $t) {
-            $t->foreign('estado_id', 'fk_0tm0gbe')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_1n1hqqm')->references('id')->on('usuarios');
         });
     }
 
@@ -100,6 +98,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('transp_kpi_dia', function (Blueprint $t) {
+            $t->dropForeign('fk_0h3scrr');
+            $t->dropForeign('fk_1dtvidn');
+            $t->dropForeign('fk_0eabi1b');
             $t->dropForeign('fk_13vy8me');
         });
         Schema::table('transp_meta', function (Blueprint $t) {
@@ -170,11 +171,6 @@ return new class extends Migration
         Schema::table('transp_ts_dias_cambios_enviados', function (Blueprint $t) {
             $t->dropForeign('fk_0t2vf76');
             $t->dropForeign('fk_1rvwy8t');
-            $t->dropForeign('fk_0fxbruz');
-        });
-        Schema::table('transp_ts_envios', function (Blueprint $t) {
-            $t->dropForeign('fk_0tm0gbe');
-            $t->dropForeign('fk_1n1hqqm');
         });
     }
 };

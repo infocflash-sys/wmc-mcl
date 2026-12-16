@@ -13,6 +13,7 @@
         <div class="acciones">
             @if(! $guia->estaEn('despachada') && ! $guia->estaEn('cancelada') && auth()->user()->tienePermiso('aereo.guias.modificar'))<a class="btn secundario" href="{{ route('aereo.guias.edit', $guia->id) }}">Editar</a>@endif
             @if(($guia->estaEn('pendiente') || $guia->estaEn('recibida_parcial')) && auth()->user()->tienePermiso('aereo.recepciones.crear'))<a class="btn" href="{{ route('aereo.recepciones.create', ['guia' => $guia->id]) }}">Abrir recepción</a>@endif
+            @if(! $guia->estaEn('cancelada') && auth()->user()->tienePermiso('aereo.manifiestos.crear'))<a class="btn secundario" href="{{ route('aereo.manifiestos.create', ['guia' => $guia->id]) }}">Subir manifiesto</a>@endif
             @if(! $guia->estaEn('cancelada') && auth()->user()->tienePermiso('aereo.holds.crear'))<a class="btn secundario" href="{{ route('aereo.holds.create', ['guia' => $guia->id]) }}">Informar hold</a>@endif
         </div>
     </div>

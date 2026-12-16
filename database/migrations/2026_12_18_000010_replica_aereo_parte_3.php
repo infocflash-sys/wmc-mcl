@@ -153,11 +153,12 @@ return new class extends Migration
         ProteccionSinBorrado::aplicar('aereo_retiro_vocab');
         ProteccionTransiciones::aplicar('aereo_retiro_vocab', 'registro_replica');   // estado del registro: activo / inactivo / archivado
 
-        Schema::create('aereo_split_escaneos', function (Blueprint $t) {
+        Schema::create('aereo_split_escaneos_firebase', function (Blueprint $t) {
             $t->id();
-            $t->string('id_origen', 80)->nullable()->unique('uq_0o1r3ns');   // id del documento en la plataforma de referencia
+            $t->string('id_origen', 80)->nullable()->unique('uq_1f5irui');   // id del documento en la plataforma de referencia
             $t->unsignedBigInteger('estado_id')->nullable();
-            $t->unsignedBigInteger('split_id')->nullable()->index('ix_1fgoj54');
+            $t->unsignedBigInteger('registro_principal_id')->nullable()->index('ix_1tkycxy')->comment('fila de aereo_split_escaneos que corresponde a este documento');
+            $t->unsignedBigInteger('split_id')->nullable()->index('ix_0frgj4q');
             $t->string('awb_numero', 22)->nullable();
             $t->string('agente_correo', 44)->nullable()->comment('dato personal');
             $t->string('bolsa_id', 26)->nullable();
@@ -170,19 +171,20 @@ return new class extends Migration
             $t->unsignedBigInteger('actualizado_por_id')->nullable();
             $t->timestamps();
         });
-        ProteccionSinBorrado::aplicar('aereo_split_escaneos');
-        ProteccionTransiciones::aplicar('aereo_split_escaneos', 'registro_replica');   // estado del registro: activo / inactivo / archivado
+        ProteccionSinBorrado::aplicar('aereo_split_escaneos_firebase');
+        ProteccionTransiciones::aplicar('aereo_split_escaneos_firebase', 'registro_replica');   // estado del registro: activo / inactivo / archivado
 
-        Schema::create('aereo_splits', function (Blueprint $t) {
+        Schema::create('aereo_splits_firebase', function (Blueprint $t) {
             $t->id();
-            $t->string('id_origen', 80)->nullable()->unique('uq_0xszkcn');   // id del documento en la plataforma de referencia
+            $t->string('id_origen', 80)->nullable()->unique('uq_145l1g5');   // id del documento en la plataforma de referencia
             $t->unsignedBigInteger('estado_id')->nullable();
+            $t->unsignedBigInteger('registro_principal_id')->nullable()->index('ix_11pynex')->comment('fila de aereo_splits que corresponde a este documento');
             $t->string('cliente_nombre', 27)->nullable()->comment('dato personal');
             $t->integer('rejected')->nullable();
             $t->string('agente_correo', 44)->nullable()->comment('dato personal');
             $t->string('awb_numero', 22)->nullable();
             $t->integer('expected_bolsas')->nullable();
-            $t->unsignedBigInteger('manifiesto_id')->nullable()->index('ix_09lk1to');
+            $t->unsignedBigInteger('manifiesto_id')->nullable()->index('ix_11jt19q');
             $t->dateTime('started_en', 3)->nullable();
             $t->integer('duplicates')->nullable();
             $t->json('manual')->nullable();
@@ -202,14 +204,14 @@ return new class extends Migration
             $t->unsignedBigInteger('actualizado_por_id')->nullable();
             $t->timestamps();
         });
-        ProteccionSinBorrado::aplicar('aereo_splits');
-        ProteccionTransiciones::aplicar('aereo_splits', 'registro_replica');   // estado del registro: activo / inactivo / archivado
+        ProteccionSinBorrado::aplicar('aereo_splits_firebase');
+        ProteccionTransiciones::aplicar('aereo_splits_firebase', 'registro_replica');   // estado del registro: activo / inactivo / archivado
     }
 
     /** Quita las tablas de este grupo en orden inverso (solo para deshacer una instalacion de desarrollo). */
     public function down(): void
     {
-        foreach (array_reverse(['aereo_recepciones_firebase', 'aereo_retiro_ordenes', 'aereo_retiro_ordenes_lineas', 'aereo_retiro_vocab', 'aereo_split_escaneos', 'aereo_splits']) as $tabla) {
+        foreach (array_reverse(['aereo_recepciones_firebase', 'aereo_retiro_ordenes', 'aereo_retiro_ordenes_lineas', 'aereo_retiro_vocab', 'aereo_split_escaneos_firebase', 'aereo_splits_firebase']) as $tabla) {
             ProteccionTransiciones::quitar($tabla);
             ProteccionSinBorrado::quitar($tabla);
             Schema::dropIfExists($tabla);

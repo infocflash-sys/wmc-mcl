@@ -7,6 +7,7 @@ use App\Modulos\Aereo\Modelos\Guia;
 use App\Modulos\Aereo\Modelos\Hold;
 use App\Modulos\Aereo\Modelos\Recepcion;
 use App\Modulos\Aereo\Modelos\Retiro;
+use App\Modulos\Aereo\Modelos\Split;
 use App\Modulos\Aereo\Modelos\Vuelo;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
 use Illuminate\Database\Eloquent\Model;
@@ -53,6 +54,10 @@ class Acciones
                 'reabrir' => ['Reabrir orden', 'secundario', true, fn (Retiro $r) => $r->estaEn('completo'), fn (Retiro $r, $m) => $r->cambiarEstado('borrador', $m)],
                 'cancelar' => ['Cancelar orden', 'peligro', true, fn (Retiro $r) => $r->estaEn('borrador') || $r->estaEn('completo'), fn (Retiro $r, $m) => $r->cancelar($m)],
             ],
+            'split' => [
+                'cerrar' => ['Cerrar split', 'primario', false, fn (Split $s) => $s->estaEn('abierto'), fn (Split $s, $m) => $s->cerrar()],
+                'reabrir' => ['Reabrir split', 'secundario', true, fn (Split $s) => $s->estaEn('cerrado'), fn (Split $s, $m) => $s->reabrir($m)],
+            ],
             'recepcion' => [
                 'completar' => ['Completar recepción', 'primario', false, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->completar()],
                 'forzar' => ['Cierre forzado', 'secundario', true, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->forzarCierre($m)],
@@ -88,7 +93,7 @@ class Acciones
     /** Permiso necesario para cualquier accion de cambio de estado de la entidad. */
     public static function permiso(string $entidad): string
     {
-        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds', 'retiro' => 'retiros'][$entidad];
+        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds', 'retiro' => 'retiros', 'split' => 'splits'][$entidad];
 
         return "aereo.$recurso.cambiar_estado";
     }

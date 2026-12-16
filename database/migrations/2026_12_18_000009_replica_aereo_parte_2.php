@@ -176,16 +176,17 @@ return new class extends Migration
         ProteccionSinBorrado::aplicar('aereo_inv_guias');
         ProteccionTransiciones::aplicar('aereo_inv_guias', 'registro_replica');   // estado del registro: activo / inactivo / archivado
 
-        Schema::create('aereo_manifiestos', function (Blueprint $t) {
+        Schema::create('aereo_manifiestos_firebase', function (Blueprint $t) {
             $t->id();
-            $t->string('id_origen', 80)->nullable()->unique('uq_1fcp7ek');   // id del documento en la plataforma de referencia
+            $t->string('id_origen', 80)->nullable()->unique('uq_1pqoh5a');   // id del documento en la plataforma de referencia
             $t->unsignedBigInteger('estado_id')->nullable();
+            $t->unsignedBigInteger('registro_principal_id')->nullable()->index('ix_146o4s2')->comment('fila de aereo_manifiestos que corresponde a este documento');
             $t->string('awb_numero', 22)->nullable();
-            $t->unsignedBigInteger('awb_normalized_id')->nullable()->index('ix_18mswf8');
-            $t->unsignedBigInteger('booking_id')->nullable()->index('ix_1v57o93')->comment('referencia parcial (88 % de los ids existe)');
+            $t->unsignedBigInteger('awb_normalized_id')->nullable()->index('ix_14ld7bq');
+            $t->unsignedBigInteger('booking_id')->nullable()->index('ix_17acdf9')->comment('referencia parcial (88 % de los ids existe)');
             $t->string('booking_id_origen', 80)->nullable();
             $t->integer('awb_index')->nullable();
-            $t->unsignedBigInteger('cliente_id')->nullable()->index('ix_0zot98y');
+            $t->unsignedBigInteger('cliente_id')->nullable()->index('ix_1f010ps');
             $t->string('cliente_nombre', 27)->nullable()->comment('dato personal');
             $t->text('fuente_archivo_url')->nullable();
             $t->string('fuente_archivo_nombre_archivo', 68)->nullable()->comment('dato personal');
@@ -202,18 +203,18 @@ return new class extends Migration
             $t->unsignedBigInteger('actualizado_por_id')->nullable();
             $t->timestamps();
         });
-        ProteccionSinBorrado::aplicar('aereo_manifiestos');
-        ProteccionTransiciones::aplicar('aereo_manifiestos', 'registro_replica');   // estado del registro: activo / inactivo / archivado
+        ProteccionSinBorrado::aplicar('aereo_manifiestos_firebase');
+        ProteccionTransiciones::aplicar('aereo_manifiestos_firebase', 'registro_replica');   // estado del registro: activo / inactivo / archivado
 
-        Schema::create('aereo_manifiestos_bolsas', function (Blueprint $t) {
+        Schema::create('aereo_manifiestos_firebase_bolsas', function (Blueprint $t) {
             $t->id();
-            $t->unsignedBigInteger('padre_id')->index('ix_0lbkrg3');
+            $t->unsignedBigInteger('padre_id')->index('ix_1o8wflt');
             $t->string('bolsa_id', 26)->nullable();
             $t->integer('paquetes')->nullable();
             $t->double('kg')->nullable();
             $t->timestamps();
         });
-        ProteccionSinBorrado::aplicar('aereo_manifiestos_bolsas');
+        ProteccionSinBorrado::aplicar('aereo_manifiestos_firebase_bolsas');
 
         Schema::create('aereo_planes', function (Blueprint $t) {
             $t->id();
@@ -254,7 +255,7 @@ return new class extends Migration
     /** Quita las tablas de este grupo en orden inverso (solo para deshacer una instalacion de desarrollo). */
     public function down(): void
     {
-        foreach (array_reverse(['aereo_holds_firebase', 'aereo_inv_af_guias', 'aereo_inv_guias', 'aereo_manifiestos', 'aereo_manifiestos_bolsas', 'aereo_planes']) as $tabla) {
+        foreach (array_reverse(['aereo_holds_firebase', 'aereo_inv_af_guias', 'aereo_inv_guias', 'aereo_manifiestos_firebase', 'aereo_manifiestos_firebase_bolsas', 'aereo_planes']) as $tabla) {
             ProteccionTransiciones::quitar($tabla);
             ProteccionSinBorrado::quitar($tabla);
             Schema::dropIfExists($tabla);

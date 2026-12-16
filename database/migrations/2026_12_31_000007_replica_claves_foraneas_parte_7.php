@@ -18,6 +18,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('screening_ajustes', function (Blueprint $t) {
+            $t->foreign('lock_corrida_id', 'fk_0u9xb8f')->references('id')->on('screening_awb_screening_corridas');
+            $t->foreign('ultimo_corrida_id', 'fk_1yo9o42')->references('id')->on('screening_awb_screening_corridas');
+            $t->foreign('estado_id', 'fk_0u5tlib')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0odqpbb')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_0eo40b2')->references('id')->on('usuarios');
         });
@@ -86,9 +89,6 @@ return new class extends Migration
             $t->foreign('alerta_id', 'fk_0olppvj')->references('id')->on('screening_awb_screenings');
             $t->foreign('manual_entry_id', 'fk_1vlhfoh')->references('id')->on('screening_awb_screening_manual');
             $t->foreign('upload_id', 'fk_13n1sdv')->references('id')->on('screening_awb_screening_uploads');
-            $t->foreign('subido_por_id', 'fk_0dkc8w4')->references('id')->on('acceso_roles');
-            $t->foreign('estado_id', 'fk_198k2uw')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0neztj0')->references('id')->on('usuarios');
         });
     }
 
@@ -96,6 +96,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('screening_ajustes', function (Blueprint $t) {
+            $t->dropForeign('fk_0u9xb8f');
+            $t->dropForeign('fk_1yo9o42');
+            $t->dropForeign('fk_0u5tlib');
             $t->dropForeign('fk_0odqpbb');
             $t->dropForeign('fk_0eo40b2');
         });
@@ -164,9 +167,6 @@ return new class extends Migration
             $t->dropForeign('fk_0olppvj');
             $t->dropForeign('fk_1vlhfoh');
             $t->dropForeign('fk_13n1sdv');
-            $t->dropForeign('fk_0dkc8w4');
-            $t->dropForeign('fk_198k2uw');
-            $t->dropForeign('fk_0neztj0');
         });
     }
 };

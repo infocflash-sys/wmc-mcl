@@ -17,7 +17,14 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('av_vuelos', function (Blueprint $t) {
+            $t->foreign('actualizado_por_id', 'fk_1dqzi0c')->references('id')->on('usuarios');
+        });
+        Schema::table('av_vuelos_notas', function (Blueprint $t) {
+            $t->foreign('padre_id', 'fk_0homes3')->references('id')->on('av_vuelos');
+        });
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
+            $t->foreign('proveedor_id', 'fk_1xi5nt7')->references('id')->on('transp_proveedores_vendors');
             $t->foreign('estado_id', 'fk_0gg02ch')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0z9dnmt')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_1abc0i4')->references('id')->on('usuarios');
@@ -79,17 +86,19 @@ return new class extends Migration
             $t->foreign('creado_por_id', 'fk_1bw24u5')->references('id')->on('usuarios');
             $t->foreign('actualizado_por_id', 'fk_17ae8wk')->references('id')->on('usuarios');
         });
-        Schema::table('transp_kpi_dia', function (Blueprint $t) {
-            $t->foreign('semana_cot_tarifa_id', 'fk_0h3scrr')->references('id')->on('transp_tarifas');
-            $t->foreign('estado_id', 'fk_1dtvidn')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_0eabi1b')->references('id')->on('usuarios');
-        });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('av_vuelos', function (Blueprint $t) {
+            $t->dropForeign('fk_1dqzi0c');
+        });
+        Schema::table('av_vuelos_notas', function (Blueprint $t) {
+            $t->dropForeign('fk_0homes3');
+        });
         Schema::table('transp_chofer_cola', function (Blueprint $t) {
+            $t->dropForeign('fk_1xi5nt7');
             $t->dropForeign('fk_0gg02ch');
             $t->dropForeign('fk_0z9dnmt');
             $t->dropForeign('fk_1abc0i4');
@@ -150,11 +159,6 @@ return new class extends Migration
             $t->dropForeign('fk_18nopo9');
             $t->dropForeign('fk_1bw24u5');
             $t->dropForeign('fk_17ae8wk');
-        });
-        Schema::table('transp_kpi_dia', function (Blueprint $t) {
-            $t->dropForeign('fk_0h3scrr');
-            $t->dropForeign('fk_1dtvidn');
-            $t->dropForeign('fk_0eabi1b');
         });
     }
 };

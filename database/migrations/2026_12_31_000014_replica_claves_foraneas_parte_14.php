@@ -18,6 +18,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
+            $t->foreign('excepcion_id', 'fk_1hpjkjx')->references('id')->on('fact_freight_tarifa_excepciones');
+            $t->foreign('cliente_id', 'fk_1jl47f5')->references('id')->on('clientes_firebase');
+            $t->foreign('por_id', 'fk_1nvch9c')->references('id')->on('acceso_roles');
             $t->foreign('por_uid_id', 'fk_1j81r1j')->references('id')->on('acceso_usuario_roles');
             $t->foreign('estado_id', 'fk_1jq75fp')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0uydx4x')->references('id')->on('usuarios');
@@ -82,9 +85,6 @@ return new class extends Migration
         Schema::table('almacen_cliente_facturacion_tarifas', function (Blueprint $t) {
             $t->foreign('cliente_id', 'fk_0ddnwsm')->references('id')->on('almacen_cliente_facturacion_config');
             $t->foreign('tarifa_id', 'fk_0k4ogxf')->references('id')->on('almacen_tarifa_tarifario');
-            $t->foreign('estado_id', 'fk_04s7qnm')->references('id')->on('estados');
-            $t->foreign('creado_por_id', 'fk_12n3fg6')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_1ivmd6n')->references('id')->on('usuarios');
         });
     }
 
@@ -92,6 +92,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('fact_freight_tarifa_historial', function (Blueprint $t) {
+            $t->dropForeign('fk_1hpjkjx');
+            $t->dropForeign('fk_1jl47f5');
+            $t->dropForeign('fk_1nvch9c');
             $t->dropForeign('fk_1j81r1j');
             $t->dropForeign('fk_1jq75fp');
             $t->dropForeign('fk_0uydx4x');
@@ -156,9 +159,6 @@ return new class extends Migration
         Schema::table('almacen_cliente_facturacion_tarifas', function (Blueprint $t) {
             $t->dropForeign('fk_0ddnwsm');
             $t->dropForeign('fk_0k4ogxf');
-            $t->dropForeign('fk_04s7qnm');
-            $t->dropForeign('fk_12n3fg6');
-            $t->dropForeign('fk_1ivmd6n');
         });
     }
 };

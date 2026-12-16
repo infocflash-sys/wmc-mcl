@@ -17,6 +17,11 @@ return new class extends Migration
     /** Agrega las claves foraneas de las tablas replicadas (creadas en las migraciones anteriores). */
     public function up(): void
     {
+        Schema::table('av_manifiesto_checks', function (Blueprint $t) {
+            $t->foreign('estado_id', 'fk_0nn0djo')->references('id')->on('estados');
+            $t->foreign('creado_por_id', 'fk_0csun0w')->references('id')->on('usuarios');
+            $t->foreign('actualizado_por_id', 'fk_0h33n4p')->references('id')->on('usuarios');
+        });
         Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
             $t->foreign('padre_id', 'fk_053xvzy')->references('id')->on('av_manifiesto_checks');
         });
@@ -84,19 +89,17 @@ return new class extends Migration
             $t->foreign('armado_por_id', 'fk_1jwkmbz')->references('id')->on('acceso_roles');
             $t->foreign('estado_id', 'fk_139uu9t')->references('id')->on('estados');
             $t->foreign('creado_por_id', 'fk_0yr90g5')->references('id')->on('usuarios');
-            $t->foreign('actualizado_por_id', 'fk_1dqzi0c')->references('id')->on('usuarios');
-        });
-        Schema::table('av_vuelos_notas', function (Blueprint $t) {
-            $t->foreign('padre_id', 'fk_0homes3')->references('id')->on('av_vuelos');
-        });
-        Schema::table('transp_chofer_cola', function (Blueprint $t) {
-            $t->foreign('proveedor_id', 'fk_1xi5nt7')->references('id')->on('transp_proveedores_vendors');
         });
     }
 
     /** Quita estas claves foraneas. */
     public function down(): void
     {
+        Schema::table('av_manifiesto_checks', function (Blueprint $t) {
+            $t->dropForeign('fk_0nn0djo');
+            $t->dropForeign('fk_0csun0w');
+            $t->dropForeign('fk_0h33n4p');
+        });
         Schema::table('av_manifiesto_checks_flagged_keywords', function (Blueprint $t) {
             $t->dropForeign('fk_053xvzy');
         });
@@ -164,13 +167,6 @@ return new class extends Migration
             $t->dropForeign('fk_1jwkmbz');
             $t->dropForeign('fk_139uu9t');
             $t->dropForeign('fk_0yr90g5');
-            $t->dropForeign('fk_1dqzi0c');
-        });
-        Schema::table('av_vuelos_notas', function (Blueprint $t) {
-            $t->dropForeign('fk_0homes3');
-        });
-        Schema::table('transp_chofer_cola', function (Blueprint $t) {
-            $t->dropForeign('fk_1xi5nt7');
         });
     }
 };
