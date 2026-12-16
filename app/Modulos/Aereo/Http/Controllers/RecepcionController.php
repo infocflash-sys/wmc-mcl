@@ -47,7 +47,7 @@ class RecepcionController extends ControladorAereo
         $guia = Guia::with('booking.cliente')->findOrFail($peticion->integer('guia'));
         abort_unless($guia->estaEn('pendiente') || $guia->estaEn('recibida_parcial'), 403, 'Esta guía no admite nuevas recepciones.');
 
-        return view('aereo.recepciones.formulario', ['guia' => $guia, 'tipos' => TipoCarga::conEstado('activo')->orderBy('nombre')->get(), 'recibidas' => $guia->piezasRecibidas()]);
+        return view('aereo.recepciones.formulario', ['guia' => $guia, 'tipos' => TipoCarga::conEstado('activo')->orderBy('nombre')->get(), 'recibidas' => $guia->piezasRecibidas(), 'empresas' => \App\Modulos\Maestros\Modelos\EmpresaTransporte::conEstado('activo')->orderBy('nombre')->get()]);
     }
 
     public function store(Request $peticion): RedirectResponse
@@ -56,7 +56,10 @@ class RecepcionController extends ControladorAereo
             'guia_id' => ['required', 'exists:aereo_guias,id'],
             'tipo_carga_id' => ['required', 'exists:aereo_tipos_carga,id'],
             'observaciones' => ['nullable', 'string', 'max:2000'],
+            'empresa_transporte_id' => ['nullable', 'exists:empresas_transporte,id'], 'empresa_transporte_nueva' => ['nullable', 'string', 'max:120'],
         ]);
+        $d['empresa_transporte_id'] = \App\Modulos\Maestros\Modelos\EmpresaTransporte::buscarOCrear($d['empresa_transporte_nueva'] ?? null)?->id ?? $d['empresa_transporte_id'] ?? null;   // si escribe una nueva, se busca o crea sin duplicar
+        unset($d['empresa_transporte_nueva']);
         $guia = Guia::findOrFail($d['guia_id']);
         if (! ($guia->estaEn('pendiente') || $guia->estaEn('recibida_parcial'))) {
             return back()->withInput()->with('error', 'Esta guía no admite nuevas recepciones (ya está recibida, despachada o cancelada).');

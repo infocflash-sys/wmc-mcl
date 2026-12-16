@@ -84,6 +84,7 @@
             <div class="tarjeta">
                 <h2>Datos</h2>
                 <dl class="datos">
+                    <dt>Empresa de transporte</dt><dd>{{ $recepcion->empresaTransporte?->nombre ?? '—' }}</dd>
                     <dt>Observaciones</dt><dd>{{ $recepcion->observaciones ?: '—' }}</dd>
                     <dt>Vuelo</dt><dd><a href="{{ route('aereo.vuelos.show', $guia->booking->vuelo_id) }}">{{ $guia->booking->vuelo->numero_vuelo }}</a></dd>
                 </dl>

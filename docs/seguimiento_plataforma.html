@@ -140,6 +140,12 @@
       <td><ul><li>Estado automático: pendiente → parcial → completo según las piezas verificadas; error y reapertura exigen motivo.</li><li>Las verificadas nunca superan el total; aislamiento por cliente.</li><li>Falta el detalle pieza por pieza del screening y el K9 (no hay datos suficientes en MCL).</li></ul></td>
       <td><span class="chip ok">Hecho</span></td></tr>
 
+    <tr><td class="mod">Empresas de transporte (recepción y retiros)</td>
+      <td><ul><li>La empresa que trae la carga se escribe a mano en cada recepción: 2.465 de 2.675, con 94 variantes del mismo nombre (GEO&amp;P, GEO &amp; P…).</li><li>Junto a la empresa viajan el nombre del chofer, su documento y la patente.</li></ul></td>
+      <td><ul><li>Maestro de 69 empresas sin duplicados; la recepción elige una o escribe una nueva (se reutiliza si ya existe con otro formato). 2.417 recepciones y 222 retiros ya enlazados.</li></ul></td>
+      <td><ul><li>Una sola fila por empresa, auditada y que se inactiva con motivo (no se borra).</li><li>Solo se modela la empresa: el chofer, su documento y su patente quedan fuera hasta que el usuario autorice su tratamiento.</li><li>Supuesto a validar: «GEO», «GEO &amp; P» y «GEO TRANSPORT» se mantienen como empresas distintas.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
     <tr><td class="mod">Administración y contingencia</td>
       <td><ul><li>Correcciones por scripts de reparación fuera de la plataforma (`system_recovery`) (#12).</li></ul></td>
       <td><ul><li>Usuarios completos, ABM de roles y permisos, ABM de estados y transiciones, parámetros y numeraciones atómicas.</li></ul></td>
@@ -184,7 +190,7 @@
     <tr><th>Tarea</th><th>Qué es</th><th>Estado</th></tr>
     <tr><td class="mod">Conciliación de datos reales</td><td>Pasar los datos de MCL de las tablas de réplica a las tablas diseñadas (clientes, vuelos, bookings, guías, recepciones, bultos, holds) con las reglas de la plataforma nueva. Lo dudoso se normaliza y queda en una lista de pendientes para revisar; nada se descarta.</td><td><span class="chip ok">Grabada</span> <span class="chip par">falta verificar pantallas</span></td></tr>
     <tr><td class="mod">Prueba de carga</td><td>500 clientes y operadores simultáneos sobre toda la base, con la carga más pesada. Si algo se rompe, que sea ahora.</td><td><span class="chip par">Primera pasada hecha: 0 errores con 500 usuarios (ver docs/PRUEBA_CARGA.md). Falta repetir en el host y con escrituras</span></td></tr>
-    <tr><td class="mod">Núcleo aéreo pendiente</td><td>Hecho: órdenes de retiro y manifiestos y splits. Hecho también: pedido de retiro del cliente. Hecho también: screening del booking. Sigue: empresa de transporte de la recepción (el chofer, su documento y la patente quedan fuera hasta autorización).</td><td><span class="chip par">En curso</span></td></tr>
+    <tr><td class="mod">Núcleo aéreo pendiente</td><td>Hecho: órdenes de retiro y manifiestos y splits. Hecho también: pedido de retiro del cliente. Hecho también: screening del booking. Hecho también: empresas de transporte (chofer, documento y patente quedan fuera hasta autorización).</td><td><span class="chip par">En curso</span></td></tr>
     <tr><td class="mod">Mantenimiento de la plataforma</td><td>Módulo nuevo (pedido del usuario, 16/12) para un usuario/rol preferencial («mantenimiento»), con herramientas por pantalla para corregir lo que en MCL se arregla con scripts: editar guías, fechas, valores y pesos; re-subir documentación; corregir estados. Toda corrección de la plataforma se haría desde acá, por un operador, sin desarrollador. <b>Regla del usuario:</b> solo se edita hasta el punto de no retorno del estado (si la guía ya está en un manifiesto o en un vuelo, ya no se editan peso ni volumen; igual en cada etapa posterior), con una matriz entidad + estado → campos editables. Parte de la corrección controlada que ya existe (motivo obligatorio, auditoría antes/después, puntos de no retorno) y la extiende a todas las entidades, con ficha de lo corregido y reversión segura.</td><td><span class="chip pen">Pendiente (diseño a validar)</span></td></tr>
     <tr><td class="mod">Tarifario y liquidación previa</td><td>Cumple el QUÉ de MCL (ver sección 4). La factura sale de la liquidación.</td><td><span class="chip pen">Pendiente</span></td></tr>
     <tr><td class="mod">Portal de clientes</td><td>Carga de bookings y guías, importación de Excel y API de consulta.</td><td><span class="chip pen">Espera el Excel de ejemplo</span></td></tr>
@@ -224,6 +230,7 @@
     <tr><td>Hoy</td><td>Pedidos de retiro</td><td>Pedido de retiro del cliente dentro del booking: pantallas, documentos, proceso con orden PU, 69 pedidos conciliados. Regla de edición del módulo de mantenimiento anotada.</td></tr>
     <tr><td>Hoy</td><td>Screening</td><td>Screening del booking con estados automáticos, certificado con versiones y 637 registros conciliados. Cuenta corriente de clientes anotada como módulo nuevo.</td></tr>
     <tr><td>Hoy</td><td>Prueba de carga</td><td>500 usuarios virtuales sobre toda la base: 0 errores. Hallado y corregido un error de la ficha del booking. El tiempo depende del entorno de desarrollo; el rendimiento fino se mide en el host.</td></tr>
+    <tr><td>Hoy</td><td>Empresas de transporte</td><td>Maestro de 69 empresas (de 94 variantes), enlace en recepciones y retiros, selector en la recepción. Núcleo aéreo cerrado.</td></tr>
   </table>
 </section>
 

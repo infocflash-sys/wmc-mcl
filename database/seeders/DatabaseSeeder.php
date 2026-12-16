@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             ManifiestosSeeder::class,
             PedidosRetiroSeeder::class,
             ScreeningsSeeder::class,
+            TransporteSeeder::class,
             CorreccionesSeeder::class,
             ClientesExternosSeeder::class,
         ]);

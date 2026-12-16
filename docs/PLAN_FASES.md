@@ -125,3 +125,6 @@ Referencia funcional: la cta. cte. de HandywayCargo (captura del usuario, pantal
 
 ## Núcleo aéreo: screening del booking (2026-12-16) — HECHO
 Tabla `aereo_screenings` (un registro por booking): estado automático pendiente → parcial → completo, piezas total/verificadas, detalle de la revisión y certificado con versiones. 637 conciliados. Pendiente: detalle pieza por pieza y K9 (MCL no lo tiene como datos).
+
+## Núcleo aéreo: empresas de transporte (2026-12-16) — HECHO
+Maestro `empresas_transporte` (69, normalizado para no duplicar «GEO&P»/«GEO & P»), enlazado a recepciones (2.417) y retiros (222); selector en la recepción. El chofer, su documento y su patente NO se modelan (regla de datos personales; el usuario no los autorizó). El nombre de la empresa se extrajo de la caché local (0 lecturas) a `storage/app/conciliacion/` (ignorado por git).

@@ -23,11 +23,17 @@ class Recepcion extends Model
     protected $table = 'aereo_recepciones';
     protected string $entidadEstados = 'recepcion';
 
-    protected $fillable = ['guia_id', 'tipo_carga_id', 'observaciones', 'estado_id'];
+    protected $fillable = ['guia_id', 'tipo_carga_id', 'observaciones', 'empresa_transporte_id', 'estado_id'];
 
     public function guia(): BelongsTo
     {
         return $this->belongsTo(Guia::class, 'guia_id');
+    }
+
+    /** Empresa de transporte que trajo la carga (null si no se informo). */
+    public function empresaTransporte(): BelongsTo
+    {
+        return $this->belongsTo(\App\Modulos\Maestros\Modelos\EmpresaTransporte::class, 'empresa_transporte_id');
     }
 
     public function tipoCarga(): BelongsTo

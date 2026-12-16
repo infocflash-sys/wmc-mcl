@@ -8,6 +8,7 @@ use App\Console\Conciliacion\ConciliaHolds;
 use App\Console\Conciliacion\ConciliaMaestros;
 use App\Console\Conciliacion\ConciliaRecepciones;
 use App\Console\Conciliacion\ConciliaManifiestos;
+use App\Console\Conciliacion\ConciliaEmpresasTransporte;
 use App\Console\Conciliacion\ConciliaPedidosRetiro;
 use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaScreenings;
@@ -53,6 +54,7 @@ class ConciliarReferencia extends Command
                 'manifiestos y splits' => fn () => (new ConciliaManifiestos($ctx))->ejecutar(),
                 'pedidos de retiro' => fn () => (new ConciliaPedidosRetiro($ctx))->ejecutar(),
                 'screenings' => fn () => (new ConciliaScreenings($ctx))->ejecutar(),
+                'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),
             ] as $etapa => $accion) {
                 $inicio = microtime(true);
                 $accion();

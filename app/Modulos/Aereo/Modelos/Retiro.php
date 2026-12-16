@@ -24,7 +24,7 @@ class Retiro extends Model
     protected $table = 'aereo_retiros';
     protected string $entidadEstados = 'retiro';
 
-    protected $fillable = ['numero', 'empresa_transporte', 'agente_mcl', 'ubicacion_retiro', 'ubicacion_entrega', 'retiro_programado_en', 'notas', 'estado_id'];
+    protected $fillable = ['numero', 'empresa_transporte', 'empresa_transporte_id', 'agente_mcl', 'ubicacion_retiro', 'ubicacion_entrega', 'retiro_programado_en', 'notas', 'estado_id'];
 
     /** Conversiones: la fecha programada es fecha-hora (UTC). */
     protected function casts(): array
