@@ -6,6 +6,7 @@
 
 use App\Modulos\Aereo\Http\Controllers\ManifiestoController;
 use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
+use App\Modulos\Aereo\Http\Controllers\ScreeningController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,3 +34,9 @@ Route::put('/aereo/pedidos-retiro/{id}', [PedidoRetiroController::class, 'update
 Route::post('/aereo/pedidos-retiro/{id}/documento', [PedidoRetiroController::class, 'subirDocumento'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.modificar')->name('aereo.pedidos_retiro.documento');
 Route::post('/aereo/pedidos-retiro/{id}/procesar', [PedidoRetiroController::class, 'procesar'])->whereNumber('id')->middleware('permiso:aereo.pedidos_retiro.cambiar_estado')->name('aereo.pedidos_retiro.procesar');
 Route::post('/aereo/pedidos-retiro/{id}/accion', [PedidoRetiroController::class, 'accion'])->whereNumber('id')->name('aereo.pedidos_retiro.accion');
+
+// Screening del booking (un registro por booking): ficha, guardado, certificado con versiones y acciones de estado.
+Route::get('/aereo/bookings/{id}/screening', [ScreeningController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.screenings.ver')->name('aereo.screenings.show');
+Route::post('/aereo/bookings/{id}/screening', [ScreeningController::class, 'guardar'])->whereNumber('id')->middleware('permiso:aereo.screenings.modificar')->name('aereo.screenings.guardar');
+Route::post('/aereo/bookings/{id}/screening/certificado', [ScreeningController::class, 'certificado'])->whereNumber('id')->middleware('permiso:aereo.screenings.modificar')->name('aereo.screenings.certificado');
+Route::post('/aereo/screenings/{id}/accion', [ScreeningController::class, 'accion'])->whereNumber('id')->name('aereo.screenings.accion');

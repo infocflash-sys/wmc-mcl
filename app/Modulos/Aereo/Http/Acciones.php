@@ -8,6 +8,7 @@ use App\Modulos\Aereo\Modelos\Hold;
 use App\Modulos\Aereo\Modelos\Recepcion;
 use App\Modulos\Aereo\Modelos\PedidoRetiro;
 use App\Modulos\Aereo\Modelos\Retiro;
+use App\Modulos\Aereo\Modelos\Screening;
 use App\Modulos\Aereo\Modelos\Split;
 use App\Modulos\Aereo\Modelos\Vuelo;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
@@ -59,6 +60,10 @@ class Acciones
                 'reabrir' => ['Reabrir pedido', 'secundario', true, fn (PedidoRetiro $p) => $p->estaEn('procesado'), fn (PedidoRetiro $p, $m) => $p->cambiarEstado('solicitado', $m)],
                 'cancelar' => ['Cancelar pedido', 'peligro', true, fn (PedidoRetiro $p) => $p->estaEn('solicitado') || $p->estaEn('procesado'), fn (PedidoRetiro $p, $m) => $p->cambiarEstado('cancelado', $m)],
             ],
+            'screening' => [
+                'error' => ['Marcar con error', 'peligro', true, fn (Screening $s) => ! $s->estaEn('error') && ! $s->estaEn('completo'), fn (Screening $s, $m) => $s->cambiarEstado('error', $m)],
+                'reabrir' => ['Reabrir screening', 'secundario', true, fn (Screening $s) => $s->estaEn('error') || $s->estaEn('completo'), fn (Screening $s, $m) => $s->cambiarEstado('pendiente', $m)],
+            ],
             'split' => [
                 'cerrar' => ['Cerrar split', 'primario', false, fn (Split $s) => $s->estaEn('abierto'), fn (Split $s, $m) => $s->cerrar()],
                 'reabrir' => ['Reabrir split', 'secundario', true, fn (Split $s) => $s->estaEn('cerrado'), fn (Split $s, $m) => $s->reabrir($m)],
@@ -98,7 +103,7 @@ class Acciones
     /** Permiso necesario para cualquier accion de cambio de estado de la entidad. */
     public static function permiso(string $entidad): string
     {
-        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds', 'retiro' => 'retiros', 'split' => 'splits', 'pedido_retiro' => 'pedidos_retiro'][$entidad];
+        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds', 'retiro' => 'retiros', 'split' => 'splits', 'pedido_retiro' => 'pedidos_retiro', 'screening' => 'screenings'][$entidad];
 
         return "aereo.$recurso.cambiar_estado";
     }

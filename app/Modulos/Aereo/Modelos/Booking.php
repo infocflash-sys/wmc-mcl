@@ -80,6 +80,12 @@ class Booking extends Model
         return $this->belongsTo(TipoBooking::class, 'tipo_booking_id');
     }
 
+    /** Screening (control de seguridad) del booking, si ya se registro. */
+    public function screening(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Screening::class, 'booking_id');
+    }
+
     public function guias(): HasMany
     {
         return $this->hasMany(Guia::class, 'booking_id');
