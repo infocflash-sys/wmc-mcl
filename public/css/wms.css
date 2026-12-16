@@ -16,3 +16,7 @@
 @import url("seguimiento.css");          /* linea de tiempo, progreso */
 @import url("dialogos-paginacion.css");
 @import url("responsive.css");           /* siempre ultimo: pantallas angostas e impresion */
+
+/* Formulario en una sola linea dentro de una celda de tabla (anular una linea con su motivo). */
+form.en-linea { display:flex; gap:6px; align-items:center; margin:0; }
+form.en-linea input[type=text] { min-width:120px; padding:4px 8px; }

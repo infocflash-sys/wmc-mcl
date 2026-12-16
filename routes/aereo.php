@@ -4,6 +4,7 @@ use App\Modulos\Aereo\Http\Controllers\BookingController;
 use App\Modulos\Aereo\Http\Controllers\GuiaController;
 use App\Modulos\Aereo\Http\Controllers\HoldController;
 use App\Modulos\Aereo\Http\Controllers\RecepcionController;
+use App\Modulos\Aereo\Http\Controllers\RetiroController;
 use App\Modulos\Aereo\Http\Controllers\VueloController;
 use Illuminate\Support\Facades\Route;
 
@@ -75,3 +76,14 @@ Route::post('/aereo/holds/{id}/accion', [HoldController::class, 'accion'])->wher
 Route::post('/aereo/holds/{id}/foto', [HoldController::class, 'subirFoto'])->whereNumber('id')->middleware('permiso:aereo.holds.modificar')->name('aereo.holds.foto');
 Route::post('/aereo/holds/{id}/instruccion', [HoldController::class, 'instruir'])->whereNumber('id')->middleware('permiso:aereo.holds.cambiar_estado')->name('aereo.holds.instruccion');
 Route::post('/aereo/holds/{id}/liberar', [HoldController::class, 'liberar'])->whereNumber('id')->middleware('permiso:aereo.holds.cambiar_estado')->name('aereo.holds.liberar');
+
+// Ordenes de retiro (PU): alta, edicion en borrador, lineas (agregar / anular con motivo) y acciones de estado. Sin borrado.
+Route::get('/aereo/retiros', [RetiroController::class, 'index'])->middleware('permiso:aereo.retiros.ver')->name('aereo.retiros.index');
+Route::get('/aereo/retiros/nuevo', [RetiroController::class, 'create'])->middleware('permiso:aereo.retiros.crear')->name('aereo.retiros.create');
+Route::post('/aereo/retiros', [RetiroController::class, 'store'])->middleware('permiso:aereo.retiros.crear')->name('aereo.retiros.store');
+Route::get('/aereo/retiros/{id}', [RetiroController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.retiros.ver')->name('aereo.retiros.show');
+Route::get('/aereo/retiros/{id}/editar', [RetiroController::class, 'edit'])->whereNumber('id')->middleware('permiso:aereo.retiros.modificar')->name('aereo.retiros.edit');
+Route::put('/aereo/retiros/{id}', [RetiroController::class, 'update'])->whereNumber('id')->middleware('permiso:aereo.retiros.modificar')->name('aereo.retiros.update');
+Route::post('/aereo/retiros/{id}/accion', [RetiroController::class, 'accion'])->whereNumber('id')->name('aereo.retiros.accion');
+Route::post('/aereo/retiros/{id}/lineas', [RetiroController::class, 'agregarLinea'])->whereNumber('id')->middleware('permiso:aereo.retiros.modificar')->name('aereo.retiros.lineas.agregar');
+Route::post('/aereo/retiros/{id}/lineas/{lineaId}/anular', [RetiroController::class, 'anularLinea'])->whereNumber(['id', 'lineaId'])->middleware('permiso:aereo.retiros.cambiar_estado')->name('aereo.retiros.lineas.anular');

@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * HOLD: carga retenida por la autoridad (CBP) en una guia.
  * Estados: informado -> foto_tomada -> (pendiente_instruccion) -> completado. Completado se puede reabrir con motivo.
- * Nota: los nombres y el orden se infirieron de los estados de la referencia (informed, photo_taken, pending_instruction,
- * completed); la secuencia exacta esta por confirmar con el usuario.
+ * Secuencia CONFIRMADA por el usuario (2026-12-16); parte de los estados de la referencia (informed, photo_taken, pending_instruction,
+ * completed).
  */
 class Hold extends Model
 {

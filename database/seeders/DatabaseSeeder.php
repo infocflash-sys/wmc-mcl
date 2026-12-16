@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             MaestrosSeeder::class,
             AereoSeeder::class,
             HoldsSeeder::class,
+            RetirosSeeder::class,
             CorreccionesSeeder::class,
             ClientesExternosSeeder::class,
         ]);

@@ -6,6 +6,7 @@ use App\Modulos\Aereo\Modelos\Booking;
 use App\Modulos\Aereo\Modelos\Guia;
 use App\Modulos\Aereo\Modelos\Hold;
 use App\Modulos\Aereo\Modelos\Recepcion;
+use App\Modulos\Aereo\Modelos\Retiro;
 use App\Modulos\Aereo\Modelos\Vuelo;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
 use Illuminate\Database\Eloquent\Model;
@@ -47,6 +48,11 @@ class Acciones
                 'pedir_instruccion' => ['Pedir instrucción al cliente', 'secundario', false, fn (Hold $h) => $h->estaEn('informado') || $h->estaEn('foto_tomada'), fn (Hold $h, $m) => $h->pedirInstruccion()],
                 'reabrir' => ['Reabrir hold', 'secundario', true, fn (Hold $h) => $h->estaEn('completado'), fn (Hold $h, $m) => $h->cambiarEstado('foto_tomada', $m)],
             ],
+            'retiro' => [
+                'completar' => ['Completar orden', 'primario', false, fn (Retiro $r) => $r->estaEn('borrador'), fn (Retiro $r, $m) => $r->completar()],
+                'reabrir' => ['Reabrir orden', 'secundario', true, fn (Retiro $r) => $r->estaEn('completo'), fn (Retiro $r, $m) => $r->cambiarEstado('borrador', $m)],
+                'cancelar' => ['Cancelar orden', 'peligro', true, fn (Retiro $r) => $r->estaEn('borrador') || $r->estaEn('completo'), fn (Retiro $r, $m) => $r->cancelar($m)],
+            ],
             'recepcion' => [
                 'completar' => ['Completar recepción', 'primario', false, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->completar()],
                 'forzar' => ['Cierre forzado', 'secundario', true, fn (Recepcion $r) => $r->estaEn('en_fisica'), fn (Recepcion $r, $m) => $r->forzarCierre($m)],
@@ -82,7 +88,7 @@ class Acciones
     /** Permiso necesario para cualquier accion de cambio de estado de la entidad. */
     public static function permiso(string $entidad): string
     {
-        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds'][$entidad];
+        $recurso = ['vuelo' => 'vuelos', 'booking' => 'bookings', 'guia' => 'guias', 'recepcion' => 'recepciones', 'bulto' => 'bultos', 'hold' => 'holds', 'retiro' => 'retiros'][$entidad];
 
         return "aereo.$recurso.cambiar_estado";
     }

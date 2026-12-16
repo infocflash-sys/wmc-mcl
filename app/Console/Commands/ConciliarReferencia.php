@@ -7,6 +7,7 @@ use App\Console\Conciliacion\ConciliaBultos;
 use App\Console\Conciliacion\ConciliaHolds;
 use App\Console\Conciliacion\ConciliaMaestros;
 use App\Console\Conciliacion\ConciliaRecepciones;
+use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaVuelos;
 use App\Console\Conciliacion\Contexto;
 use Illuminate\Console\Command;
@@ -45,6 +46,7 @@ class ConciliarReferencia extends Command
                 'bookings y guias' => fn () => (new ConciliaBookings($ctx, $vuelos))->ejecutar(),
                 'recepciones' => fn () => (new ConciliaRecepciones($ctx))->ejecutar(),
                 'bultos' => fn () => (new ConciliaBultos($ctx))->ejecutar(), 'holds' => fn () => (new ConciliaHolds($ctx))->ejecutar(),
+                'retiros' => fn () => (new ConciliaRetiros($ctx))->ejecutar(),
             ] as $etapa => $accion) {
                 $inicio = microtime(true);
                 $accion();

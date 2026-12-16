@@ -20,6 +20,7 @@
         'usuarios' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
         'roles' => '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
         'estados' => '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.2l5 7.6M18 8.2l-5 7.6"/>',
+        'camion' => '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
         'candado' => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
         'auditoria' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'alerta' => '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
