@@ -11,6 +11,7 @@ use App\Modulos\Aereo\Http\Controllers\ScreeningController;
 use App\Modulos\Aereo\Http\Controllers\TarifarioController;
 use App\Modulos\Aereo\Http\Controllers\SplitController;
 use App\Modulos\Aereo\Http\Controllers\UldController;
+use App\Modulos\Aereo\Http\Controllers\UldDevolucionController;
 use App\Modulos\Aereo\Http\Controllers\K9Controller;
 use App\Modulos\Aereo\Http\Controllers\OrdenEntregaController;
 use Illuminate\Support\Facades\Route;
@@ -81,3 +82,9 @@ Route::post('/aereo/k9/bloques', [K9Controller::class, 'agregarBloque'])->middle
 Route::post('/aereo/k9/bloques/{id}/quitar', [K9Controller::class, 'quitarBloque'])->whereNumber('id')->middleware('permiso:aereo.k9.modificar')->name('aereo.k9.quitar');
 Route::get('/aereo/k9/facturas', [K9Controller::class, 'facturas'])->middleware('permiso:aereo.k9.ver')->name('aereo.k9.facturas');
 Route::get('/aereo/k9/facturas/{id}', [K9Controller::class, 'factura'])->whereNumber('id')->middleware('permiso:aereo.k9.ver')->name('aereo.k9.factura');
+
+// Devoluciones de ULD a la aerolinea: lista, alta, ficha y anulacion con motivo (sin borrado).
+Route::get('/aereo/uld-devoluciones', [UldDevolucionController::class, 'index'])->middleware('permiso:aereo.uld_devoluciones.ver')->name('aereo.uld_devoluciones.index');
+Route::post('/aereo/uld-devoluciones', [UldDevolucionController::class, 'store'])->middleware('permiso:aereo.uld_devoluciones.modificar')->name('aereo.uld_devoluciones.store');
+Route::get('/aereo/uld-devoluciones/{id}', [UldDevolucionController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.uld_devoluciones.ver')->name('aereo.uld_devoluciones.show');
+Route::post('/aereo/uld-devoluciones/{id}/anular', [UldDevolucionController::class, 'anular'])->whereNumber('id')->middleware('permiso:aereo.uld_devoluciones.modificar')->name('aereo.uld_devoluciones.anular');

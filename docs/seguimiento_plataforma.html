@@ -175,6 +175,11 @@
       <td><ul><li>Franja con fin &gt; inicio y sin solape en el día; adhoc exige motivo; quitar = inactiva con motivo.</li><li><b>Falta:</b> mails al proveedor, lectura con IA y reclamos de las facturas (quedan en la referencia hasta definirlos).</li></ul></td>
       <td><span class="chip par">Plan y facturas hechos; reclamos pendientes</span></td></tr>
       <td><ul><li>Usuarios completos, ABM de roles y permisos, ABM de estados y transiciones, parámetros y numeraciones atómicas.</li></ul></td>
+    <tr><td class="mod">Devolución de ULD a la aerolínea</td>
+      <td><ul><li>Dos colecciones paralelas (comprobante firmado con OCR y documento impreso), con fechas mal leídas por el OCR.</li></ul></td>
+      <td><ul><li>185 devoluciones y 1.797 ULD conciliadas en una sola entidad. Pantallas: lista, alta con lista de ULD, ficha, anulación con motivo.</li></ul></td>
+      <td><ul><li>Una sola entidad, ULD sin repetir y enlazadas a las ULD armadas; fechas absurdas del OCR (ej. 1855) se descartan y se usa la fecha de subida. El archivo del comprobante sigue en Storage (solo se guarda su nombre).</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
       <td><ul><li>Corrección controlada con puntos de no retorno editables y forzado de estado, siempre con motivo.</li><li>Ficha de auditoría por registro con reversión segura. Autonomía sin desarrollador.</li></ul></td>
       <td><span class="chip ok">Hecho</span></td></tr>
 
