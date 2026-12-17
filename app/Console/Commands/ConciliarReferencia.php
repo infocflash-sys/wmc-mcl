@@ -25,6 +25,8 @@ use App\Console\Conciliacion\ConciliaCargosHistoricos;
 use App\Console\Conciliacion\ConciliaUldDevoluciones;
 use App\Console\Conciliacion\ConciliaK9;
 use App\Console\Conciliacion\ConciliaOrdenesEntrega;
+use App\Console\Conciliacion\ConciliaAviancaLiquidaciones;
+use App\Console\Conciliacion\ConciliaAviancaOperacion;
 use App\Console\Conciliacion\ConciliaVuelos;
 use App\Console\Conciliacion\Contexto;
 use Illuminate\Console\Command;
@@ -81,6 +83,8 @@ class ConciliarReferencia extends Command
                 'devoluciones de uld' => fn () => (new ConciliaUldDevoluciones($ctx))->ejecutar(),
                 'k9' => fn () => (new ConciliaK9($ctx))->ejecutar(),
                 'ordenes de entrega' => fn () => (new ConciliaOrdenesEntrega($ctx))->ejecutar(),
+                'avianca operacion' => fn () => (new ConciliaAviancaOperacion($ctx))->ejecutar(),
+                'avianca liquidaciones' => fn () => (new ConciliaAviancaLiquidaciones($ctx))->ejecutar(),
             ] as $etapa => $accion) {
                 $inicio = microtime(true);
                 $accion();

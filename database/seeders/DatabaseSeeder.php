@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             MantenimientoSeeder::class,
             ClientesExternosSeeder::class,
             PortalClientesSeeder::class,
+            AviancaSeeder::class,
         ]);
     }
 }
