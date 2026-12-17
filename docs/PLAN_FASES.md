@@ -170,3 +170,6 @@ Reglas por tipo de carga (`aereo_guias.tipo_carga`), líneas compuestas por `agr
 
 ## Mantenimiento ampliado (2026-12-17) — HECHO
 Correcciones controladas de vuelo, recepción, retiro, pedido de retiro y hold (`app/Modulos/Aereo/Correcciones/Definicion*`), con puntos de no retorno por estado (supuestos editables), permisos `*.corregir`/`*.forzar_estado` y re-subida de documentos como versión nueva (`ServicioCorrecciones::reemplazarDocumento`, libro `documento:<tipo>`). Fuera por ahora: screening (sus campos son contadores derivados del circuito) y manifiesto (se regenera, no se edita).
+
+## Portal de clientes (2026-12-17) — HECHO (sin API ni Excel)
+Módulo `app/Modulos/Portal`: «Mi carga» (`routes/portal.php`): crear booking propio (el cliente lo fija el sistema; vuelos disponibles sin el filtro por cliente), guía individual y carga masiva pegada (`ServicioCargaCliente`, todo o nada, hasta 500 líneas, coma decimal y tabulación). Permisos externos `portal.bookings.crear`, `portal.guias.crear`, `portal.guias.masivo` (`PortalClientesSeeder`). Producción: 411 de 1.148 bookings los crearon clientes; no se pudo demostrar qué edita el cliente después, por eso solo crea (no edita). Pruebas: `PortalClientesTest`. Pendiente: documentos subidos por el cliente (ccsp, 7512…) y la API v1 de consulta (a pedido, más adelante).

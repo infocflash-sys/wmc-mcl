@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
             CorreccionesSeeder::class,
             MantenimientoSeeder::class,
             ClientesExternosSeeder::class,
+            PortalClientesSeeder::class,
         ]);
     }
 }
