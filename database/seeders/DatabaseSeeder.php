@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             AlmacenSeeder::class,
             AlmacenDocumentosSeeder::class,
             AlmacenAlertasSeeder::class,
+            AlmacenServiciosSeeder::class,
             ReglasCargosSeeder::class,
             UldDevolucionesSeeder::class,
             K9Seeder::class,
