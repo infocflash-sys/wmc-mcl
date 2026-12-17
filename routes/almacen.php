@@ -5,6 +5,9 @@
  */
 
 use App\Modulos\Almacen\Http\Controllers\AlertaController;
+use App\Modulos\Almacen\Http\Controllers\CargoAlmacenController;
+use App\Modulos\Almacen\Http\Controllers\LiquidacionAlmacenController;
+use App\Modulos\Almacen\Http\Controllers\TarifarioController;
 use App\Modulos\Almacen\Http\Controllers\DespachoController;
 use App\Modulos\Almacen\Http\Controllers\DocumentoController;
 use App\Modulos\Almacen\Http\Controllers\ReciboController;
@@ -49,3 +52,17 @@ Route::post('/almacen/servicios/{id}/items/{itemId}', [ServicioController::class
 Route::post('/almacen/servicios/{id}/inspecciones', [ServicioController::class, 'inspeccion'])->whereNumber('id')->middleware('permiso:almacen.servicios.operar')->name('almacen.servicios.inspeccion');
 Route::post('/almacen/servicios/{id}/entregas', [ServicioController::class, 'entrega'])->whereNumber('id')->middleware('permiso:almacen.servicios.operar')->name('almacen.servicios.entrega');
 Route::post('/almacen/servicios/{id}/entregas/{entregaId}/entregada', [ServicioController::class, 'entregada'])->whereNumber(['id', 'entregaId'])->middleware('permiso:almacen.servicios.operar')->name('almacen.servicios.entregada');
+
+// Tarifario, cargos y liquidaciones de almacen y de servicios de bodega (sin borrado: se anula con motivo).
+Route::get('/almacen/tarifas', [TarifarioController::class, 'index'])->middleware('permiso:almacen.tarifas.ver')->name('almacen.tarifas.index');
+Route::post('/almacen/tarifas/{circuito}/excepcion', [TarifarioController::class, 'excepcion'])->whereIn('circuito', ['almacen', 'bodega'])->middleware('permiso:almacen.tarifas.gestionar')->name('almacen.tarifas.excepcion');
+Route::post('/almacen/tarifas/{circuito}/{id}', [TarifarioController::class, 'precio'])->whereIn('circuito', ['almacen', 'bodega'])->whereNumber('id')->middleware('permiso:almacen.tarifas.gestionar')->name('almacen.tarifas.precio');
+Route::get('/almacen/cargos', [CargoAlmacenController::class, 'index'])->middleware('permiso:almacen.cargos.ver')->name('almacen.cargos.index');
+Route::post('/almacen/cargos/generar/{tipo}/{id}', [CargoAlmacenController::class, 'generar'])->whereIn('tipo', ['recibo', 'despacho'])->whereNumber('id')->middleware('permiso:almacen.cargos.crear')->name('almacen.cargos.generar');
+Route::post('/almacen/cargos', [CargoAlmacenController::class, 'agregar'])->middleware('permiso:almacen.cargos.crear')->name('almacen.cargos.agregar');
+Route::post('/almacen/cargos/{circuito}/{id}/anular', [CargoAlmacenController::class, 'anular'])->whereIn('circuito', ['almacen', 'bodega'])->whereNumber('id')->middleware('permiso:almacen.cargos.anular')->name('almacen.cargos.anular');
+Route::get('/almacen/liquidaciones', [LiquidacionAlmacenController::class, 'index'])->middleware('permiso:almacen.liquidaciones.ver')->name('almacen.liquidaciones.index');
+Route::post('/almacen/liquidaciones', [LiquidacionAlmacenController::class, 'generar'])->middleware('permiso:almacen.liquidaciones.generar')->name('almacen.liquidaciones.generar');
+Route::get('/almacen/liquidaciones/{circuito}/{id}', [LiquidacionAlmacenController::class, 'show'])->whereIn('circuito', ['almacen', 'bodega'])->whereNumber('id')->middleware('permiso:almacen.liquidaciones.ver')->name('almacen.liquidaciones.show');
+Route::post('/almacen/liquidaciones/{circuito}/{id}/{accion}', [LiquidacionAlmacenController::class, 'estado'])->whereIn('circuito', ['almacen', 'bodega'])->whereNumber('id')->whereIn('accion', ['emitir', 'cobrar', 'anular'])
+    ->middleware('permiso:almacen.liquidaciones.aprobar')->name('almacen.liquidaciones.estado');

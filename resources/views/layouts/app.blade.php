@@ -16,7 +16,7 @@
 @php
     /* Menu: cada entrada aparece solo si el usuario tiene el permiso de verla. [ruta base, etiqueta, permiso, icono] */
     $grupos = [
-        'Almacén' => [['almacen.recibos', 'Recibos de almacén', 'almacen.recibos.ver', 'recepcion'], ['almacen.despachos', 'Despachos en contenedor', 'almacen.despachos.ver', 'camion'], ['almacen.documentos', 'Checklist documental', 'almacen.documentos.ver', 'documento'], ['almacen.alertas', 'Alertas de almacenaje', 'almacen.alertas.ver', 'candado'], ['almacen.servicios', 'Servicios de bodega', 'almacen.servicios.ver', 'camion']],
+        'Almacén' => [['almacen.recibos', 'Recibos de almacén', 'almacen.recibos.ver', 'recepcion'], ['almacen.despachos', 'Despachos en contenedor', 'almacen.despachos.ver', 'camion'], ['almacen.documentos', 'Checklist documental', 'almacen.documentos.ver', 'documento'], ['almacen.alertas', 'Alertas de almacenaje', 'almacen.alertas.ver', 'candado'], ['almacen.servicios', 'Servicios de bodega', 'almacen.servicios.ver', 'camion'], ['almacen.tarifas', 'Tarifario de almacén', 'almacen.tarifas.ver', 'documento'], ['almacen.cargos', 'Cargos de almacén', 'almacen.cargos.ver', 'documento'], ['almacen.liquidaciones', 'Liquidaciones de almacén', 'almacen.liquidaciones.ver', 'documento']],
         'Avianca / Tampa' => [['avianca.vuelos', 'Vuelos de handling', 'avianca.operacion.ver', 'avion'], ['avianca.liquidaciones', 'Liquidaciones', 'avianca.liquidaciones.ver', 'booking'], ['avianca.tarifas', 'Tarifas de handling', 'avianca.tarifas.ver', 'booking']],
         'KPI y costos' => [['kpi', 'Tableros KPI', 'kpi.tableros.ver', 'auditoria']],
         'Mi carga' => [['portal', 'Mi carga', 'portal.bookings.crear', 'booking']],

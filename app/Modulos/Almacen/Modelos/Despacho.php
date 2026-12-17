@@ -99,4 +99,10 @@ class Despacho extends Model
             }
         });
     }
+
+    /** Cargos de almacen generados por este elemento (con cualquier estado). */
+    public function cargos(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AlmCargo::class, str_contains(static::class, 'Recibo') ? 'recibo_id' : 'despacho_id')->withoutGlobalScopes();
+    }
 }
