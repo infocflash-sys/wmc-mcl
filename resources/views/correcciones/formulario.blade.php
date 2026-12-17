@@ -3,10 +3,10 @@
 @section('titulo', 'Corregir ' . $def['etiqueta'])
 
 @section('contenido')
-    <div class="migas"><a href="{{ route($def['ruta_ficha'], $registro->id) }}">{{ $def['etiqueta'] }} #{{ $registro->id }}</a> / Corrección controlada</div>
+    <div class="migas"><a href="{{ route($def['ruta_ficha'], isset($def['ficha_id']) ? $def['ficha_id']($registro) : $registro->id) }}">{{ $def['etiqueta'] }} #{{ $registro->id }}</a> / Corrección controlada</div>
     <div class="cabecera">
         <div><h1>Corrección controlada</h1><div class="sub">{{ $resumen }} · estado actual: <span class="etiqueta {{ $registro->estado->codigo }}">{{ $registro->estado->nombre }}</span></div></div>
-        <a class="btn secundario" href="{{ route($def['ruta_ficha'], $registro->id) }}">Volver a la ficha</a>
+        <a class="btn secundario" href="{{ route($def['ruta_ficha'], isset($def['ficha_id']) ? $def['ficha_id']($registro) : $registro->id) }}">Volver a la ficha</a>
     </div>
 
     <div class="aviso atencion">Herramienta de contingencia: cada cambio exige motivo, valida las reglas del negocio y queda en un libro inmutable con el valor anterior. Pasado un <strong>punto de no retorno</strong> ya no se corrige.</div>

@@ -10,7 +10,7 @@
 @section('contenido')
     <div class="migas"><a href="{{ route('auditoria.index') }}">Auditoría</a> / {{ $tabla }} #{{ $id }}</div>
     <div class="cabecera"><div><h1>Historial de {{ $tabla }} #{{ $id }}</h1><div class="sub">{{ $eventos->count() }} movimiento(s) en la bitácora{{ $entidad ? ' · ' . $correcciones->count() . ' corrección(es)' : '' }}. Nada se borra ni se edita.</div></div>
-        @if($def)<a class="btn secundario" href="{{ route($def['ruta_ficha'], $id) }}">Ir a la ficha</a>@endif</div>
+        @if($def)<a class="btn secundario" href="{{ route($def['ruta_ficha'], isset($def['ficha_id']) ? $def['ficha_id']($def['modelo']::withoutGlobalScopes()->findOrFail($id)) : $id) }}">Ir a la ficha</a>@endif</div>
     @error('reversion')<div class="aviso error">{{ $message }}</div>@enderror
 
     @if($entidad)

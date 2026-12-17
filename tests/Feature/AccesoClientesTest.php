@@ -107,7 +107,7 @@ class AccesoClientesTest extends TestCase
         $this->assertThrows(fn () => $rol->otorgarPermiso(Permiso::where('codigo', 'administracion.usuarios.ver')->firstOrFail()), OperacionNoPermitida::class);
 
         $permisos = $rol->permisos()->wherePivot('estado_id', Estado::idDe('asignacion', 'activo'))->pluck('permisos.codigo')->all();
-        $this->assertEqualsCanonicalizing(['aereo.vuelos.ver', 'aereo.bookings.ver', 'aereo.guias.ver', 'aereo.recepciones.ver', 'aereo.holds.ver', 'maestros.clientes.ver', 'portal.bookings.crear', 'portal.guias.crear', 'portal.guias.masivo'], $permisos);
+        $this->assertEqualsCanonicalizing(['aereo.vuelos.ver', 'aereo.bookings.ver', 'aereo.guias.ver', 'aereo.recepciones.ver', 'aereo.holds.ver', 'maestros.clientes.ver', 'portal.bookings.crear', 'portal.guias.crear', 'portal.guias.masivo', 'portal.documentos.subir'], $permisos);
     }
 
     public function test_el_ambito_del_rol_debe_coincidir_con_el_del_usuario(): void

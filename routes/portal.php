@@ -13,3 +13,4 @@ Route::post('/portal/bookings', [PortalCargaController::class, 'crearBooking'])-
 Route::get('/portal/bookings/{id}', [PortalCargaController::class, 'booking'])->whereNumber('id')->middleware('permiso:portal.bookings.crear')->name('portal.booking');
 Route::post('/portal/bookings/{id}/guias', [PortalCargaController::class, 'guia'])->whereNumber('id')->middleware('permiso:portal.guias.crear')->name('portal.guias.store');
 Route::post('/portal/bookings/{id}/guias-masivo', [PortalCargaController::class, 'masivo'])->whereNumber('id')->middleware('permiso:portal.guias.masivo')->name('portal.guias.masivo');
+Route::post('/portal/guias/{id}/documentos', [PortalCargaController::class, 'documento'])->whereNumber('id')->middleware('permiso:portal.documentos.subir')->name('portal.guias.documento');

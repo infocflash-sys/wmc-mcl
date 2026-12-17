@@ -88,4 +88,23 @@ class MantenimientoTest extends TestCase
         $this->assertSame(2, $p->documentos()->count());
         $this->actingAs($this->crearUsuario('operador'))->post($url, $envio('d.pdf'))->assertForbidden();
     }
+
+    /** Screening y manifiesto: se corrigen con reglas y se bloquean con el booking despachado / el manifiesto reemplazado. */
+    public function test_screening_y_manifiesto_se_corrigen_y_se_bloquean(): void
+    {
+        $u = $this->crearUsuario('mantenimiento');
+        $g = $this->guia();
+        $b = $g->booking;
+        $s = \App\Modulos\Aereo\Modelos\Screening::create(['booking_id' => $b->id, 'piezas_total' => 10, 'piezas_verificadas' => 4, 'estado_id' => Estado::idDe('screening', 'pendiente')]);
+        $m = \App\Modulos\Aereo\Modelos\Manifiesto::create(['guia_id' => $g->id, 'version' => 1, 'total_bolsas' => 2, 'total_paquetes' => 20, 'total_kg' => 30, 'estado_id' => Estado::idDe('manifiesto', 'vigente')]);
+        $motivo = 'Conteo mal informado por el operario';
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['screening', $s->id]), ['piezas_verificadas' => 6, 'motivo' => $motivo])->assertSessionHasNoErrors();
+        $this->assertSame(6, (int) $s->fresh()->piezas_verificadas);
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['screening', $s->id]), ['piezas_verificadas' => 11, 'motivo' => $motivo])->assertSessionHasErrors('piezas_verificadas');
+        $this->actingAs($u)->get(route('correcciones.show', ['screening', $s->id]))->assertOk()->assertSee(route('aereo.screenings.show', $b->id));
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['manifiesto', $m->id]), ['total_paquetes' => 25, 'motivo' => $motivo])->assertSessionHasNoErrors();
+        $this->assertSame(25, (int) $m->fresh()->total_paquetes);
+        $m->cambiarEstado('reemplazado');
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['manifiesto', $m->id]), ['total_paquetes' => 30, 'motivo' => $motivo])->assertSessionHasErrors('correccion');
+    }
 }

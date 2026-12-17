@@ -164,7 +164,7 @@ class ConciliaAlmacenServicios
             if (isset($ya[$r->id_origen])) {
                 continue;
             }
-            $oid = $ordenes[$r->so_id_origen ?? ''] ?? null;
+            $oid = $ordenes[$r->so_id_origen ?? ''] ?? DB::table('alm_servicio_ordenes')->where('numero', $r->so_numero)->value('id');
             if (! $oid) {
                 $this->ctx->pendiente('alm_servicio_inspeccion', $r->id_origen, 'inspeccion_sin_orden', 'Inspeccion sin orden conciliada.');
                 continue;
@@ -212,7 +212,7 @@ class ConciliaAlmacenServicios
             if (isset($ya[$r->id_origen])) {
                 continue;
             }
-            $oid = $ordenes[$r->so_id_origen ?? ''] ?? null;
+            $oid = $ordenes[$r->so_id_origen ?? ''] ?? DB::table('alm_servicio_ordenes')->where('numero', $r->so_numero)->value('id');
             $numero = trim((string) $r->do_numero);
             if (! $oid || $numero === '' || isset($numeros[$numero]) || ! trim((string) $r->cliente_nombre)) {
                 $this->ctx->pendiente('alm_servicio_entrega', $r->id_origen, 'entrega_sin_orden_numero_o_repetida', "Entrega {$numero} sin orden, sin numero o repetida.");

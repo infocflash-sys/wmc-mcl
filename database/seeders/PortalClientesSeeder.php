@@ -20,6 +20,7 @@ class PortalClientesSeeder extends Seeder
             'portal.bookings.crear' => 'Crear bookings propios y entrar a «Mi carga» (cliente externo)',
             'portal.guias.crear' => 'Cargar guías individuales en sus bookings (cliente externo)',
             'portal.guias.masivo' => 'Cargar guías en lote pegando las líneas en pantalla (cliente externo)',
+            'portal.documentos.subir' => 'Subir documentos de sus guías (certificado de screening, 7512, HAWB...) (cliente externo)',
         ];
         RegistradorPermisos::registrar('portal', 'Portal de clientes', 'activo', $permisos);
         DB::table('permisos')->whereIn('codigo', array_keys($permisos))->update(['externo' => true]);

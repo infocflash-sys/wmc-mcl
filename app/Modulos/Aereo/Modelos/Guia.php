@@ -17,7 +17,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Guia extends Model
 {
-    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente;
+    use Auditable, SinBorrado, \App\Nucleo\Concerns\LimitadoPorCliente, \App\Nucleo\Documentos\TieneDocumentos;
+
+    /** Tipos de documento de la guia (los de la referencia: certificado de screening, 7512, HAWB, DO TSA, AWB de importacion, manifiesto, distribucion). */
+    public const TIPOS_DOCUMENTO = ['ccsp' => 'Certificado de screening (CCSP)', '7512' => 'Documento 7512', 'hawb' => 'HAWB', 'do_tsa' => 'DO TSA', 'import_awb' => 'AWB de importación', 'manifesto' => 'Manifiesto', 'distribucion' => 'Distribución'];
 
     protected $table = 'aereo_guias';
     protected string $entidadEstados = 'guia';

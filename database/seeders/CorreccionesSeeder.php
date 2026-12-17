@@ -61,6 +61,10 @@ class CorreccionesSeeder extends Seeder
             'aereo.pedidos_retiro.forzar_estado' => 'Forzar el estado de un pedido de retiro fuera del circuito',
             'aereo.holds.corregir' => 'Corregir datos de un hold (contingencia)',
             'aereo.holds.forzar_estado' => 'Forzar el estado de un hold fuera del circuito',
+            'aereo.screenings.corregir' => 'Corregir datos de un screening (contingencia)',
+            'aereo.screenings.forzar_estado' => 'Forzar el estado de un screening fuera del circuito',
+            'aereo.manifiestos.corregir' => 'Corregir datos de un manifiesto (contingencia)',
+            'aereo.manifiestos.forzar_estado' => 'Forzar el estado de un manifiesto fuera del circuito',
         ]);
     }
 }

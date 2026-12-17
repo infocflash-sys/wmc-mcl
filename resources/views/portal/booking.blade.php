@@ -39,11 +39,13 @@
 
     <div class="tarjeta">
         <h2>Guías del booking ({{ $guias->count() }})</h2>
-        <table class="tabla"><thead><tr><th>AWB</th><th>Piezas</th><th>Bruto kg</th><th>Cobrable kg</th><th>Estado</th></tr></thead><tbody>
+        <table class="tabla"><thead><tr><th>AWB</th><th>Piezas</th><th>Bruto kg</th><th>Cobrable kg</th><th>Estado</th><th>Documentos</th></tr></thead><tbody>
         @forelse($guias as $g)
-            <tr><td class="mono">{{ substr($g->awb_normalizado, 0, 3) }}-{{ substr($g->awb_normalizado, 3) }}</td><td>{{ $g->piezas_declaradas }}</td><td>{{ (float) $g->peso_bruto_kg }}</td><td>{{ (float) $g->peso_cobrable_kg }}</td><td>{{ $g->estado->nombre }}</td></tr>
+            <tr><td class="mono">{{ substr($g->awb_normalizado, 0, 3) }}-{{ substr($g->awb_normalizado, 3) }}</td><td>{{ $g->piezas_declaradas }}</td><td>{{ (float) $g->peso_bruto_kg }}</td><td>{{ (float) $g->peso_cobrable_kg }}</td><td>{{ $g->estado->nombre }}</td>
+                <td>@foreach($g->documentos->filter(fn ($x) => $x->estaEn('vigente')) as $d)<div><a href="{{ route('documentos.descargar', $d->id) }}">{{ \App\Modulos\Aereo\Modelos\Guia::TIPOS_DOCUMENTO[$d->tipo] ?? $d->tipo }} v{{ $d->version }}</a></div>@endforeach
+                    @if($booking->admiteGuias())<form method="POST" enctype="multipart/form-data" action="{{ route('portal.guias.documento', $g->id) }}">@csrf<select name="tipo">@foreach(\App\Modulos\Aereo\Modelos\Guia::TIPOS_DOCUMENTO as $k => $v)<option value="{{ $k }}">{{ $v }}</option>@endforeach</select> <input type="file" name="archivo" required> <button class="btn secundario" type="submit">Subir</button></form>@endif</td></tr>
         @empty
-            <tr><td colspan="5" class="ayuda">Todavía no cargó guías.</td></tr>
+            <tr><td colspan="6" class="ayuda">Todavía no cargó guías.</td></tr>
         @endforelse
         </tbody></table>
     </div>

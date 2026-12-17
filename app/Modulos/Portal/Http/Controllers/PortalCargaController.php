@@ -49,7 +49,7 @@ class PortalCargaController extends Controller
     {
         $booking = Booking::with(['vuelo.aerolinea', 'vuelo.origen', 'vuelo.destino', 'tipo', 'estado'])->findOrFail($id);
 
-        return view('portal.booking', ['booking' => $booking, 'guias' => $booking->guias()->with('estado')->orderBy('id')->get()]);
+        return view('portal.booking', ['booking' => $booking, 'guias' => $booking->guias()->with(['estado', 'documentos.estado'])->orderBy('id')->get()]);
     }
 
     /** Carga una guia individual en un booking propio. */
@@ -67,6 +67,17 @@ class PortalCargaController extends Controller
         }
 
         return back()->with('ok', 'Guía cargada.');
+    }
+
+    /** Sube un documento de una guia propia (nueva version si ya habia uno del mismo tipo; la anterior queda reemplazada). */
+    public function documento(Request $peticion, int $id): RedirectResponse
+    {
+        $guia = \App\Modulos\Aereo\Modelos\Guia::with('booking')->findOrFail($id);
+        $d = $peticion->validate(['tipo' => ['required', 'in:' . implode(',', array_keys(\App\Modulos\Aereo\Modelos\Guia::TIPOS_DOCUMENTO))], 'archivo' => ['required', 'file', 'max:15360']]);
+        abort_unless($guia->booking->admiteGuias(), 403, 'El booking ya no admite documentos.');
+        \App\Nucleo\Documentos\ServicioDocumentos::subir($guia, $d['tipo'], $d['archivo']);
+
+        return back()->with('ok', 'Documento cargado.');
     }
 
     /** Carga masiva pegada: todo o nada, con el detalle de las lineas que fallaron. */

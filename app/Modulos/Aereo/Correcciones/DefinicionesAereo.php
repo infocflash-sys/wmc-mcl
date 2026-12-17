@@ -23,6 +23,8 @@ class DefinicionesAereo
             'retiro' => DefinicionRetiro::definicion(),
             'pedido_retiro' => DefinicionPedidoRetiro::definicion(),
             'hold' => DefinicionHold::definicion(),
+            'screening' => DefinicionScreening::definicion(),
+            'manifiesto' => DefinicionManifiesto::definicion(),
         ];
     }
 }

@@ -28,6 +28,7 @@ class MantenimientoSeeder extends Seeder
             'aereo.vuelos.ver', 'aereo.vuelos.corregir', 'aereo.vuelos.forzar_estado', 'aereo.recepciones.ver', 'aereo.recepciones.corregir', 'aereo.recepciones.forzar_estado',
             'aereo.retiros.ver', 'aereo.retiros.corregir', 'aereo.retiros.forzar_estado', 'aereo.pedidos_retiro.ver', 'aereo.pedidos_retiro.corregir', 'aereo.pedidos_retiro.forzar_estado',
             'aereo.holds.ver', 'aereo.holds.corregir', 'aereo.holds.forzar_estado',
+            'aereo.screenings.ver', 'aereo.screenings.corregir', 'aereo.screenings.forzar_estado', 'aereo.manifiestos.ver', 'aereo.manifiestos.corregir', 'aereo.manifiestos.forzar_estado',
             'administracion.puntos_no_retorno.ver', 'administracion.auditoria.ver',
         ]);
 
@@ -36,7 +37,9 @@ class MantenimientoSeeder extends Seeder
             ['recepcion', 'recepcion', 'completa', 'La recepción está completa: no admite correcciones.'], ['recepcion', 'recepcion', 'forzada', 'La recepción fue cerrada a la fuerza: no admite correcciones.'], ['recepcion', 'recepcion', 'cancelada', 'La recepción está cancelada: no admite correcciones.'],
             ['retiro', 'retiro', 'cancelado', 'El retiro está cancelado: no admite correcciones.'],
             ['pedido_retiro', 'pedido_retiro', 'procesado', 'El pedido ya generó su retiro: corrija el retiro.'], ['pedido_retiro', 'pedido_retiro', 'cancelado', 'El pedido está cancelado: no admite correcciones.'],
-            ['hold', 'hold', 'completado', 'El hold está completado: reábralo antes de corregirlo.']] as [$o, $e, $c, $m]) {
+            ['hold', 'hold', 'completado', 'El hold está completado: reábralo antes de corregirlo.'],
+            ['screening', 'booking', 'despachado', 'El booking ya fue despachado: no admite correcciones del screening.'], ['screening', 'booking', 'cancelado', 'El booking está cancelado: no admite correcciones.'], ['screening', 'vuelo', 'cerrado', 'El vuelo está cerrado: reábralo antes de corregir.'], ['screening', 'vuelo', 'cancelado', 'El vuelo está cancelado: no admite correcciones.'],
+            ['manifiesto', 'manifiesto', 'reemplazado', 'El manifiesto está reemplazado por una versión nueva: corrija la vigente.'], ['manifiesto', 'guia', 'despachada', 'La guía ya fue despachada: no admite correcciones.'], ['manifiesto', 'guia', 'cancelada', 'La guía está cancelada: no admite correcciones.'], ['manifiesto', 'vuelo', 'cerrado', 'El vuelo está cerrado: reábralo antes de corregir.'], ['manifiesto', 'vuelo', 'cancelado', 'El vuelo está cancelado: no admite correcciones.']] as [$o, $e, $c, $m]) {
             $this->regla($o, $e, $c, null, $m);
         }
 

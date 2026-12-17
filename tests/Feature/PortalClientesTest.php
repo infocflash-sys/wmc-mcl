@@ -102,4 +102,24 @@ class PortalClientesTest extends TestCase
         // Un interno sin el permiso del portal no entra a "Mi carga".
         $this->actingAs($this->crearUsuario('operador'))->get(route('portal.index'))->assertForbidden();
     }
+
+    /** Documentos: el cliente sube a su guia, hay version nueva y el de otro cliente no se alcanza. */
+    public function test_el_cliente_sube_documentos_a_su_guia_con_versiones(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        $this->actingAs($this->uA)->post(route('portal.bookings.store'), $this->datosBooking());
+        $b = Booking::withoutGlobalScopes()->latest('id')->first();
+        $this->actingAs($this->uA)->post(route('portal.guias.store', $b->id), ['awb_normalizado' => $this->awb(1234567), 'piezas_declaradas' => 2, 'peso_bruto_kg' => 10, 'peso_cobrable_kg' => 12]);
+        $g = Guia::withoutGlobalScopes()->where('booking_id', $b->id)->first();
+        $url = route('portal.guias.documento', $g->id);
+        $this->actingAs($this->uA)->post($url, ['tipo' => 'ccsp', 'archivo' => \Illuminate\Http\UploadedFile::fake()->create('a.pdf', 10)])->assertSessionHasNoErrors();
+        $this->actingAs($this->uA)->post($url, ['tipo' => 'ccsp', 'archivo' => \Illuminate\Http\UploadedFile::fake()->create('b.pdf', 10)])->assertSessionHasNoErrors();
+        $this->assertSame(2, $g->documentos()->count());
+        $this->assertSame('b.pdf', $g->documentoVigente('ccsp')->nombre_original);
+        $this->actingAs($this->uA)->post($url, ['tipo' => 'otro', 'archivo' => \Illuminate\Http\UploadedFile::fake()->create('c.pdf', 10)])->assertSessionHasErrors('tipo');
+        $this->actingAs($this->uA)->get(route('documentos.descargar', $g->documentoVigente('ccsp')->id))->assertOk();
+        $this->actingAs($this->uA)->get(route('portal.booking', $b->id))->assertOk()->assertSee('CCSP');
+        $ajeno = $this->externo($this->b);
+        $this->actingAs($ajeno)->post($url, ['tipo' => 'ccsp', 'archivo' => \Illuminate\Http\UploadedFile::fake()->create('d.pdf', 10)])->assertNotFound();
+    }
 }
