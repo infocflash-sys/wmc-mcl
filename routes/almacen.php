@@ -5,6 +5,7 @@
  */
 
 use App\Modulos\Almacen\Http\Controllers\DespachoController;
+use App\Modulos\Almacen\Http\Controllers\DocumentoController;
 use App\Modulos\Almacen\Http\Controllers\ReciboController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,3 +21,13 @@ Route::post('/almacen/despachos', [DespachoController::class, 'store'])->middlew
 Route::get('/almacen/despachos/{id}', [DespachoController::class, 'show'])->whereNumber('id')->middleware('permiso:almacen.despachos.ver')->name('almacen.despachos.show');
 Route::post('/almacen/despachos/{id}/salida', [DespachoController::class, 'salida'])->whereNumber('id')->middleware('permiso:almacen.despachos.operar')->name('almacen.despachos.salida');
 Route::post('/almacen/despachos/{id}/cancelar', [DespachoController::class, 'cancelar'])->whereNumber('id')->middleware('permiso:almacen.despachos.operar')->name('almacen.despachos.cancelar');
+
+// Checklist documental: controles por tipo de documento, archivos, comentarios y archivado (todo con estado, sin borrado).
+Route::get('/almacen/documentos', [DocumentoController::class, 'index'])->middleware('permiso:almacen.documentos.ver')->name('almacen.documentos.index');
+Route::post('/almacen/documentos', [DocumentoController::class, 'store'])->middleware('permiso:almacen.documentos.operar')->name('almacen.documentos.store');
+Route::get('/almacen/documentos/{id}', [DocumentoController::class, 'show'])->whereNumber('id')->middleware('permiso:almacen.documentos.ver')->name('almacen.documentos.show');
+Route::post('/almacen/documentos/{id}/controles/{control}', [DocumentoController::class, 'marcar'])->whereNumber(['id', 'control'])->middleware('permiso:almacen.documentos.operar')->name('almacen.documentos.marcar');
+Route::post('/almacen/documentos/{id}/archivos', [DocumentoController::class, 'adjuntar'])->whereNumber('id')->middleware('permiso:almacen.documentos.operar')->name('almacen.documentos.adjuntar');
+Route::post('/almacen/documentos/{id}/comentarios', [DocumentoController::class, 'comentar'])->whereNumber('id')->middleware('permiso:almacen.documentos.operar')->name('almacen.documentos.comentar');
+Route::post('/almacen/documentos/{id}/quitar/{tipo}/{item}', [DocumentoController::class, 'quitar'])->whereNumber(['id', 'item'])->middleware('permiso:almacen.documentos.archivar')->name('almacen.documentos.quitar');
+Route::post('/almacen/documentos/{id}/archivar', [DocumentoController::class, 'archivar'])->whereNumber('id')->middleware('permiso:almacen.documentos.archivar')->name('almacen.documentos.archivar');

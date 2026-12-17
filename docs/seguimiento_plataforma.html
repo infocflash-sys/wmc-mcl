@@ -194,6 +194,12 @@
       <td><span class="chip par">Hecho; falta checklist documental</span></td></tr>
 
 
+    <tr><td class="mod">Almacén: checklist documental</td>
+      <td><ul><li>597 checklists por PO con siete casillas (factura, packing, 7512, certificado de origen, DREB, MC, SLI), 2.362 archivos, 515 comentarios, 213 archivados y una bitácora de 3.340 movimientos.</li></ul></td>
+      <td><ul><li>810 checklists (597 activos + 213 archivados), 5.670 controles, 3.397 archivos (solo nombre y ruta), 538 comentarios y 3.340 movimientos de historial. Pantallas: lista con avance, alta, ficha con marcar documento, adjuntar, comentar, quitar con motivo y archivar.</li></ul></td>
+      <td><ul><li>Cada documento es una fila con estado pendiente / presente / no aplica (no siete columnas sueltas); archivos y comentarios "quitados" quedan con motivo; el cliente externo solo ve los suyos. Archivos nuevos en disco privado.</li><li>Pendientes: no se descargan los archivos de Storage (necesita tu autorización y tiene costo); 12 archivos y 2 comentarios repetidos en origen; nombres de DREB y MC sin confirmar.</li></ul></td>
+      <td><span class="chip ok">Hecho</span></td></tr>
+
     <tr><td class="mod">Réplica de datos de MCL</td>
       <td><ul><li>173 colecciones y unos 400.000 documentos en Firebase, sin esquema relacional.</li></ul></td>
       <td><ul><li>170 tablas principales y 115 hijas, con mapa campo por campo (10.348 rutas de campo).</li><li>Carga completa del caché a la base local, con verificador y respaldo.</li></ul></td>

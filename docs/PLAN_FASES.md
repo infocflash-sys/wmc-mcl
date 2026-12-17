@@ -161,3 +161,6 @@ Módulo `app/Modulos/Almacen`, tablas `alm_recibos`, `alm_recibo_lineas`, `alm_r
 
 ## Almacén 2/3 — Despachos en contenedor (2026-12-16) HECHO
 Tablas `alm_despachos`, `alm_despacho_recibos`, `alm_despacho_piezas`; modelo `Despacho` (reservar/salir/cancelar con recibos en transacción), `DespachoController`, permisos `almacen.despachos.{ver,crear,operar}`. `ConciliaAlmacenDespachos`: 84 despachos, 332 vínculos, 316 piezas (pendientes: 19 bookings repetidos, 146 piezas; las piezas del volcado apuntan al id numérico de la réplica). Sin datos del chofer ni patente. Siguen: checklist documental, alertas de almacenaje, facturación de almacén (al final).
+
+## Almacén 3/3 — Checklist documental (2026-12-17) HECHO
+Tablas `alm_documento_tipos`, `alm_documentos`, `alm_documento_controles` (estado pendiente/presente/no_aplica por tipo), `alm_documento_archivos`, `alm_documento_comentarios`, `alm_documento_historial`. `ConciliaAlmacenDocumentos`: 810 checklists (213 archivados), 5.670 controles, 3.397 archivos (sin descargar de Storage), 538 comentarios, 3.340 historial. Permisos `almacen.documentos.{ver,operar,archivar}`. Pendiente de Almacén: alertas de almacenaje (derivadas, baja prioridad), servicios de bodega (`bodega_*`) y facturación de almacén (al final).
