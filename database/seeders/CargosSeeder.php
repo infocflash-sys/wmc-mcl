@@ -16,7 +16,7 @@ class CargosSeeder extends Seeder
         DeclaradorEstados::declarar('cargo', $e, [['pendiente', 'facturado']], false, ['facturado', 'descartado']);
         DeclaradorEstados::declarar('cargo', $e, [['pendiente', 'descartado']], true, ['facturado', 'descartado']);
 
-        $permisos = ['aereo.cargos.ver' => 'Ver los cargos pendientes de facturar', 'aereo.cargos.descartar' => 'Descartar un cargo pendiente (con motivo)'];
+        $permisos = ['aereo.cargos.ver' => 'Ver los cargos pendientes de facturar', 'aereo.cargos.descartar' => 'Descartar un cargo pendiente (con motivo)', "aereo.cargos.ajustar" => "Ajustar la tarifa de un cargo y exonerar su mínimo (con motivo)", "aereo.cargos.crear_manual" => "Agregar un cargo manual", "aereo.cargos.recuperar" => "Recuperar los cargos faltantes de una guía despachada"];
         RegistradorPermisos::registrar('aereo', 'Carga aérea', 'activo', $permisos);
         RegistradorPermisos::conceder('gerente', ['aereo.cargos.ver']);
         RegistradorPermisos::conceder('operador', array_keys($permisos));

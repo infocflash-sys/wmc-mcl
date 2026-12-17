@@ -15,7 +15,7 @@ class CargoController extends Controller
     /** Lista de cargos con filtros por cliente, estado y vuelo, y totales por estado. */
     public function index(Request $peticion): View
     {
-        $q = Cargo::with(['cliente', 'guia', 'vuelo.aerolinea', 'concepto', 'estado'])->orderByDesc('despachado_en');
+        $q = Cargo::with(["cliente", "guia", "vuelo", "concepto", "estado"])->orderByDesc('despachado_en');
         if ($peticion->filled('cliente_id')) {
             $q->where('cliente_id', (int) $peticion->cliente_id);
         }
@@ -28,7 +28,7 @@ class CargoController extends Controller
         $totales = (clone $q)->reorder()->join('estados', 'estados.id', '=', 'aereo_cargos.estado_id')
             ->selectRaw('estados.codigo c, count(*) n, sum(monto) t')->groupBy('estados.codigo')->get()->keyBy('c');
 
-        return view('aereo.cargos.index', ['cargos' => $q->paginate(50)->withQueryString(), 'totales' => $totales, 'clientes' => Cliente::orderBy('nombre')->get(['id', 'nombre'])]);
+        return view('aereo.cargos.index', ['cargos' => $q->paginate(50)->withQueryString(), 'totales' => $totales, 'clientes' => Cliente::orderBy('nombre')->get(['id', 'nombre']), "conceptos" => \App\Modulos\Aereo\Modelos\TarifaConcepto::orderBy("nombre")->get(["id", "nombre"])]);
     }
 
     /** Descarta un cargo pendiente; el motivo es obligatorio y queda en el historial. */

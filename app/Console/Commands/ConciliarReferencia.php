@@ -9,14 +9,17 @@ use App\Console\Conciliacion\ConciliaMaestros;
 use App\Console\Conciliacion\ConciliaRecepciones;
 use App\Console\Conciliacion\ConciliaManifiestos;
 use App\Console\Conciliacion\ConciliaEmpresasTransporte;
+use App\Console\Conciliacion\ConciliaFlete;
 use App\Console\Conciliacion\ConciliaPedidosRetiro;
 use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaScreenings;
 use App\Console\Conciliacion\ConciliaTarifario;
+use App\Console\Conciliacion\ConciliaTipoCargaGuias;
 use App\Console\Conciliacion\ConciliaUlds;
 use App\Console\Conciliacion\ConciliaAlmacenDocumentos;
 use App\Console\Conciliacion\ConciliaAlmacenDespachos;
 use App\Console\Conciliacion\ConciliaAlmacenRecibos;
+use App\Console\Conciliacion\ConciliaCargosHistoricos;
 use App\Console\Conciliacion\ConciliaUldDevoluciones;
 use App\Console\Conciliacion\ConciliaK9;
 use App\Console\Conciliacion\ConciliaOrdenesEntrega;
@@ -56,6 +59,7 @@ class ConciliarReferencia extends Command
             foreach ([
                 'clientes' => fn () => $maestros->clientes(), 'vuelos' => fn () => $vuelos->ejecutar(),
                 'bookings y guias' => fn () => (new ConciliaBookings($ctx, $vuelos))->ejecutar(),
+                'tipo de carga de guias' => fn () => (new ConciliaTipoCargaGuias($ctx))->ejecutar(),
                 'recepciones' => fn () => (new ConciliaRecepciones($ctx))->ejecutar(),
                 'bultos' => fn () => (new ConciliaBultos($ctx))->ejecutar(), 'holds' => fn () => (new ConciliaHolds($ctx))->ejecutar(),
                 'retiros' => fn () => (new ConciliaRetiros($ctx))->ejecutar(),
@@ -63,7 +67,9 @@ class ConciliarReferencia extends Command
                 'pedidos de retiro' => fn () => (new ConciliaPedidosRetiro($ctx))->ejecutar(),
                 'screenings' => fn () => (new ConciliaScreenings($ctx))->ejecutar(),
                 'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),
+                'flete aereo' => fn () => (new ConciliaFlete($ctx))->ejecutar(),
                 'tarifario' => fn () => (new ConciliaTarifario($ctx))->ejecutar(),
+                'cargos historicos' => fn () => (new ConciliaCargosHistoricos($ctx))->ejecutar(),
                 'ulds' => fn () => (new ConciliaUlds($ctx))->ejecutar(),
                 'recibos de almacen' => fn () => (new ConciliaAlmacenRecibos($ctx))->ejecutar(),
                 'despachos de almacen' => fn () => (new ConciliaAlmacenDespachos($ctx))->ejecutar(),

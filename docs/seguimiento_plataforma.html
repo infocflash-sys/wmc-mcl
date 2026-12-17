@@ -153,7 +153,7 @@
       <td><span class="chip par">Tarifario hecho; falta liquidación previa</span></td></tr>
     <tr><td class="mod">Cargos / liquidación previa</td>
       <td><ul><li>Los cargos se generan solos al despachar la guía (5.871 cargos: 5.813 automáticos, 52 manuales); sin unicidad garantizada ni historial del cálculo.</li></ul></td>
-      <td><ul><li>Cargo por guía + concepto con tarifa aplicada y su versión, kilos usados, mínimo, fecha. Pantalla «Cargos» con filtros, totales y descarte con motivo.</li></ul></td>
+      <td><ul><li>Cargo por guía + concepto con tarifa aplicada y su versión, kilos usados, mínimo, fecha. Pantalla «Cargos» con filtros, totales y descarte con motivo.</li><li><b>Motor de cargos completo (2026-12-17):</b> reglas por tipo de carga (LOOSE/BUP), líneas compuestas (BUILD UP + K9 + DROP OFF), pallets por piezas o peso, clientes híbridos Avianca, flete GoPack con pivote/premium, ajuste de tarifa, exoneración de mínimo, cargo manual y recuperación. Validado contra producción: 612 de 620 guías exactas (98,7 %), 1.579 de 1.585 líneas (99,6 %) en el período con configuración vigente. No replicado: historial de precios previo al 16/10/2026 (MCL lo congela en el cargo), «Recalcular tarifas» al cierre de vuelo, pallets de IVI/Rock It y flete en ULD compartido (sin regla demostrable).</li></ul></td>
       <td><ul><li>Un solo cargo activo por guía + concepto (lo garantiza la base). Al deshacer el despacho los pendientes se descartan con motivo (no se borran) y al re-despachar se regeneran.</li><li><b>Pendiente:</b> MCL elige los conceptos según el tipo de carga (LOOSE vs BUP); la v1 aplica todas las tarifas por kg/AWB del cliente y sobrecobra (Express Line: simulado 3,18 M vs real 0,71 M). Falta la regla por tipo de carga y la cantidad de pallets/ULD.</li></ul></td>
       <td><span class="chip par">Motor hecho; regla por tipo de carga pendiente</span></td></tr>
 
@@ -280,7 +280,7 @@
     <tr><td>Hoy</td><td>Prueba de carga</td><td>500 usuarios virtuales sobre toda la base: 0 errores. Hallado y corregido un error de la ficha del booking. El tiempo depende del entorno de desarrollo; el rendimiento fino se mide en el host.</td></tr>
     <tr><td>Hoy</td><td>Empresas de transporte</td><td>Maestro de 69 empresas (de 94 variantes), enlace en recepciones y retiros, selector en la recepción. Núcleo aéreo cerrado.</td></tr>
     <tr><td>Hoy</td><td>Tarifario</td><td>Catálogo de conceptos, tarifas por cliente con vigencia y unicidad garantizada, datos de facturación; 32 conceptos y 45 tarifas conciliados.</td></tr>
-    <tr><td>Hoy</td><td>Cargos</td><td>Liquidación previa: cargos al despachar (por kg y por AWB), descarte con motivo, unicidad; validación contra MCL mostró que falta la regla por tipo de carga.</td></tr>
+    <tr><td>Hoy</td><td>Cargos</td><td>Motor de cargos completo: reglas por tipo de carga, compuestos, pallets, híbrido Avianca, flete, ajustes, manuales y recuperación; 99,6 % de líneas iguales a producción (período vigente).</td></tr>
     <tr><td>Hoy</td><td>Mantenimiento</td><td>Rol «mantenimiento», pantalla con buscador (AWB / booking), matriz «qué se edita y hasta cuándo» y libro de correcciones; reglas por campo: pesos y piezas bloqueados con guía armada, vuelo en operación o manifiesto vigente.</td></tr>
   </table>
 </section>

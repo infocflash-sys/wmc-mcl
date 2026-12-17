@@ -23,7 +23,7 @@ class Guia extends Model
     protected string $entidadEstados = 'guia';
 
     protected $fillable = [
-        'booking_id', 'awb_normalizado', 'awb_origen_normalizado', 'piezas_declaradas', 'peso_bruto_kg',
+        'booking_id', 'awb_normalizado', 'awb_origen_normalizado', 'tipo_carga', 'piezas_declaradas', 'peso_bruto_kg',
         'peso_cobrable_kg', 'peso_cobrable_aprobado', 'tiene_mercancia_peligrosa', 'tiene_baterias_litio', 'estado_id',
     ];
 
@@ -87,6 +87,17 @@ class Guia extends Model
     public function recepciones(): HasMany
     {
         return $this->hasMany(Recepcion::class, 'guia_id');
+    }
+
+    /** Tipo de carga de la guia: el propio (LOOSE | BUP) y, si falta, el de su recepcion mas reciente; null si no se sabe. */
+    public function tipoCargaEfectivo(): ?string
+    {
+        if ($this->tipo_carga) {
+            return $this->tipo_carga;
+        }
+        $codigo = $this->recepciones()->with("tipoCarga")->latest("id")->first()?->tipoCarga?->codigo;
+
+        return $codigo ? strtoupper($codigo) : null;
     }
 
     /** Cantidad de bultos vigentes (no anulados) recibidos para esta guia, en todas sus recepciones. */

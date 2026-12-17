@@ -16,12 +16,12 @@ class ClienteFacturacion extends Model
     protected $table = 'clientes_facturacion';
     protected string $entidadEstados = 'cliente_facturacion';
 
-    protected $fillable = ['cliente_id', 'razon_social', 'id_fiscal', 'numero_cuenta', 'direccion_facturacion', 'condicion_pago_dias', 'condicion_pago_texto', 'cargos_automaticos', 'base_peso', 'estado_id'];
+    protected $fillable = ['cliente_id', 'razon_social', 'id_fiscal', 'numero_cuenta', 'direccion_facturacion', 'condicion_pago_dias', 'condicion_pago_texto', 'cargos_automaticos', 'base_peso', 'kg_por_pallet', 'madera_por_kg', 'madera_aplica_a', 'hibrido_av', 'estado_id'];
 
     /** Conversion: la bandera de cargos automaticos es verdadero/falso. */
     protected function casts(): array
     {
-        return ['cargos_automaticos' => 'boolean'];
+        return ['cargos_automaticos' => 'boolean', 'madera_por_kg' => 'boolean', 'hibrido_av' => 'boolean'];
     }
 
     /** Cliente al que pertenece. */

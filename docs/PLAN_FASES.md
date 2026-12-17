@@ -164,3 +164,6 @@ Tablas `alm_despachos`, `alm_despacho_recibos`, `alm_despacho_piezas`; modelo `D
 
 ## Almacén 3/3 — Checklist documental (2026-12-17) HECHO
 Tablas `alm_documento_tipos`, `alm_documentos`, `alm_documento_controles` (estado pendiente/presente/no_aplica por tipo), `alm_documento_archivos`, `alm_documento_comentarios`, `alm_documento_historial`. `ConciliaAlmacenDocumentos`: 810 checklists (213 archivados), 5.670 controles, 3.397 archivos (sin descargar de Storage), 538 comentarios, 3.340 historial. Permisos `almacen.documentos.{ver,operar,archivar}`. Pendiente de Almacén: alertas de almacenaje (derivadas, baja prioridad), servicios de bodega (`bodega_*`) y facturación de almacén (al final).
+
+## Motor de cargos completo (2026-12-17) — HECHO
+Reglas por tipo de carga (`aereo_guias.tipo_carga`), líneas compuestas por `agrupa_en`/`precedencia`, pallets por piezas/peso, clientes híbridos Avianca, flete aéreo (`aereo_flete_tarifas*`, `ServicioFlete`), ajustes/exoneración/manual/recuperación (`ServicioAjustesCargos`), 5.871 cargos históricos conciliados. Validación `php artisan cargos:validar --desde=2026-10-16`: 98,7 % de guías y 99,6 % de líneas exactas. **Sin confirmar (no inventado):** precios previos al 16/10/2026, recálculo al cierre de vuelo, pallets IVI/Rock It, flete en ULD compartido, 2 líneas PICK UP de Express Line que producción no emitió.

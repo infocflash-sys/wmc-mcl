@@ -5,6 +5,7 @@
  */
 
 use App\Modulos\Aereo\Http\Controllers\CargoController;
+use App\Modulos\Aereo\Http\Controllers\CargoAjustesController;
 use App\Modulos\Aereo\Http\Controllers\ManifiestoController;
 use App\Modulos\Aereo\Http\Controllers\PedidoRetiroController;
 use App\Modulos\Aereo\Http\Controllers\ScreeningController;
@@ -88,3 +89,9 @@ Route::get('/aereo/uld-devoluciones', [UldDevolucionController::class, 'index'])
 Route::post('/aereo/uld-devoluciones', [UldDevolucionController::class, 'store'])->middleware('permiso:aereo.uld_devoluciones.modificar')->name('aereo.uld_devoluciones.store');
 Route::get('/aereo/uld-devoluciones/{id}', [UldDevolucionController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.uld_devoluciones.ver')->name('aereo.uld_devoluciones.show');
 Route::post('/aereo/uld-devoluciones/{id}/anular', [UldDevolucionController::class, 'anular'])->whereNumber('id')->middleware('permiso:aereo.uld_devoluciones.modificar')->name('aereo.uld_devoluciones.anular');
+
+// Ajustes de cargos como en la produccion de MCL: tarifa manual, exoneracion de minimo, cargo manual y recuperacion de faltantes.
+Route::post('/aereo/cargos/{id}/ajustar', [CargoAjustesController::class, 'ajustar'])->whereNumber('id')->middleware('permiso:aereo.cargos.ajustar')->name('aereo.cargos.ajustar');
+Route::post('/aereo/cargos/{id}/exonerar', [CargoAjustesController::class, 'exonerar'])->whereNumber('id')->middleware('permiso:aereo.cargos.ajustar')->name('aereo.cargos.exonerar');
+Route::post('/aereo/cargos/manual', [CargoAjustesController::class, 'manual'])->middleware('permiso:aereo.cargos.crear_manual')->name('aereo.cargos.manual');
+Route::post('/aereo/cargos/recuperar', [CargoAjustesController::class, 'recuperar'])->middleware('permiso:aereo.cargos.recuperar')->name('aereo.cargos.recuperar');
