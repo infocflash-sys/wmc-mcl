@@ -18,6 +18,11 @@ class DefinicionesAereo
         return [
             'guia' => DefinicionGuia::definicion(),
             'booking' => DefinicionBooking::definicion(),
+            'vuelo' => DefinicionVuelo::definicion(),
+            'recepcion' => DefinicionRecepcion::definicion(),
+            'retiro' => DefinicionRetiro::definicion(),
+            'pedido_retiro' => DefinicionPedidoRetiro::definicion(),
+            'hold' => DefinicionHold::definicion(),
         ];
     }
 }

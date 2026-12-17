@@ -51,6 +51,16 @@ class CorreccionesSeeder extends Seeder
             'aereo.guias.forzar_estado' => 'Forzar el estado de una guía fuera del circuito',
             'aereo.bookings.corregir' => 'Corregir datos de un booking ya cargado (contingencia)',
             'aereo.bookings.forzar_estado' => 'Forzar el estado de un booking fuera del circuito',
+            'aereo.vuelos.corregir' => 'Corregir datos de un vuelo (contingencia)',
+            'aereo.vuelos.forzar_estado' => 'Forzar el estado de un vuelo fuera del circuito',
+            'aereo.recepciones.corregir' => 'Corregir datos de una recepción (contingencia)',
+            'aereo.recepciones.forzar_estado' => 'Forzar el estado de una recepción fuera del circuito',
+            'aereo.retiros.corregir' => 'Corregir datos de un retiro (contingencia)',
+            'aereo.retiros.forzar_estado' => 'Forzar el estado de un retiro fuera del circuito',
+            'aereo.pedidos_retiro.corregir' => 'Corregir datos de un pedido de retiro (contingencia)',
+            'aereo.pedidos_retiro.forzar_estado' => 'Forzar el estado de un pedido de retiro fuera del circuito',
+            'aereo.holds.corregir' => 'Corregir datos de un hold (contingencia)',
+            'aereo.holds.forzar_estado' => 'Forzar el estado de un hold fuera del circuito',
         ]);
     }
 }

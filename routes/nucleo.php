@@ -30,6 +30,7 @@ Route::post('/correcciones/revertir/{correccion}', [AuditoriaRegistroController:
 Route::get('/correcciones/{entidad}/{id}', [CorreccionController::class, 'show'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.show');
 Route::post('/correcciones/{entidad}/{id}', [CorreccionController::class, 'aplicar'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.aplicar');
 Route::post('/correcciones/{entidad}/{id}/estado', [CorreccionController::class, 'forzarEstado'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.estado');
+Route::post('/correcciones/{entidad}/{id}/documento', [CorreccionController::class, 'documento'])->where('entidad', '[a-z_]+')->whereNumber('id')->name('correcciones.documento');
 
 // Descarga de documentos con versiones (el permiso se valida segun el dueno del documento).
 Route::get('/documentos/{id}/descargar', [\App\Nucleo\Http\DocumentoController::class, 'descargar'])->whereNumber('id')->name('documentos.descargar');

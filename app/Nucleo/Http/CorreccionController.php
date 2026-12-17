@@ -62,6 +62,22 @@ class CorreccionController extends Controller
         return back()->with('ok', 'Corrección aplicada (' . implode(', ', array_map(fn ($c) => $def['campos'][$c]['etiqueta'], $campos)) . ').');
     }
 
+    /** Re-sube un documento del registro como nueva version (permiso de correccion de la entidad y motivo obligatorio). */
+    public function documento(Request $peticion, string $entidad, int $id): RedirectResponse
+    {
+        $def = ServicioCorrecciones::definicion($entidad);
+        abort_unless($peticion->user()->tienePermiso($def['permiso_corregir']), 403);
+        $datos = $peticion->validate(['tipo' => ['required', 'string', 'max:40', 'regex:/^[a-z0-9_]+$/'], 'archivo' => ['required', 'file', 'max:20480'], 'motivo' => ['required', 'string', 'min:10', 'max:500']]);
+
+        try {
+            ServicioCorrecciones::reemplazarDocumento($entidad, $id, $datos['tipo'], $peticion->file('archivo'), $datos['motivo']);
+        } catch (OperacionNoPermitida $e) {
+            return back()->withErrors(['correccion' => $e->getMessage()]);
+        }
+
+        return back()->with('ok', 'Documento reemplazado: queda como nueva versión vigente.');
+    }
+
     /**
      * Fuerza el estado fuera del circuito (permiso propio y motivo obligatorio); respeta los puntos de
      * no retorno.

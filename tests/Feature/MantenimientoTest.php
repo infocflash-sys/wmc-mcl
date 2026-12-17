@@ -54,4 +54,38 @@ class MantenimientoTest extends TestCase
         // Un manifiesto vigente tambien lo bloquea y el mensaje lo dice.
         $this->assertStringContainsString('vuelo ya está en operación', (string) session('errors')->first('correccion'));
     }
+
+    /** Vuelo: se corrige abierto y se bloquea cerrado; la matriz lista todas las entidades nuevas. */
+    public function test_vuelo_se_corrige_hasta_cerrarse_y_la_matriz_lista_las_nuevas_entidades(): void
+    {
+        $u = $this->crearUsuario('mantenimiento');
+        $v = $this->guia()->booking->vuelo;
+        $motivo = 'Numero mal informado por la aerolinea';
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['vuelo', $v->id]), ['numero_vuelo' => 'AV9999', 'motivo' => $motivo])->assertSessionHasNoErrors();
+        $this->assertSame('AV9999', $v->fresh()->numero_vuelo);
+        $v->cambiarEstado('cerrado');
+        $this->actingAs($u)->post(route('correcciones.aplicar', ['vuelo', $v->id]), ['numero_vuelo' => 'AV1111', 'motivo' => $motivo])->assertSessionHasErrors('correccion');
+        $this->assertSame('AV9999', $v->fresh()->numero_vuelo);
+        $this->actingAs($u)->get(route('mantenimiento.index', ['q' => 'AV9999']))->assertOk()->assertSee('Vuelo AV9999')->assertSee('Pedido de retiro')->assertSee('Hold')->assertSee('Recepción');
+    }
+
+    /** Documentos: se re-suben como version nueva desde la correccion, con libro, y se bloquean pasado el punto de no retorno. */
+    public function test_resubir_documento_crea_version_deja_libro_y_respeta_el_punto_de_no_retorno(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        $u = $this->crearUsuario('mantenimiento');
+        $b = $this->guia()->booking;
+        $p = \App\Modulos\Aereo\Modelos\PedidoRetiro::create(['booking_id' => $b->id, 'estado_id' => Estado::idDe('pedido_retiro', 'solicitado')]);
+        $url = route('correcciones.documento', ['pedido_retiro', $p->id]);
+        $envio = fn (string $n) => ['tipo' => 'pickup_doc', 'archivo' => \Illuminate\Http\UploadedFile::fake()->create($n, 10), 'motivo' => 'Documento equivocado, se reemplaza'];
+        $this->actingAs($u)->post($url, $envio('a.pdf'))->assertSessionHasNoErrors();
+        $this->actingAs($u)->post($url, $envio('b.pdf'))->assertSessionHasNoErrors();
+        $this->assertSame('b.pdf', $p->fresh()->documentoVigente('pickup_doc')->nombre_original);
+        $this->assertSame(2, $p->documentos()->count());
+        $this->assertSame(2, \App\Nucleo\Correcciones\Correccion::where('entidad', 'pedido_retiro')->where('campo', 'documento:pickup_doc')->count());
+        $p->cambiarEstado('procesado');
+        $this->actingAs($u)->post($url, $envio('c.pdf'))->assertSessionHasErrors('correccion');
+        $this->assertSame(2, $p->documentos()->count());
+        $this->actingAs($this->crearUsuario('operador'))->post($url, $envio('d.pdf'))->assertForbidden();
+    }
 }

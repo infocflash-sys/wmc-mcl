@@ -112,6 +112,27 @@ class ServicioCorrecciones
         });
     }
 
+    /**
+     * Re-sube un documento (nueva version, la anterior queda "reemplazado") de un registro que admite documentos.
+     * Respeta los puntos de no retorno (sin campo = vale para todo) y deja el movimiento en el libro de correcciones.
+     */
+    public static function reemplazarDocumento(string $entidad, int $id, string $tipo, \Illuminate\Http\UploadedFile $archivo, string $motivo): void
+    {
+        $def = self::definicion($entidad);
+        DB::transaction(function () use ($def, $entidad, $id, $tipo, $archivo, $motivo) {
+            $registro = $def['modelo']::lockForUpdate()->findOrFail($id);
+            if (! method_exists($registro, 'documentos')) {
+                throw new OperacionNoPermitida('Este registro no admite documentos.');
+            }
+            if ($bloqueos = self::bloqueos($registro, $entidad, '_documento')) {
+                throw new OperacionNoPermitida('Punto de no retorno: ' . implode(' ', $bloqueos));
+            }
+            $anterior = $registro->documentoVigente($tipo);
+            $nuevo = \App\Nucleo\Documentos\ServicioDocumentos::subir($registro, $tipo, $archivo);
+            self::registrar($entidad, $registro->getKey(), 'documento:' . $tipo, $anterior ? 'v' . $anterior->version . ' · ' . $anterior->nombre_original : null, 'v' . $nuevo->version . ' · ' . $nuevo->nombre_original, $motivo);
+        });
+    }
+
     /** Fuerza el estado de un registro por fuera del circuito (respeta los puntos de no retorno). */
     public static function forzarEstado(string $entidad, int $id, string $codigoEstado, string $motivo, ?int $revierte = null): void
     {

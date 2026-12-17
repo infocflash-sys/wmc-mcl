@@ -46,6 +46,10 @@
         </form>
     @endif
 
+    @if($puedeCorregir)
+        @include('correcciones._documentos')
+    @endif
+
     @if($puedeForzar)
         <form method="POST" class="tarjeta" action="{{ route('correcciones.estado', [$entidad, $registro->id]) }}">
             @csrf

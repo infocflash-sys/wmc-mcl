@@ -25,8 +25,20 @@ class MantenimientoSeeder extends Seeder
         RegistradorPermisos::registrar('mantenimiento', 'Mantenimiento', 'activo', ['mantenimiento.ver' => 'Entrar al módulo de Mantenimiento (buscar registros, ver qué se puede corregir y el libro de correcciones)']);
         RegistradorPermisos::conceder('mantenimiento', [
             'mantenimiento.ver', 'aereo.guias.ver', 'aereo.guias.corregir', 'aereo.guias.forzar_estado', 'aereo.bookings.ver', 'aereo.bookings.corregir', 'aereo.bookings.forzar_estado',
+            'aereo.vuelos.ver', 'aereo.vuelos.corregir', 'aereo.vuelos.forzar_estado', 'aereo.recepciones.ver', 'aereo.recepciones.corregir', 'aereo.recepciones.forzar_estado',
+            'aereo.retiros.ver', 'aereo.retiros.corregir', 'aereo.retiros.forzar_estado', 'aereo.pedidos_retiro.ver', 'aereo.pedidos_retiro.corregir', 'aereo.pedidos_retiro.forzar_estado',
+            'aereo.holds.ver', 'aereo.holds.corregir', 'aereo.holds.forzar_estado',
             'administracion.puntos_no_retorno.ver', 'administracion.auditoria.ver',
         ]);
+
+        // Puntos de no retorno de las demas entidades (SUPUESTOS editables en Administracion): no se corrige lo ya cerrado.
+        foreach ([['vuelo', 'vuelo', 'cerrado', 'El vuelo está cerrado: reábralo antes de corregirlo.'], ['vuelo', 'vuelo', 'cancelado', 'El vuelo está cancelado: no admite correcciones.'],
+            ['recepcion', 'recepcion', 'completa', 'La recepción está completa: no admite correcciones.'], ['recepcion', 'recepcion', 'forzada', 'La recepción fue cerrada a la fuerza: no admite correcciones.'], ['recepcion', 'recepcion', 'cancelada', 'La recepción está cancelada: no admite correcciones.'],
+            ['retiro', 'retiro', 'cancelado', 'El retiro está cancelado: no admite correcciones.'],
+            ['pedido_retiro', 'pedido_retiro', 'procesado', 'El pedido ya generó su retiro: corrija el retiro.'], ['pedido_retiro', 'pedido_retiro', 'cancelado', 'El pedido está cancelado: no admite correcciones.'],
+            ['hold', 'hold', 'completado', 'El hold está completado: reábralo antes de corregirlo.']] as [$o, $e, $c, $m]) {
+            $this->regla($o, $e, $c, null, $m);
+        }
 
         $pesos = ['peso_bruto_kg' => 'el peso bruto', 'peso_cobrable_kg' => 'el peso cobrable', 'piezas_declaradas' => 'las piezas declaradas'];
         foreach ($pesos as $campo => $texto) {
@@ -40,7 +52,7 @@ class MantenimientoSeeder extends Seeder
     }
 
     /** Crea (si falta) una regla: sobre `$objetivo`, mirando el estado de `$estadoDe`, bloquea el `$campo` cuando esta en `$codigo`. */
-    private function regla(string $objetivo, string $estadoDe, string $codigo, string $campo, string $mensaje): void
+    private function regla(string $objetivo, string $estadoDe, string $codigo, ?string $campo, string $mensaje): void
     {
         PuntoNoRetorno::firstOrCreate(
             ['entidad_objetivo' => $objetivo, 'entidad_estado' => $estadoDe, 'estado_bloqueante_id' => Estado::idDe($estadoDe, $codigo), 'campo' => $campo],

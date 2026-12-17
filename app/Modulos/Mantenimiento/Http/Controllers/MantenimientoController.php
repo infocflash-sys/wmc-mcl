@@ -41,6 +41,20 @@ class MantenimientoController extends Controller
                 $r[] = ['Guía ' . substr($g->awb_normalizado, 0, 3) . '-' . substr($g->awb_normalizado, 3) . ' · ' . $g->booking->cliente->nombre . ' · ' . $g->estado->nombre, 'guia', $g->id];
             }
         }
+        foreach (\App\Modulos\Aereo\Modelos\Vuelo::with('aerolinea')->where('numero_vuelo', 'like', "%{$q}%")->orderByDesc('id')->limit(10)->get() as $v) {
+            $r[] = ['Vuelo ' . $v->numero_vuelo . ' · ' . $v->aerolinea->nombre . ' · ' . $v->estado->nombre, 'vuelo', $v->id];
+        }
+        foreach (\App\Modulos\Aereo\Modelos\Retiro::where('numero', 'like', "%{$q}%")->limit(10)->get() as $t) {
+            $r[] = ['Retiro ' . $t->numero . ' · ' . $t->estado->nombre, 'retiro', $t->id];
+        }
+        if (strlen($digitos) >= 4) {
+            foreach (\App\Modulos\Aereo\Modelos\Recepcion::with('guia')->whereHas('guia', fn ($g) => $g->where('awb_normalizado', 'like', $digitos . '%'))->limit(10)->get() as $x) {
+                $r[] = ['Recepción #' . $x->id . ' · guía ' . $x->guia->awb_normalizado . ' · ' . $x->estado->nombre, 'recepcion', $x->id];
+            }
+            foreach (\App\Modulos\Aereo\Modelos\Hold::with('guia')->whereHas('guia', fn ($g) => $g->where('awb_normalizado', 'like', $digitos . '%'))->limit(10)->get() as $x) {
+                $r[] = ['Hold #' . $x->id . ' · guía ' . $x->guia->awb_normalizado . ' · ' . $x->estado->nombre, 'hold', $x->id];
+            }
+        }
         $bookings = Booking::with('cliente', 'vuelo')->where(fn ($b) => $b->where('referencia', 'like', "%{$q}%")->when(ctype_digit($q), fn ($x) => $x->orWhere('id', (int) $q)))->limit(20)->get();
         foreach ($bookings as $b) {
             $r[] = ['Booking #' . $b->id . ' · ' . $b->cliente->nombre . ' · vuelo ' . $b->vuelo->numero_vuelo . ' · ' . $b->estado->nombre, 'booking', $b->id];

@@ -167,3 +167,6 @@ Tablas `alm_documento_tipos`, `alm_documentos`, `alm_documento_controles` (estad
 
 ## Motor de cargos completo (2026-12-17) — HECHO
 Reglas por tipo de carga (`aereo_guias.tipo_carga`), líneas compuestas por `agrupa_en`/`precedencia`, pallets por piezas/peso, clientes híbridos Avianca, flete aéreo (`aereo_flete_tarifas*`, `ServicioFlete`), ajustes/exoneración/manual/recuperación (`ServicioAjustesCargos`), 5.871 cargos históricos conciliados. Validación `php artisan cargos:validar --desde=2026-10-16`: 98,7 % de guías y 99,6 % de líneas exactas. **Sin confirmar (no inventado):** precios previos al 16/10/2026, recálculo al cierre de vuelo, pallets IVI/Rock It, flete en ULD compartido, 2 líneas PICK UP de Express Line que producción no emitió.
+
+## Mantenimiento ampliado (2026-12-17) — HECHO
+Correcciones controladas de vuelo, recepción, retiro, pedido de retiro y hold (`app/Modulos/Aereo/Correcciones/Definicion*`), con puntos de no retorno por estado (supuestos editables), permisos `*.corregir`/`*.forzar_estado` y re-subida de documentos como versión nueva (`ServicioCorrecciones::reemplazarDocumento`, libro `documento:<tipo>`). Fuera por ahora: screening (sus campos son contadores derivados del circuito) y manifiesto (se regenera, no se edita).
