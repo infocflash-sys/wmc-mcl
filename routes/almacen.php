@@ -4,6 +4,7 @@
  * Rutas del modulo ALMACEN: recibos de almacen (WR). Cancelar = cambiar de estado con motivo; no existen rutas de borrado.
  */
 
+use App\Modulos\Almacen\Http\Controllers\AlertaController;
 use App\Modulos\Almacen\Http\Controllers\DespachoController;
 use App\Modulos\Almacen\Http\Controllers\DocumentoController;
 use App\Modulos\Almacen\Http\Controllers\ReciboController;
@@ -31,3 +32,7 @@ Route::post('/almacen/documentos/{id}/archivos', [DocumentoController::class, 'a
 Route::post('/almacen/documentos/{id}/comentarios', [DocumentoController::class, 'comentar'])->whereNumber('id')->middleware('permiso:almacen.documentos.operar')->name('almacen.documentos.comentar');
 Route::post('/almacen/documentos/{id}/quitar/{tipo}/{item}', [DocumentoController::class, 'quitar'])->whereNumber(['id', 'item'])->middleware('permiso:almacen.documentos.archivar')->name('almacen.documentos.quitar');
 Route::post('/almacen/documentos/{id}/archivar', [DocumentoController::class, 'archivar'])->whereNumber('id')->middleware('permiso:almacen.documentos.archivar')->name('almacen.documentos.archivar');
+
+// Alertas de almacenaje: registro de avisos por recibo, reglas (se pueden cambiar con permiso propio) y corridas.
+Route::get('/almacen/alertas', [AlertaController::class, 'index'])->middleware('permiso:almacen.alertas.ver')->name('almacen.alertas.index');
+Route::post('/almacen/alertas/reglas/{id}', [AlertaController::class, 'regla'])->whereNumber('id')->middleware('permiso:almacen.alertas.configurar')->name('almacen.alertas.regla');

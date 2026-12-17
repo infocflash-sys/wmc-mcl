@@ -16,6 +16,7 @@ use App\Console\Conciliacion\ConciliaScreenings;
 use App\Console\Conciliacion\ConciliaTarifario;
 use App\Console\Conciliacion\ConciliaTipoCargaGuias;
 use App\Console\Conciliacion\ConciliaUlds;
+use App\Console\Conciliacion\ConciliaAlmacenAlertas;
 use App\Console\Conciliacion\ConciliaAlmacenDocumentos;
 use App\Console\Conciliacion\ConciliaAlmacenDespachos;
 use App\Console\Conciliacion\ConciliaAlmacenRecibos;
@@ -74,6 +75,7 @@ class ConciliarReferencia extends Command
                 'recibos de almacen' => fn () => (new ConciliaAlmacenRecibos($ctx))->ejecutar(),
                 'despachos de almacen' => fn () => (new ConciliaAlmacenDespachos($ctx))->ejecutar(),
                 'documentos de almacen' => fn () => (new ConciliaAlmacenDocumentos($ctx))->ejecutar(),
+                'alertas de almacenaje' => fn () => (new ConciliaAlmacenAlertas($ctx))->ejecutar(),
                 'devoluciones de uld' => fn () => (new ConciliaUldDevoluciones($ctx))->ejecutar(),
                 'k9' => fn () => (new ConciliaK9($ctx))->ejecutar(),
                 'ordenes de entrega' => fn () => (new ConciliaOrdenesEntrega($ctx))->ejecutar(),
