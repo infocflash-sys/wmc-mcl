@@ -16,6 +16,8 @@ use App\Console\Conciliacion\ConciliaScreenings;
 use App\Console\Conciliacion\ConciliaTarifario;
 use App\Console\Conciliacion\ConciliaTipoCargaGuias;
 use App\Console\Conciliacion\ConciliaUlds;
+use App\Console\Conciliacion\ConciliaTransporte;
+use App\Console\Conciliacion\ConciliaUsuarios;
 use App\Console\Conciliacion\ConciliaAlmacenAlertas;
 use App\Console\Conciliacion\ConciliaAlmacenServicios;
 use App\Console\Conciliacion\ConciliaAlmacenDocumentos;
@@ -63,7 +65,7 @@ class ConciliarReferencia extends Command
             $maestros = new ConciliaMaestros($ctx);
             $vuelos = new ConciliaVuelos($ctx, $maestros);
             foreach ([
-                'clientes' => fn () => $maestros->clientes(), 'vuelos' => fn () => $vuelos->ejecutar(),
+                'clientes' => function () use ($maestros) { $maestros->clientes(); $maestros->clientesDeCargos(); }, 'vuelos' => fn () => $vuelos->ejecutar(),
                 'bookings y guias' => fn () => (new ConciliaBookings($ctx, $vuelos))->ejecutar(),
                 'tipo de carga de guias' => fn () => (new ConciliaTipoCargaGuias($ctx))->ejecutar(),
                 'recepciones' => fn () => (new ConciliaRecepciones($ctx))->ejecutar(),
@@ -72,6 +74,8 @@ class ConciliarReferencia extends Command
                 'manifiestos y splits' => fn () => (new ConciliaManifiestos($ctx))->ejecutar(),
                 'pedidos de retiro' => fn () => (new ConciliaPedidosRetiro($ctx))->ejecutar(),
                 'screenings' => fn () => (new ConciliaScreenings($ctx))->ejecutar(),
+                'transporte' => fn () => (new ConciliaTransporte($ctx))->ejecutar(),
+                'usuarios' => fn () => (new ConciliaUsuarios($ctx))->ejecutar(),
                 'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),
                 'flete aereo' => fn () => (new ConciliaFlete($ctx))->ejecutar(),
                 'tarifario' => fn () => (new ConciliaTarifario($ctx))->ejecutar(),

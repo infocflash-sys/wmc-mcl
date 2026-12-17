@@ -45,6 +45,32 @@ class ConciliaMaestros
         $this->ctx->insertar('clientes', $filas);
     }
 
+    /**
+     * Clientes que la referencia solo nombra en cargos de almacen/bodega (razon social sin ficha en airfreight_clients): se crean con ese
+     * nombre para no dejar cargos huerfanos (decision del usuario, 2026-12-17). Idempotente: compara por nombre.
+     */
+    public function clientesDeCargos(): void
+    {
+        $existentes = DB::table('clientes')->pluck('id', 'nombre')->mapWithKeys(fn ($id, $n) => [mb_strtolower(trim($n)) => $id])->all();
+        $codigos = DB::table('clientes')->pluck('codigo')->flip()->all();
+        $filas = [];
+        foreach (['almacen_facturacion_cargos', 'bodega_facturacion_cargos'] as $tabla) {
+            foreach (DB::table($tabla)->whereNotNull('cliente_nombre')->distinct()->pluck('cliente_nombre') as $nombre) {
+                $clave = mb_strtolower(trim($nombre));
+                if ($clave === '' || isset($existentes[$clave])) {
+                    continue;
+                }
+                $codigo = $base = Normaliza::codigoCliente($nombre);
+                for ($i = 2; isset($codigos[$codigo]); $i++) {
+                    $codigo = substr($base, 0, 21) . '-' . $i;
+                }
+                $codigos[$codigo] = $existentes[$clave] = true;
+                $filas[] = ['codigo' => $codigo, 'nombre' => trim($nombre), 'razon_social' => trim($nombre), 'estado_id' => $this->ctx->estado('cliente', 'activo')] + $this->ctx->sello();
+            }
+        }
+        $this->ctx->insertar('clientes', $filas);
+    }
+
     /** Id de la aerolinea para el texto de la referencia (la crea si no existe). Texto irreconocible => aerolinea "Por definir". */
     public function aerolineaId(?string $texto, ?string $origenVuelo = null): int
     {
