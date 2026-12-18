@@ -122,6 +122,8 @@ class AereoPantallasTest extends TestCase
         $this->actingAs($admin)->post(route('aereo.recepciones.store'), ['guia_id' => $guia->id, 'tipo_carga_id' => TipoCarga::where('codigo', 'loose')->value('id')])->assertRedirect();
         $recepcion = Recepcion::firstOrFail();
         $this->actingAs($admin)->post(route('aereo.recepciones.bultos', $recepcion->id), ['numero_inicial' => 1, 'cantidad' => 3, 'peso_kg' => 30])->assertSessionHas('ok');
+        $this->assertSame('kg', \App\Modulos\Aereo\Modelos\Bulto::withoutGlobalScopes()->latest('id')->first()->peso_unidad);   // defecto #17: queda el original y su unidad
+        $this->assertEquals(30, \App\Modulos\Aereo\Modelos\Bulto::withoutGlobalScopes()->latest('id')->first()->peso_original);
         $this->assertTrue($guia->fresh()->estaEn('recibida'));
         $this->actingAs($admin)->get(route('aereo.recepciones.show', $recepcion->id))->assertOk();
 

@@ -29,7 +29,7 @@ class LiquidacionAereaController extends Controller
     public function generar(Request $peticion, ServicioLiquidacionAerea $s): RedirectResponse
     {
         $d = $peticion->validate(['cliente_id' => ['required', 'exists:clientes,id'], 'vuelo_id' => ['required', 'exists:aereo_vuelos,id'], 'impuesto' => ['nullable', 'numeric'], 'ajuste_monto' => ['nullable', 'numeric'],
-            'ajuste_nota' => ['nullable', 'string', 'max:255'], 'fecha_comercial' => ['nullable', 'date'], 'plazo_dias' => ['nullable', 'integer', 'between:0,180']]);
+            'ajuste_nota' => ['nullable', 'string', 'max:255'], 'fecha_comercial' => ['nullable', 'date', new \App\Nucleo\Reglas\FechaPlausible()], 'plazo_dias' => ['nullable', 'integer', 'between:0,180']]);
         try {
             $liq = $s->generar((int) $d['cliente_id'], (int) $d['vuelo_id'], $d);
         } catch (OperacionNoPermitida $e) {

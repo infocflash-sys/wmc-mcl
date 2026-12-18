@@ -65,14 +65,16 @@
                     <div class="fila">
                         <div>@include('componentes.campo', ['nombre' => 'numero_inicial', 'etiqueta' => 'Primera pieza Nº', 'tipo' => 'number', 'valor' => $siguiente, 'requerido' => true, 'attrs' => 'min="1"'])</div>
                         <div>@include('componentes.campo', ['nombre' => 'cantidad', 'etiqueta' => 'Cantidad de bultos iguales', 'tipo' => 'number', 'valor' => 1, 'requerido' => true, 'attrs' => 'min="1" max="500"'])</div>
-                        <div>@include('componentes.campo', ['nombre' => 'peso_kg', 'etiqueta' => 'Peso c/u (kg)', 'tipo' => 'number', 'attrs' => 'step="0.001" min="0"'])</div>
+                        <div>@include('componentes.campo', ['nombre' => 'peso_kg', 'etiqueta' => 'Peso c/u (en la unidad elegida)', 'tipo' => 'number', 'attrs' => 'step="0.001" min="0"'])</div>
                     </div>
                     <div class="fila">
-                        <div>@include('componentes.campo', ['nombre' => 'largo_cm', 'etiqueta' => 'Largo (cm)', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
-                        <div>@include('componentes.campo', ['nombre' => 'ancho_cm', 'etiqueta' => 'Ancho (cm)', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
-                        <div>@include('componentes.campo', ['nombre' => 'alto_cm', 'etiqueta' => 'Alto (cm)', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
+                        <div>@include('componentes.campo', ['nombre' => 'largo_cm', 'etiqueta' => 'Largo', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
+                        <div>@include('componentes.campo', ['nombre' => 'ancho_cm', 'etiqueta' => 'Ancho', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
+                        <div>@include('componentes.campo', ['nombre' => 'alto_cm', 'etiqueta' => 'Alto', 'tipo' => 'number', 'attrs' => 'step="0.01" min="0"'])</div>
                     </div>
                     <div class="fila">
+                        <div><label>Unidad de peso</label><select name="unidad_peso"><option value="kg">kg</option><option value="lb">lb (se convierte a kg)</option></select></div>
+                        <div><label>Unidad de medidas</label><select name="unidad_medida"><option value="cm">cm</option><option value="in">in (se convierte a cm)</option></select></div>
                         <div>@include('componentes.campo', ['nombre' => 'tipo_embalaje', 'etiqueta' => 'Embalaje', 'attrs' => 'maxlength="40"'])</div>
                         <div>@include('componentes.campo', ['nombre' => 'codigo_barras', 'etiqueta' => 'Código de barras', 'ayuda' => 'Solo cuando se registra un bulto a la vez.', 'attrs' => 'maxlength="60"'])</div>
                     </div>

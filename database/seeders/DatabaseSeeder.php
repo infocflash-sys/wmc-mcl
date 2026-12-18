@@ -48,6 +48,7 @@ class DatabaseSeeder extends Seeder
             AlmacenTarifarioSeeder::class,
             TransporteTerciarizadoSeeder::class,
             AereoLiquidacionesSeeder::class,
+            IntegracionColaSeeder::class,
         ]);
     }
 }

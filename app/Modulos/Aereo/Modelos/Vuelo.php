@@ -115,6 +115,12 @@ class Vuelo extends Model
             );
         }
 
+        // Defecto #9 de la referencia (743 ULD abiertas en vuelos despachados): una ULD abierta con carga impide cerrar el vuelo; se cierra o se vacia antes.
+        $ulds = Uld::where('vuelo_id', $this->id)->whereHas('estado', fn ($e) => $e->where('codigo', 'abierta'))->whereHas('cargas')->pluck('numero');
+        if ($ulds->isNotEmpty()) {
+            throw new OperacionNoPermitida('No se puede cerrar el vuelo: ' . $ulds->count() . ' ULD abierta(s) con carga (' . $ulds->take(10)->implode(', ') . '). Ciérrelas o vacíelas antes.');
+        }
+
         $this->cambiarEstado('cerrado', $motivo);
     }
 

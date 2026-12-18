@@ -104,7 +104,13 @@ class RecepcionController extends ControladorAereo
             'alto_cm' => ['nullable', 'numeric', 'min:0', 'max:9999'],
             'tipo_embalaje' => ['nullable', 'string', 'max:40'],
             'codigo_barras' => ['nullable', 'string', 'max:60'],
+            'unidad_peso' => ['nullable', 'in:kg,lb'],
+            'unidad_medida' => ['nullable', 'in:cm,in'],
         ]);
+        // Defecto #17: lo tipeado (en kg/lb y cm/in) se guarda como original y se convierte a kg y cm para calcular.
+        $up = $d['unidad_peso'] ?? 'kg';
+        $um = $d['unidad_medida'] ?? 'cm';
+        $tipeado = ['peso' => $d['peso_kg'] ?? null, 'largo' => $d['largo_cm'] ?? null, 'ancho' => $d['ancho_cm'] ?? null, 'alto' => $d['alto_cm'] ?? null];
 
         // Un solo codigo de barras no puede repartirse en varios bultos.
         if ($d['cantidad'] > 1 && ! empty($d['codigo_barras'])) {
@@ -117,16 +123,16 @@ class RecepcionController extends ControladorAereo
         }
 
         try {
-            DB::transaction(function () use ($recepcion, $d) {
+            DB::transaction(function () use ($recepcion, $d, $tipeado, $up, $um) {
                 for ($i = 0; $i < $d['cantidad']; $i++) {
                     $bulto = new Bulto([
                         'recepcion_id' => $recepcion->id,
                         'numero_pieza' => $d['numero_inicial'] + $i,
                         'codigo_barras' => $d['codigo_barras'] ?? null,
-                        'peso_kg' => $d['peso_kg'] ?? null,
-                        'largo_cm' => $d['largo_cm'] ?? null,
-                        'ancho_cm' => $d['ancho_cm'] ?? null,
-                        'alto_cm' => $d['alto_cm'] ?? null,
+                        'peso_kg' => \App\Nucleo\Medidas::aKg($tipeado['peso'] === null ? null : (float) $tipeado['peso'], $up), 'peso_original' => $tipeado['peso'], 'peso_unidad' => $up,
+                        'largo_cm' => \App\Nucleo\Medidas::aCm($tipeado['largo'] === null ? null : (float) $tipeado['largo'], $um), 'largo_original' => $tipeado['largo'],
+                        'ancho_cm' => \App\Nucleo\Medidas::aCm($tipeado['ancho'] === null ? null : (float) $tipeado['ancho'], $um), 'ancho_original' => $tipeado['ancho'],
+                        'alto_cm' => \App\Nucleo\Medidas::aCm($tipeado['alto'] === null ? null : (float) $tipeado['alto'], $um), 'alto_original' => $tipeado['alto'], 'medida_unidad' => $um,
                         'tipo_embalaje' => $d['tipo_embalaje'] ?? null,
                     ]);
                     $bulto->estado_id = Estado::idDe('bulto', 'recibido');

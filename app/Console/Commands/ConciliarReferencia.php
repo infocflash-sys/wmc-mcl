@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Console\Conciliacion\ConciliaBookings;
 use App\Console\Conciliacion\ConciliaBultos;
 use App\Console\Conciliacion\ConciliaLiquidacionesAereas;
+use App\Console\Conciliacion\ConciliaHistorialReferencia;
 use App\Console\Conciliacion\ConciliaHolds;
 use App\Console\Conciliacion\ConciliaMaestros;
 use App\Console\Conciliacion\ConciliaRecepciones;
@@ -83,6 +84,7 @@ class ConciliarReferencia extends Command
                 'tarifario' => fn () => (new ConciliaTarifario($ctx))->ejecutar(),
                 'cargos historicos' => fn () => (new ConciliaCargosHistoricos($ctx))->ejecutar(),
                 'liquidaciones aereas' => fn () => (new ConciliaLiquidacionesAereas($ctx))->ejecutar(),
+                'historial referencia' => fn () => (new ConciliaHistorialReferencia($ctx))->ejecutar(),
                 'ulds' => fn () => (new ConciliaUlds($ctx))->ejecutar(),
                 'recibos de almacen' => fn () => (new ConciliaAlmacenRecibos($ctx))->ejecutar(),
                 'despachos de almacen' => fn () => (new ConciliaAlmacenDespachos($ctx))->ejecutar(),

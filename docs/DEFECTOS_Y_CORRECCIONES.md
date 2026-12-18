@@ -19,8 +19,18 @@ Leyenda de estado: **Hecho** = en código con prueba · **Parcial** = base lista
 | — | Cancelar un booking dejaba sus guías activas "huérfanas" | Cancelar un booking cancela en cascada sus guías no despachadas (con motivo) y bloquea si alguna ya se despachó | `Booking::cancelar` | Hecho (tarea 4) |
 | — | Se recibían más bultos que las piezas declaradas y se repetían números de pieza entre recepciones | El modelo rechaza exceso de bultos vigentes y números de pieza repetidos dentro de la misma guía | `Bulto::booted` | Hecho (tarea 4) |
 | — | AWB sin validación (prefijo de otra aerolínea, dígito verificador erróneo) | Validación de formato, prefijo de la aerolínea del vuelo y dígito verificador IATA (serie mod 7) | `ReglaAwb` | Hecho (tarea 4) |
-| 1, 2, 5, 7 | Facturación: cargos duplicables, tarifas sin versión, facturas anuladas sin reemplazo | Diseñado para Fase 2 (cargos únicos por unidad+concepto+versión, notas de crédito) | `docs/PLAN_FASES.md` | Pendiente |
-| 9–12, 14–17 | Cobranza aérea inexistente, almacén con dos fuentes de verdad, ULD sin cierre, holds sin SLA, etc. | Fases 2–4 | `docs/PLAN_FASES.md` | Pendiente |
+| 1 | Sin cobranza aérea (`paid_at` vacío 659/659) | Cobros por liquidación; cobrada cuando lo cobrado cubre el total menos notas de crédito; anular un cobro reabre | `ServicioLiquidacionAerea::cobrar`, `aereo_cobros` | Hecho (`LiquidacionAereaTest`) |
+| 2 | Almacén con dos fuentes de verdad (cargos pendientes vs facturas) | Un solo pipeline cargo → liquidación (`alm_cargos` → liquidación de almacén) | módulo Almacén | Hecho (`AlmacenTarifarioTest`) |
+| 5 | Cargos duplicados (17 grupos) | Restricción de unicidad de cargo y un cargo no entra en dos liquidaciones (`liquidacion_id`) | `aereo_cargos`, `ServicioLiquidacionAerea::generar` | Hecho |
+| 7 | Facturas anuladas sin reemplazo (12, USD 29.735) | Anular exige motivo y destino de los cargos; la nueva liquidación queda como reemplazo (`reemplaza_a_id`); el tablero lista las anuladas sin reemplazo | `ServicioLiquidacionAerea::anular`, `PendientesLiquidarController` | Hecho |
+| 9 | 743 ULD abiertas en vuelos despachados | Una ULD abierta con carga impide cerrar el vuelo | `Vuelo::cerrar` | Hecho (`DefectosReferenciaTest`) |
+| 10 | Holds abandonados (137/172, mediana 221 días) | Tablero con semáforo en plazo (≤3 d) / vencido / abandonado (>14 d); plazos propios, la referencia no tiene SLA | `HoldsSinResolverController` | Hecho |
+| 11 | Fecha de factura retroactiva (658/659) | Fecha de emisión inmutable (trigger) y fecha comercial aparte | `aereo_liquidaciones.emitida_en` | Hecho |
+| 12 | Auditoría inconsistente (dos formatos de `change_log`) | Log único append-only (`auditoria_movimientos`); los 2.214 cambios históricos de bookings se absorbieron con fecha y autor originales | `ConciliaHistorialReferencia` | Hecho (otras bitácoras de la referencia: pendiente decidir) |
+| 14 | Datos de prueba y fechas centinela | Clientes de prueba marcados (`es_prueba`, 6) y excluidos de tableros; regla `FechaPlausible` (2000–2100) | `clientes.es_prueba`, `FechaPlausible` | Hecho (aplicada a la liquidación; falta extenderla a otros formularios) |
+| 15 | 628 cargos viejos sin facturar | Tablero de pendientes por cliente y vuelo con antigüedad (≤30 / 31–90 / >90 días) | `PendientesLiquidarController` | Hecho |
+| 16 | Integraciones frágiles sin reintento | Cola única: reintentos con espera ×3, pasa a resolución manual al agotarse, cierre con motivo | `ServicioColaIntegraciones`, `integracion_cola` | Hecho (falta conectar cada integración real: llegan con Integraciones) |
+| 17 | Libras/pulgadas convertidas sin traza | El bulto guarda valor original y unidad además del valor convertido a kg/cm | `Medidas`, `aereo_bultos.*_original` | Hecho en bultos aéreos (almacén: pendiente) |
 
 ## Limitaciones conocidas (no son defectos de la referencia, son del motor)
 - MariaDB no dispara triggers con `TRUNCATE`/`DROP`: el usuario de la aplicación en producción NO debe tener esos privilegios.

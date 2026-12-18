@@ -21,6 +21,8 @@ class ConciliaClientesFicha
     /** Corre las etapas en orden (los clientes de bodega primero: los demas los necesitan). */
     public function ejecutar(): void
     {
+        // Defecto #14: los clientes de prueba de la referencia (TEST, TEST1, test3...) se marcan, no se mezclan con los reales.
+        DB::table('clientes')->where(fn ($q) => $q->whereRaw("codigo REGEXP '^TEST[0-9]*$'")->orWhere('nombre', 'like', 'TEST %'))->update(['es_prueba' => true]);
         $this->clientesDeBodega();
         $this->configAerea();
         $this->contactos();

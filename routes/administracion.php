@@ -60,3 +60,7 @@ Route::post('/administracion/puntos-no-retorno/{punto}/estado', [PuntoNoRetornoC
 
 // --- Auditoria (bitacora general; la ficha por registro esta en routes/nucleo.php) ---
 Route::get('/administracion/auditoria', [AuditoriaController::class, 'index'])->middleware('permiso:administracion.auditoria.ver')->name('auditoria.index');
+
+// Cola de integraciones con problemas (defecto #16): ver y cerrar con motivo; sin rutas de borrado.
+Route::get('/administracion/integraciones', [\App\Modulos\Administracion\Http\Controllers\ColaIntegracionesController::class, 'index'])->middleware('permiso:administracion.integraciones.ver')->name('administracion.integraciones.index');
+Route::post('/administracion/integraciones/{id}/cerrar', [\App\Modulos\Administracion\Http\Controllers\ColaIntegracionesController::class, 'cerrar'])->whereNumber('id')->middleware('permiso:administracion.integraciones.ver')->name('administracion.integraciones.cerrar');

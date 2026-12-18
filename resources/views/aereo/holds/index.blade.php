@@ -3,7 +3,7 @@
 @section('titulo', 'Holds')
 
 @section('contenido')
-    <div class="cabecera"><div><h1>Holds de carga</h1><div class="sub">Carga retenida por la autoridad. Se informan desde la guía.</div></div></div>
+    <div class="cabecera"><div><h1>Holds de carga</h1><div class="sub">Carga retenida por la autoridad. Se informan desde la guía.</div></div><a class="boton secundario" href="{{ route('aereo.holds.sin_resolver') }}">Sin resolver</a></div>
 
     <form method="GET" class="tarjeta filtros">
         <div><label>AWB</label><input type="text" name="q" value="{{ $filtros['q'] ?? '' }}"></div>

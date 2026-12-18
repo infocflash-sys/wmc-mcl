@@ -22,7 +22,7 @@ class Bulto extends Model
     protected $table = 'aereo_bultos';
     protected string $entidadEstados = 'bulto';
 
-    protected $fillable = ['recepcion_id', 'numero_pieza', 'codigo_barras', 'peso_kg', 'largo_cm', 'ancho_cm', 'alto_cm', 'tipo_embalaje', 'estado_id'];
+    protected $fillable = ['recepcion_id', 'numero_pieza', 'codigo_barras', 'peso_kg', 'peso_original', 'peso_unidad', 'largo_cm', 'ancho_cm', 'alto_cm', 'largo_original', 'ancho_original', 'alto_original', 'medida_unidad', 'tipo_embalaje', 'estado_id'];
 
     protected static function booted(): void
     {

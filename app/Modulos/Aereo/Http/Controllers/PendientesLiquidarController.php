@@ -17,7 +17,7 @@ class PendientesLiquidarController extends Controller
     public function index(): View
     {
         $pendientes = DB::table('aereo_cargos as c')->join('estados as e', 'e.id', '=', 'c.estado_id')->join('clientes as cl', 'cl.id', '=', 'c.cliente_id')->leftJoin('aereo_vuelos as v', 'v.id', '=', 'c.vuelo_id')
-            ->where('e.codigo', 'pendiente')->where('c.es_activo', 1)->whereNull('c.liquidacion_id')
+            ->where('e.codigo', 'pendiente')->where('c.es_activo', 1)->whereNull('c.liquidacion_id')->where('cl.es_prueba', false)
             ->selectRaw("c.cliente_id, c.vuelo_id, cl.nombre cliente, v.numero_vuelo vuelo, count(*) cargos, sum(c.monto) monto, min(c.despachado_en) desde, datediff(now(), min(c.despachado_en)) dias")
             ->groupBy('c.cliente_id', 'c.vuelo_id', 'cl.nombre', 'v.numero_vuelo')->orderByDesc('dias')->get();
         $tramos = ['hasta 30 días' => [0, 30], '31 a 90 días' => [31, 90], 'más de 90 días' => [91, PHP_INT_MAX]];

@@ -42,7 +42,7 @@
     <div class="kpi"><b>172</b><span>pruebas automáticas OK (1.693 aserciones)</span></div>
     <div class="kpi"><b>159 / 159</b><span>colecciones de MCL cargadas en la base local, con el mismo conteo</span></div>
     <div class="kpi"><b>522.679</b><span>filas reales cargadas (395.103 principales + 127.576 hijas)</span></div>
-    <div class="kpi"><b>6 de 18</b><span>defectos de MCL corregidos y probados (2 parciales, 10 pendientes)</span></div>
+    <div class="kpi"><b>16 de 18</b><span>defectos de MCL corregidos y probados (#3 y #4 ya; #1, #2, #5, #7, #9, #10, #11, #12, #14, #15, #16 y #17 cerrados el 18/12; faltan #12 en otras bitácoras y #17 en almacén)</span></div>
     <div class="kpi"><b>0</b><span>escrituras a Firebase: la referencia es solo lectura</span></div>
   </div>
 </header>
@@ -280,6 +280,7 @@
   <h2>5 · Bitácora de avance (se agrega una línea al cerrar cada tarea)</h2>
   <table>
     <tr><th>Fecha</th><th>Módulo</th><th>Qué se hizo</th></tr>
+    <tr><td>18/12</td><td>Maestros, liquidación y defectos</td><td>Maestros cerrados (contactos, direcciones, partes, configuración aérea; 4 clientes de bodega). Liquidación aérea: borrador → emitida → cobrada, fecha de emisión inmutable, anulación con reemplazo, notas de crédito, tablero de pendientes; 659 históricas conciliadas (634 emitidas USD 1.462.501,45 y 25 anuladas), 5.093 cargos enlazados. Defectos #9 (ULD), #10 (holds), #12 (2.214 cambios históricos al log único), #14 (clientes de prueba y fechas), #16 (cola de integraciones) y #17 (original y unidad en bultos).</td></tr>
     <tr><td>14/12</td><td>Fundación</td><td>Laravel 13 y MariaDB 11.4 en Docker; usuarios, login, roles, auditoría inmutable y no-borrado en la base.</td></tr>
     <tr><td>15–16/12</td><td>Maestros y aéreo</td><td>Máquina de estados, clientes, aerolíneas, aeropuertos, y vuelos, bookings, guías, recepciones y bultos con las correcciones #3, #4, #6, #8, #13 y #18.</td></tr>
     <tr><td>16/12</td><td>Administración y seguridad</td><td>Los 7 puntos de administración y contingencia, más captcha, anti-bots y cabeceras de seguridad. Acceso de clientes con aislamiento.</td></tr>

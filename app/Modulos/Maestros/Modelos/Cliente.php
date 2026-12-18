@@ -17,7 +17,7 @@ class Cliente extends Model
     protected $table = 'clientes';
     protected string $entidadEstados = 'cliente';
 
-    protected $fillable = ['codigo', 'nombre', 'razon_social', 'identificacion_fiscal', 'pais_codigo', 'plazo_pago_dias', 'moneda', 'notas', 'estado_id'];
+    protected $fillable = ['codigo', 'nombre', 'razon_social', 'identificacion_fiscal', 'pais_codigo', 'plazo_pago_dias', 'moneda', 'notas', 'es_prueba', 'estado_id'];
 
     public function contactos(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

@@ -69,6 +69,7 @@ Route::put('/aereo/clientes/{id}/configuracion', [\App\Modulos\Aereo\Http\Contro
 
 // Holds de carga (retencion por la autoridad): alta sobre una guia, foto versionada, instruccion y liberacion.
 Route::get('/aereo/holds', [HoldController::class, 'index'])->middleware('permiso:aereo.holds.ver')->name('aereo.holds.index');
+Route::get('/aereo/holds/sin-resolver', [\App\Modulos\Aereo\Http\Controllers\HoldsSinResolverController::class, 'index'])->middleware('permiso:aereo.holds.ver')->name('aereo.holds.sin_resolver');
 Route::get('/aereo/holds/nuevo', [HoldController::class, 'create'])->middleware('permiso:aereo.holds.crear')->name('aereo.holds.create');
 Route::post('/aereo/holds', [HoldController::class, 'store'])->middleware('permiso:aereo.holds.crear')->name('aereo.holds.store');
 Route::get('/aereo/holds/{id}', [HoldController::class, 'show'])->whereNumber('id')->middleware('permiso:aereo.holds.ver')->name('aereo.holds.show');
