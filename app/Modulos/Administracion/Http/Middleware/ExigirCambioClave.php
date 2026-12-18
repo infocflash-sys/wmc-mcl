@@ -18,7 +18,7 @@ class ExigirCambioClave
     public function handle(Request $peticion, Closure $siguiente)
     {
         $usuario = $peticion->user();
-        if ($usuario && $usuario->debe_cambiar_clave && ! $peticion->routeIs('cuenta.clave', 'cuenta.clave.guardar', 'logout')) {
+        if ($usuario && $usuario->debe_cambiar_clave && ! $peticion->routeIs('cuenta.clave', 'cuenta.clave.guardar', 'logout', 'idioma.cambiar')) {
             return redirect()->route('cuenta.clave')->with('error', 'Debe cambiar su clave antes de continuar.');
         }
 

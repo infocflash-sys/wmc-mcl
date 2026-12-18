@@ -8,3 +8,14 @@
 .app.menu-oculto .menu { display: none; }
 .app.menu-oculto main, .app.menu-oculto .barra-sup { max-width: none; }
 @media print { .nav-rapida { display: none; } }
+
+/* ---------- Selector de idioma (banderas) ---------- */
+.zona-usuario { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.zona-usuario .usuario-menu { grid-column: auto; }
+.banderas { display: flex; gap: 6px; }
+.banderas a { display: grid; place-items: center; width: 42px; height: 34px; border-radius: 8px; border: 2px solid transparent; background: rgba(255,255,255,.86); box-shadow: 0 2px 8px rgba(16,24,40,.15); opacity: .7; }
+.banderas a:hover { opacity: 1; text-decoration: none; border-color: #b9cdf3; }
+.banderas a.activa { opacity: 1; border-color: var(--marca); }
+.banderas img { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.banderas-fijas { position: fixed; top: 14px; right: 18px; z-index: 40; }
+@media print { .banderas, .banderas-fijas { display: none; } }

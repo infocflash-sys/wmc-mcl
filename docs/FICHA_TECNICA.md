@@ -76,5 +76,8 @@ Detalle en `docs/SEGURIDAD.md`. Resumen: límites de intentos por correo+IP y po
 ## Funciones transversales de la interfaz
 Fondo HD desenfocado de carga aérea · buscador del menú (`/`) · menú de usuario · botón **Volver** y botón para **ocultar el menú lateral** (se recuerda) · rueda de espera "Actualizando Datos... Espere por Favor" en cada proceso · exportaciones Excel y PDF.
 
+## Idioma (español / inglés)
+Banderas de Argentina y EEUU en la barra superior (y en el acceso). El cambio se recuerda en sesión y cookie. La interfaz se escribe en español y, con inglés activo, `FijarIdioma` (middleware) pasa cada respuesta HTML por `TraductorHtml` usando el diccionario `lang/en.json` (≈1.900 textos: vistas, mensajes y catálogos). Mantenimiento: `php artisan idioma:extraer` agrega los textos nuevos con traducción vacía y la prueba `IdiomaTest` falla si quedan sin traducir. Los datos de personas (clientes, referencias) no se traducen; las exportaciones Excel/PDF y los formatos de número y fecha siguen en el formato local.
+
 ## Documentos relacionados
 `CLAUDE.md` (reglas del proyecto) · `docs/PLAN_FASES.md` · `docs/seguimiento_plataforma.html` · `docs/DEFECTOS_Y_CORRECCIONES.md` · `docs/ESTRUCTURA_DB.md` · `docs/SEGURIDAD.md` · `docs/PRUEBA_CARGA.md`.

@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 */
 $limitePorMinuto = 'throttle:' . config('seguridad.max_posts_por_minuto') . ',1';
 
+// Idioma de la interfaz (banderas de la barra superior y del acceso): publico, recuerda la eleccion.
+Route::get('/idioma/{codigo}', [\App\Nucleo\Idioma\IdiomaController::class, 'cambiar'])->whereIn('codigo', ['es', 'en'])->name('idioma.cambiar');
+
 // Ingreso: solo para quien aun no inicio sesion
 Route::middleware('guest')->group(function () use ($limitePorMinuto) {
     Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');

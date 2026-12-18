@@ -2,8 +2,11 @@
  * WMS MCL · AVISO DE ESPERA (pedido del usuario 2026-12-18): velo con rueda giratoria y la leyenda
  * "Actualizando Datos... Espere por Favor" mientras el servidor procesa. Lo activa js/espera.js en todos los modulos.
  */
-.espera { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px); }
-.espera.activa { display: flex; }
+.espera { position: fixed; inset: 0; z-index: 9999; display: flex; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px); }
+.espera.activa { opacity: 1; visibility: visible; }
+/* Transicion modesta: la pantalla nueva aparece con un breve fundido, asi una carga rapida (p. ej. cambio de idioma) tampoco es brusca. */
+body { animation: espera-entrada .3s ease-out; }
+@keyframes espera-entrada { from { opacity: .35; } to { opacity: 1; } }
 .espera .rueda { width: 54px; height: 54px; border: 5px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; animation: espera-giro .9s linear infinite; }
 .espera .leyenda { color: #fff; font-size: 1.1rem; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
 @keyframes espera-giro { to { transform: rotate(360deg); } }

@@ -1,6 +1,6 @@
 {{-- Plantilla base de todas las pantallas: fondo, menu lateral por permisos, barra superior (buscador y menu de usuario), avisos y scripts. --}}
 <!doctype html>
-<html lang="es">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -81,6 +81,7 @@
                     @endforeach
                 </ul>
             </div>
+            <div class="zona-usuario">@include('componentes.banderas')
             <details class="usuario-menu">
                 <summary aria-label="Menú del usuario">
                     <span class="avatar">@include('componentes.icono', ['n' => 'persona'])</span>
@@ -98,9 +99,11 @@
                     <form method="POST" action="{{ route('logout') }}">@csrf <button type="submit" class="salir">@include('componentes.icono', ['n' => 'salir'])<span>Cerrar sesión</span></button></form>
                 </div>
             </details>
+            </div>
         </header>
         <main>
 @else
+    <div class="banderas-fijas">@include('componentes.banderas')</div>
     <main class="centrado">
 @endauth
             @if(session('ok'))<div class="aviso ok">{{ session('ok') }}</div>@endif
