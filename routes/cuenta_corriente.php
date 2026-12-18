@@ -5,6 +5,7 @@
  */
 
 use App\Modulos\CuentaCorriente\Http\Controllers\AlertaSaldoController;
+use App\Modulos\CuentaCorriente\Http\Controllers\ComposicionController;
 use App\Modulos\CuentaCorriente\Http\Controllers\CuentaCorrienteController;
 use App\Modulos\CuentaCorriente\Http\Controllers\ReciboController;
 use Illuminate\Support\Facades\Route;
@@ -29,3 +30,7 @@ Route::post('/cuenta-corriente/alertas/{id}', [AlertaSaldoController::class, 'up
 Route::post('/cuenta-corriente/alertas/{id}/estado', [AlertaSaldoController::class, 'estado'])->whereNumber('id')->middleware('permiso:cuenta_corriente.alertas.gestionar')->name('alertas_saldo.estado');
 Route::post('/cuenta-corriente/alertas/{id}/enviar', [AlertaSaldoController::class, 'enviar'])->whereNumber('id')->middleware('permiso:cuenta_corriente.alertas.gestionar')->name('alertas_saldo.enviar');
 Route::get('/cuenta-corriente/alertas/{id}/envios', [AlertaSaldoController::class, 'envios'])->whereNumber('id')->middleware('permiso:cuenta_corriente.alertas.ver')->name('alertas_saldo.envios');
+
+// Composicion del saldo: que facturas y pagos a cuenta forman lo que el cliente debe hoy (lo cancelado al 100 % no aparece).
+Route::get('/cuenta-corriente/{id}/composicion', [ComposicionController::class, 'show'])->whereNumber('id')->middleware('permiso:cuenta_corriente.ver')->name('cuenta_corriente.composicion');
+Route::get('/cuenta-corriente/{id}/composicion/exportar/{formato}', [ComposicionController::class, 'exportar'])->whereNumber('id')->whereIn('formato', ['xlsx', 'pdf'])->middleware('permiso:cuenta_corriente.exportar')->name('cuenta_corriente.composicion_exportar');

@@ -56,6 +56,26 @@ class ExportadorCuentaCorriente
         return $ruta;
     }
 
+    /** Excel de la composicion del saldo: facturas abiertas, pagos a cuenta y total. */
+    public function composicionXlsx(string $cliente, array $c): string
+    {
+        $ruta = tempnam(sys_get_temp_dir(), 'cc') . '.xlsx';
+        $w = new Writer();
+        $w->openToFile($ruta);
+        $w->addRow(Row::fromValues(['Composición del saldo: ' . $cliente, 'Moneda: ' . LibroCuentaCorriente::MONEDA, 'Al ' . now()->toDateString()]));
+        $w->addRow(Row::fromValues(['Factura', 'Fecha', 'Vence', 'Detalle', 'Total', 'Pendiente', 'Días de atraso']));
+        foreach ($c['abiertas'] as $f) {
+            $w->addRow(Row::fromValues([$f['numero'], $f['fecha'], $f['vence'], $f['origen'], $f['total'], $f['pendiente'], $f['dias_atraso']]));
+        }
+        foreach ($c['a_cuenta'] as $r) {
+            $w->addRow(Row::fromValues(['Recibo ' . $r['numero'], $r['fecha'], '', 'Pago a cuenta', '', -$r['monto'], '']));
+        }
+        $w->addRow(Row::fromValues(['Saldo', '', '', '', '', $c['total'], '']));
+        $w->close();
+
+        return $ruta;
+    }
+
     /** PDF a partir de una vista Blade ya renderizada (HTML) en hoja A4. */
     public function pdf(string $html, bool $horizontal = true): string
     {

@@ -4,7 +4,7 @@
 
 @section('contenido')
     <div class="cabecera"><div><h1>{{ $cliente->nombre }}</h1><div class="sub">Cuenta corriente en {{ $moneda }} · {{ ($f['desde'] ?? null) ? 'desde el ' . $f['desde'] : 'desde el inicio de los tiempos' }}{{ ($f['hasta'] ?? null) ? ' hasta el ' . $f['hasta'] : '' }}</div></div>
-        <div class="acciones"><a class="btn secundario" href="{{ route('cuenta_corriente.index') }}">Saldo de clientes</a>
+        <div class="acciones"><a class="btn secundario" href="{{ route('cuenta_corriente.index') }}">Saldo de clientes</a> <a class="btn secundario" href="{{ route('cuenta_corriente.composicion', $cliente->id) }}">Composición del saldo</a>
             @if(auth()->user()->tienePermiso('cuenta_corriente.recibos.emitir'))<a class="btn" href="{{ route('cuenta_corriente.recibos.create', $cliente->id) }}">Registrar recibo</a>@endif
             @if(auth()->user()->tienePermiso('cuenta_corriente.exportar'))
                 <a class="btn secundario" href="{{ route('cuenta_corriente.exportar_libro', [$cliente->id, 'xlsx'] + request()->query()) }}">Excel</a> <a class="btn secundario" href="{{ route('cuenta_corriente.exportar_libro', [$cliente->id, 'pdf'] + request()->query()) }}">PDF</a>
