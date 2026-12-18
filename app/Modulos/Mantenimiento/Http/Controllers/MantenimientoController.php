@@ -60,7 +60,7 @@ class MantenimientoController extends Controller
             $r[] = ['Booking #' . $b->id . ' · ' . $b->cliente->nombre . ' · vuelo ' . $b->vuelo->numero_vuelo . ' · ' . $b->estado->nombre, 'booking', $b->id];
         }
 
-        return $r;
+        return array_merge($r, \App\Modulos\Mantenimiento\Servicios\BuscadorAmpliado::buscar($q));
     }
 
     /**

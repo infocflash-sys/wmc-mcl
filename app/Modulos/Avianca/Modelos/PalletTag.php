@@ -28,4 +28,10 @@ class PalletTag extends Model
     {
         return $this->hasMany(PalletTagLinea::class, 'pallet_tag_id')->orderBy('id');
     }
+
+    /** Vuelo de handling al que pertenece la etiqueta. */
+    public function vuelo(): BelongsTo
+    {
+        return $this->belongsTo(AviVuelo::class, 'vuelo_id');
+    }
 }

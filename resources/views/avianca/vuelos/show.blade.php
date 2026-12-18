@@ -57,4 +57,5 @@
                 <button class="boton">Cargar etiqueta</button></form>
         @endif
     </div>
+    @include('correcciones._enlace', ['entidad' => 'avi_vuelo', 'id' => $vuelo->id])
 @endsection

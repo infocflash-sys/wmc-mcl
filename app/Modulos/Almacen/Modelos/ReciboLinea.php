@@ -21,4 +21,10 @@ class ReciboLinea extends Model
     {
         return ['mercancia_peligrosa' => 'boolean', 'baterias_litio' => 'boolean'];
     }
+
+    /** Recibo (WR) al que pertenece la linea. */
+    public function recibo(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Recibo::class, 'recibo_id')->withoutGlobalScopes();
+    }
 }

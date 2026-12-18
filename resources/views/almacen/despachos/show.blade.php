@@ -15,4 +15,5 @@
         <form method="POST" action="{{ route('almacen.despachos.salida', $d->id) }}" class="tarjeta fila">@csrf<h2>Salida (gate out)</h2><div><label>Contenedor</label><input name="contenedor_numero" required maxlength="30"></div><div><label>Sello</label><input name="sello_numero" required maxlength="40"></div><div><button class="boton">Registrar salida</button></div></form>
         <form method="POST" action="{{ route('almacen.despachos.cancelar', $d->id) }}" class="tarjeta fila">@csrf<div><label>Motivo de cancelación</label><input name="motivo" required minlength="5"></div><div><button class="boton secundario">Cancelar reserva</button></div></form>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'despacho', 'id' => $d->id])
 @endsection

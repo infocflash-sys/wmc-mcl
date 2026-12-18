@@ -9,4 +9,5 @@
     @if($puede && $d->estaEn('vigente'))
         <form method="POST" action="{{ route('aereo.uld_devoluciones.anular', $d->id) }}" class="tarjeta fila">@csrf<div><label>Motivo de anulación</label><input name="motivo" required minlength="5"></div><div><button class="boton secundario">Anular</button></div></form>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'uld_devolucion', 'id' => $d->id])
 @endsection

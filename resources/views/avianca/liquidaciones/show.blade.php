@@ -55,4 +55,5 @@
                 <div><label>Cantidad</label><input type="number" step="0.001" name="cantidad" required></div><div><label>Tarifa USD</label><input type="number" step="0.0001" name="tarifa" required></div><div><button class="boton">Agregar cargo</button></div></form>
         @endif
     </div>
+    @include('correcciones._enlace', ['entidad' => 'avi_liquidacion', 'id' => $liq->id])
 @endsection

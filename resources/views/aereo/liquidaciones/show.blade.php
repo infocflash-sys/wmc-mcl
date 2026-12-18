@@ -42,4 +42,5 @@
         @endif
     </div>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'liquidacion_aerea', 'id' => $liq->id])
 @endsection

@@ -17,4 +17,5 @@
     <div class="tarjeta tabla-wrap"><table><thead><tr><th>#</th><th>Tipo</th><th>Descripción</th><th>Cantidad</th><th>Tarifa</th><th>Monto USD</th></tr></thead><tbody>
         @foreach($f->lineas as $l)<tr><td>{{ $l->n }}</td><td>{{ $l->tipo }}</td><td>{{ $l->descripcion }}</td><td>{{ $l->cantidad !== null ? (float) $l->cantidad : '' }}</td><td>{{ $l->tarifa !== null ? (float) $l->tarifa : '' }}</td><td>{{ number_format((float) $l->monto, 2, ',', '.') }}</td></tr>@endforeach
     </tbody></table></div>
+    @include('correcciones._enlace', ['entidad' => 'trp_factura', 'id' => $f->id])
 @endsection

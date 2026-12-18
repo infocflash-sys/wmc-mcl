@@ -32,4 +32,5 @@
             <div><button class="boton">Cargar</button></div>
         </form>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'uld', 'id' => $uld->id])
 @endsection

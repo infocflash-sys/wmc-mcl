@@ -30,4 +30,5 @@
             <div class="sub">Se abre al despachar la orden.</div>
         @endif
     </div>
+    @include('correcciones._enlace', ['entidad' => 'orden_entrega', 'id' => $o->id])
 @endsection

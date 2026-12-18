@@ -11,5 +11,9 @@
 return [
     'proveedores' => [
         \App\Modulos\Aereo\Correcciones\DefinicionesAereo::class,
+        \App\Modulos\Aereo\Correcciones\DefinicionesAereoExtra::class,
+        \App\Modulos\Almacen\Correcciones\DefinicionesAlmacen::class,
+        \App\Modulos\Avianca\Correcciones\DefinicionesAvianca::class,
+        \App\Modulos\Transporte\Correcciones\DefinicionesTransporte::class,
     ],
 ];

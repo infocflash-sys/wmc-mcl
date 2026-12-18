@@ -77,4 +77,5 @@
         <ul>@foreach($orden->documentos as $d)<li>{{ $d->nombre_archivo }} <span class="ayuda">{{ $d->subido_en?->format('d/m/Y') }}</span></li>@endforeach</ul>
         <p class="ayuda">Los archivos de la referencia no se copian (solo su nombre y fecha).</p></div>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'servicio_orden', 'id' => $orden->id])
 @endsection

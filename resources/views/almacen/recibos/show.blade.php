@@ -29,4 +29,5 @@
     @if(auth()->user()->tienePermiso('almacen.recibos.cancelar') && $abierto)
         <form method="POST" action="{{ route('almacen.recibos.cancelar', $r->id) }}" class="tarjeta fila">@csrf<div><label>Motivo de cancelación</label><input name="motivo" required minlength="5"></div><div><button class="boton secundario">Cancelar recibo</button></div></form>
     @endif
+    @include('correcciones._enlace', ['entidad' => 'recibo', 'id' => $r->id])
 @endsection
