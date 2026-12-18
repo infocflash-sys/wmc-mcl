@@ -24,6 +24,12 @@ class Cliente extends Model
         return $this->hasMany(ClienteContacto::class);
     }
 
+    /** Embarcadores y consignatarios del cliente. */
+    public function partes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ClienteParte::class);
+    }
+
     public function direcciones(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(ClienteDireccion::class);

@@ -47,6 +47,7 @@ class DatabaseSeeder extends Seeder
             AviancaSeeder::class,
             AlmacenTarifarioSeeder::class,
             TransporteTerciarizadoSeeder::class,
+            AereoLiquidacionesSeeder::class,
         ]);
     }
 }

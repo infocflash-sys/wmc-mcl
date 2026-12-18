@@ -23,7 +23,7 @@ class Cargo extends Model
 
     protected $fillable = [
         'cliente_id', 'booking_id', 'guia_id', 'vuelo_id', 'concepto_id', 'tarifa_cliente_id', 'unidad', 'cantidad', 'tarifa', 'minimo_aplicado',
-        'origen', 'referencia', 'tarifa_original', 'ajuste_motivo', 'ajustado_en', 'minimo_exonerado', 'minimo_exonerado_motivo', 'factura_origen_id', 'origen_id', 'nombre_cargo', 'componentes', 'monto', 'moneda', 'peso_bruto_kg', 'peso_cobrable_kg', 'base_peso', 'despachado_en', 'es_activo', 'motivo_descarte', 'estado_id',
+        'origen', 'referencia', 'tarifa_original', 'ajuste_motivo', 'ajustado_en', 'minimo_exonerado', 'minimo_exonerado_motivo', 'factura_origen_id', 'liquidacion_id', 'origen_id', 'nombre_cargo', 'componentes', 'monto', 'moneda', 'peso_bruto_kg', 'peso_cobrable_kg', 'base_peso', 'despachado_en', 'es_activo', 'motivo_descarte', 'estado_id',
     ];
 
     /** Conversiones: fecha de despacho como fecha y dinero con sus decimales. */

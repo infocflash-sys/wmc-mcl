@@ -23,6 +23,7 @@ class ClienteFichaController extends Controller
             'cliente' => $cliente,
             'contactos' => $cliente->contactos()->with('estado')->orderByDesc('es_principal')->orderBy('nombre')->get(),
             'direcciones' => $cliente->direcciones()->with('estado')->orderBy('tipo')->get(),
+            'partes' => $cliente->partes()->with('estado')->orderBy('tipo')->orderBy('nombre')->get(),
         ]);
     }
 

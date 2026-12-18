@@ -137,6 +137,8 @@
         @endif
     </div>
 
+    @include('maestros.clientes._partes')
+
     {{-- Notas internas --}}
     <form method="POST" class="tarjeta" action="{{ route('clientes.notas', $cliente->id) }}">
         @csrf @method('PUT')
