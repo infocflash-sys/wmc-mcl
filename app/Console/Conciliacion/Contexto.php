@@ -51,10 +51,25 @@ class Contexto
         }
     }
 
-    /** Graba en la base los pendientes acumulados. */
+    /** Claves "entidad|origen|motivo" ya anotadas en corridas anteriores (se cargan una sola vez por corrida). */
+    private ?array $yaAnotados = null;
+
+    /**
+     * Graba en la base los pendientes acumulados. Una incidencia ya anotada (misma entidad, origen y motivo) no se repite en cada corrida:
+     * la bitacora conserva su primera aparicion (cada corrida sumaba otra copia: 292.659 filas para 9.503 incidencias reales).
+     */
     public function volcarPendientes(): void
     {
-        foreach (array_chunk($this->pendientes, 500) as $lote) {
+        $this->yaAnotados ??= DB::table('conciliacion_pendientes')->selectRaw("concat_ws('|', entidad, coalesce(origen_id, ''), motivo) k")->distinct()->pluck('k')->flip()->all();
+        $nuevos = [];
+        foreach ($this->pendientes as $p) {
+            $k = implode('|', [$p['entidad'], $p['origen_id'] ?? '', $p['motivo']]);
+            if (! isset($this->yaAnotados[$k])) {
+                $this->yaAnotados[$k] = true;
+                $nuevos[] = $p;
+            }
+        }
+        foreach (array_chunk($nuevos, 500) as $lote) {
             DB::table('conciliacion_pendientes')->insert($lote);
         }
         $this->pendientes = [];
