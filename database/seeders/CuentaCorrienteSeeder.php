@@ -17,6 +17,10 @@ class CuentaCorrienteSeeder extends Seeder
         foreach (['cc_recibo', 'cc_recibo_pago', 'cc_recibo_imputacion'] as $entidad) {
             DeclaradorEstados::declarar($entidad, ['vigente' => 'Vigente', 'anulado' => 'Anulado'], [['vigente', 'anulado']], true, ['anulado']);
         }
+        DeclaradorEstados::declarar('cc_alerta_regla', ['activa' => 'Activa', 'pausada' => 'Pausada'], [['activa', 'pausada'], ['pausada', 'activa']], true, []);
+        DeclaradorEstados::declarar('cc_alerta_destinatario', ['activo' => 'Activo', 'inactivo' => 'Inactivo'], [['activo', 'inactivo'], ['inactivo', 'activo']], true, []);
+        DeclaradorEstados::declarar('cc_alerta_envio', ['enviado' => 'Enviado', 'sin_coincidencias' => 'Sin coincidencias', 'error' => 'Error'], [], false, ['enviado', 'sin_coincidencias', 'error']);
+        DeclaradorEstados::declarar('cc_alerta_envio_cliente', ['incluido' => 'Incluido'], [], false, ['incluido']);
         Numeracion::firstOrCreate(['codigo' => 'cc_recibo'], ['nombre' => 'Recibo de cobranza', 'descripcion' => 'Número de los recibos con que los clientes pagan sus facturas.', 'prefijo' => 'R-',
             'longitud' => 8, 'siguiente_numero' => 1, 'estado_id' => Estado::idDe('numeracion', 'activo')]);
         RegistradorPermisos::registrar('cuenta_corriente', 'Cuenta corriente', 'activo', [
@@ -24,8 +28,10 @@ class CuentaCorrienteSeeder extends Seeder
             'cuenta_corriente.exportar' => 'Exportar la cuenta corriente a Excel y PDF',
             'cuenta_corriente.recibos.emitir' => 'Emitir recibos de cobranza e imputarlos a facturas',
             'cuenta_corriente.recibos.anular' => 'Anular un recibo (con motivo)',
+            'cuenta_corriente.alertas.ver' => 'Ver las alertas programadas de saldo y su bitácora',
+            'cuenta_corriente.alertas.gestionar' => 'Crear, editar, pausar y enviar alertas de saldo',
         ]);
         RegistradorPermisos::conceder('operador', ['cuenta_corriente.ver']);
-        RegistradorPermisos::conceder('gerente', ['cuenta_corriente.ver', 'cuenta_corriente.exportar', 'cuenta_corriente.recibos.emitir', 'cuenta_corriente.recibos.anular']);
+        RegistradorPermisos::conceder('gerente', ['cuenta_corriente.ver', 'cuenta_corriente.exportar', 'cuenta_corriente.recibos.emitir', 'cuenta_corriente.recibos.anular', 'cuenta_corriente.alertas.ver', 'cuenta_corriente.alertas.gestionar']);
     }
 }
