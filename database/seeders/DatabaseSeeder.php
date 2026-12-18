@@ -50,6 +50,7 @@ class DatabaseSeeder extends Seeder
             AereoLiquidacionesSeeder::class,
             IntegracionColaSeeder::class,
             MantenimientoAmpliadoSeeder::class,
+            CuentaCorrienteSeeder::class,
         ]);
     }
 }
