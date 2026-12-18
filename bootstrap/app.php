@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('web', \App\Nucleo\Idioma\FijarIdioma::class);
         // Clave inicial/temporal: obliga a cambiarla antes de usar el sistema.
         $middleware->appendToGroup('web', \App\Modulos\Administracion\Http\Middleware\ExigirCambioClave::class);
+        // Roles que exigen segundo factor (TOTP) y todavia no lo activaron: solo pueden ir a activarlo.
+        $middleware->appendToGroup('web', \App\Modulos\Administracion\Http\Middleware\ExigirSegundoFactor::class);
         // Quien ya inició sesion y entra a /login va al panel.
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('panel'));

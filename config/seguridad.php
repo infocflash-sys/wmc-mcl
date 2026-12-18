@@ -21,4 +21,10 @@ return [
 
     // Pedidos POST por minuto y por IP a login y recuperacion de clave.
     'max_posts_por_minuto' => (int) env('SEGURIDAD_MAX_POSTS_MINUTO', 20),
+
+    // Segundo factor (TOTP): obligatorio para estos roles; el resto puede activarlo desde Mi cuenta.
+    'segundo_factor_obligatorio' => (bool) env('SEGURIDAD_SEGUNDO_FACTOR_OBLIGATORIO', true),
+    'segundo_factor_roles' => ['administrador', 'gerente'],
+    // Fallos del segundo paso antes de frenar (por usuario e IP, ventana de 1 minuto).
+    'segundo_factor_max_intentos' => (int) env('SEGURIDAD_SEGUNDO_FACTOR_MAX_INTENTOS', 5),
 ];

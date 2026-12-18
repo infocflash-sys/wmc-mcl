@@ -62,7 +62,9 @@ class AutenticacionController extends Controller
             'estado_id' => Estado::idDe('usuario', 'activo'),
         ];
 
-        if (! Auth::attempt($credenciales, $peticion->boolean('recordarme'))) {
+        // Se validan las credenciales SIN abrir sesion todavia: si el usuario tiene segundo factor, falta el codigo.
+        $usuario = Auth::validate($credenciales) ? Auth::getProvider()->retrieveByCredentials($credenciales) : null;
+        if (! $usuario) {
             RateLimiter::hit($limite, self::VENTANA_SEG);
             RateLimiter::hit('fallos-ip|' . $peticion->ip(), 900);   // fallos de la IP (15 min) -> exigen captcha
             ServicioAuditoria::registrar('login_fallido', 'usuarios', $existente?->id, null, ['email' => $datos['email']]);
@@ -73,9 +75,23 @@ class AutenticacionController extends Controller
         }
 
         RateLimiter::clear($limite);
-        Auth::user()->forceFill(['intentos_fallidos' => 0])->saveQuietly();
+        $usuario->forceFill(['intentos_fallidos' => 0])->saveQuietly();
+
+        // Con segundo factor activo: la sesion queda "pendiente" (solo el id, vence en 10 min) hasta verificar el codigo.
+        if (app(\App\Modulos\Administracion\Servicios\SegundoFactor::class)->activo($usuario)) {
+            $peticion->session()->put('segundo_factor_pendiente', ['id' => $usuario->id, 'recordar' => $peticion->boolean('recordarme'), 'vence' => now()->addMinutes(10)->timestamp]);
+
+            return redirect()->route('login.segundo_factor');
+        }
+
+        return $this->abrirSesion($peticion, $usuario, $peticion->boolean('recordarme'));
+    }
+
+    /** Abre la sesion del usuario ya verificado (clave y, si corresponde, segundo factor): regenera la sesion, anota el acceso y audita. */
+    public function abrirSesion(Request $peticion, Usuario $usuario, bool $recordar): RedirectResponse
+    {
+        Auth::login($usuario, $recordar);
         $peticion->session()->regenerate();             // evita fijacion de sesion
-        $usuario = Auth::user();
         $usuario->forceFill(['ultimo_acceso_en' => now()])->save();   // no genera auditoria (campo ignorado)
         ServicioAuditoria::registrar('login', 'usuarios', $usuario->id);
 

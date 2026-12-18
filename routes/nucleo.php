@@ -2,6 +2,7 @@
 
 use App\Modulos\Administracion\Http\Controllers\AuditoriaRegistroController;
 use App\Modulos\Administracion\Http\Controllers\CuentaController;
+use App\Modulos\Administracion\Http\Controllers\SegundoFactorCuentaController;
 use App\Nucleo\Http\CorreccionController;
 use App\Nucleo\Http\PanelController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,12 @@ Route::get('/', PanelController::class)->name('panel');
 // Cuenta propia: cada usuario cambia su clave, sin permiso especial
 Route::get('/cuenta/clave', [CuentaController::class, 'formularioClave'])->name('cuenta.clave');
 Route::post('/cuenta/clave', [CuentaController::class, 'guardarClave'])->name('cuenta.clave.guardar');
+
+// Segundo factor (TOTP) propio: alta con QR, codigos de respaldo y baja (si el rol no lo exige)
+Route::get('/cuenta/segundo-factor', [SegundoFactorCuentaController::class, 'mostrar'])->name('cuenta.segundo_factor');
+Route::post('/cuenta/segundo-factor/activar', [SegundoFactorCuentaController::class, 'activar'])->name('cuenta.segundo_factor.activar');
+Route::post('/cuenta/segundo-factor/respaldo', [SegundoFactorCuentaController::class, 'regenerar'])->name('cuenta.segundo_factor.regenerar');
+Route::post('/cuenta/segundo-factor/desactivar', [SegundoFactorCuentaController::class, 'desactivar'])->name('cuenta.segundo_factor.desactivar');
 
 // Ficha de auditoria de UN registro (antes/despues campo por campo) y reversion segura de correcciones
 Route::get('/auditoria/{tabla}/{id}', [AuditoriaRegistroController::class, 'show'])->where('tabla', '[a-z_]+')->whereNumber('id')

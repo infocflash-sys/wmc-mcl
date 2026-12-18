@@ -96,6 +96,7 @@
                         <small class="suave">{{ $misRoles ?: 'Sin roles' }}</small>
                     </div>
                     <a href="{{ route('cuenta.clave') }}">@include('componentes.icono', ['n' => 'llave'])<span>Cambiar mi clave</span></a>
+                    <a href="{{ route('cuenta.segundo_factor') }}">@include('componentes.icono', ['n' => 'llave'])<span>Segundo factor</span></a>
                     <form method="POST" action="{{ route('logout') }}">@csrf <button type="submit" class="salir">@include('componentes.icono', ['n' => 'salir'])<span>Cerrar sesión</span></button></form>
                 </div>
             </details>

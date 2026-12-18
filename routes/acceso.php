@@ -2,6 +2,7 @@
 
 use App\Modulos\Administracion\Http\Controllers\AutenticacionController;
 use App\Modulos\Administracion\Http\Controllers\RecuperacionClaveController;
+use App\Modulos\Administracion\Http\Controllers\SegundoFactorIngresoController;
 use App\Nucleo\Seguridad\Captcha;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,9 @@ Route::get('/idioma/{codigo}', [\App\Nucleo\Idioma\IdiomaController::class, 'cam
 Route::middleware('guest')->group(function () use ($limitePorMinuto) {
     Route::get('/login', [AutenticacionController::class, 'mostrarLogin'])->name('login');
     Route::post('/login', [AutenticacionController::class, 'ingresar'])->middleware([$limitePorMinuto, 'anti_bots'])->name('login.ingresar');
+    // Segundo paso del ingreso (codigo TOTP o de respaldo); limite por usuario+IP dentro del controlador
+    Route::get('/login/segundo-factor', [SegundoFactorIngresoController::class, 'mostrar'])->name('login.segundo_factor');
+    Route::post('/login/segundo-factor', [SegundoFactorIngresoController::class, 'verificar'])->middleware([$limitePorMinuto, 'anti_bots'])->name('login.segundo_factor.verificar');
     // Imagen del captcha (SVG de un solo uso, sin texto legible)
     Route::get('/captcha', fn () => response(Captcha::generar(), 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'no-store']))
         ->middleware('throttle:30,1')->name('captcha');

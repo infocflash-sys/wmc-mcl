@@ -25,13 +25,13 @@ class Usuario extends Authenticatable
     protected string $entidadEstados = 'usuario';
 
     protected $fillable = ['nombre', 'email', 'clave', 'estado_id', 'cliente_id', 'ultimo_acceso_en', 'debe_cambiar_clave', 'clave_cambiada_en', 'intentos_fallidos'];
-    protected $hidden = ['clave', 'recordar_token'];
+    protected $hidden = ['clave', 'recordar_token', 'totp_secreto'];
 
     /** Campos que no se escriben en la auditoria (se anota '[modificado]'). */
-    protected array $auditoriaEnmascarar = ['clave'];
+    protected array $auditoriaEnmascarar = ['clave', 'totp_secreto'];
 
     /** Cambios que no merecen un renglon de auditoria (ruido de cada ingreso). */
-    protected array $auditoriaIgnorar = ['ultimo_acceso_en', 'recordar_token', 'intentos_fallidos'];
+    protected array $auditoriaIgnorar = ['ultimo_acceso_en', 'recordar_token', 'intentos_fallidos', 'totp_ultimo_paso'];
 
     /** Permisos efectivos ya calculados en esta peticion. */
     private ?array $permisosCache = null;
@@ -43,6 +43,8 @@ class Usuario extends Authenticatable
             'ultimo_acceso_en' => 'datetime',
             'clave_cambiada_en' => 'datetime',
             'debe_cambiar_clave' => 'boolean',
+            'totp_secreto' => 'encrypted',       // el secreto del segundo factor se guarda cifrado
+            'totp_confirmado_en' => 'datetime',
         ];
     }
 

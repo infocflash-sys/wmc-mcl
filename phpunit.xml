@@ -34,6 +34,7 @@
         <env name="SEGURIDAD_CAPTCHA_TRAS_FALLOS" value="99"/>
         <env name="SEGURIDAD_EXIGIR_TOKEN_FORMULARIO" value="false"/>
         <env name="SEGURIDAD_TIEMPO_MINIMO_FORMULARIO" value="0"/>
+        <env name="SEGURIDAD_SEGUNDO_FACTOR_OBLIGATORIO" value="false"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
