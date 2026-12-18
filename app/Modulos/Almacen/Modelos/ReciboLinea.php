@@ -14,7 +14,7 @@ class ReciboLinea extends Model
     protected $table = 'alm_recibo_lineas';
     protected string $entidadEstados = 'alm_recibo_linea';
 
-    protected $fillable = ['recibo_id', 'orden', 'embalaje', 'cantidad', 'largo_cm', 'ancho_cm', 'alto_cm', 'cbm', 'peso_kg', 'mercancia_peligrosa', 'baterias_litio', 'ubicacion', 'observaciones', 'estado_id'];
+    protected $fillable = ['recibo_id', 'orden', 'embalaje', 'cantidad', 'largo_cm', 'ancho_cm', 'alto_cm', 'cbm', 'peso_kg', 'peso_original', 'peso_unidad', 'largo_original', 'ancho_original', 'alto_original', 'medida_unidad', 'mercancia_peligrosa', 'baterias_litio', 'ubicacion', 'observaciones', 'estado_id'];
 
     /** Conversiones: banderas verdadero/falso. */
     protected function casts(): array

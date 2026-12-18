@@ -21,7 +21,7 @@
             <div><label>Embalaje</label><input name="embalaje" maxlength="30" placeholder="SKID, BOX..."></div>
             <div><label>Cantidad</label><input type="number" name="cantidad" min="1" value="1" required></div>
             <div><label>Largo</label><input type="number" step="0.01" name="largo_cm"></div><div><label>Ancho</label><input type="number" step="0.01" name="ancho_cm"></div><div><label>Alto</label><input type="number" step="0.01" name="alto_cm"></div>
-            <div><label>Kg</label><input type="number" step="0.001" name="peso_kg"></div><div><label>Ubicación</label><input name="ubicacion" maxlength="60"></div>
+            <div><label>Peso</label><input type="number" step="0.001" name="peso_kg"></div><div><label>Unidad de peso</label><select name="unidad_peso"><option value="kg">kg</option><option value="lb">lb (se convierte a kg)</option></select></div><div><label>Unidad de medidas</label><select name="unidad_medida"><option value="cm">cm</option><option value="in">in (se convierte a cm)</option></select></div><div><label>Ubicación</label><input name="ubicacion" maxlength="60"></div>
             <div><label><input type="checkbox" name="mercancia_peligrosa" value="1"> DG</label> <label><input type="checkbox" name="baterias_litio" value="1"> Litio</label></div>
             <div><button class="boton">Agregar</button></div>
         </form>

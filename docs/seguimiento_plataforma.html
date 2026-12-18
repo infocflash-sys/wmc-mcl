@@ -42,7 +42,7 @@
     <div class="kpi"><b>172</b><span>pruebas automáticas OK (1.693 aserciones)</span></div>
     <div class="kpi"><b>159 / 159</b><span>colecciones de MCL cargadas en la base local, con el mismo conteo</span></div>
     <div class="kpi"><b>522.679</b><span>filas reales cargadas (395.103 principales + 127.576 hijas)</span></div>
-    <div class="kpi"><b>16 de 18</b><span>defectos de MCL corregidos y probados (#3 y #4 ya; #1, #2, #5, #7, #9, #10, #11, #12, #14, #15, #16 y #17 cerrados el 18/12; faltan #12 en otras bitácoras y #17 en almacén)</span></div>
+    <div class="kpi"><b>17 de 18</b><span>defectos de MCL corregidos y probados; #12 (auditoría) casi completo: falta solo el historial que vive dentro de cada guía. #16 y #14 quedan con su pieza lista y sin conectar a todas las integraciones y formularios</span></div>
     <div class="kpi"><b>0</b><span>escrituras a Firebase: la referencia es solo lectura</span></div>
   </div>
 </header>
@@ -90,7 +90,7 @@
       <td><ul><li>El maestro de clientes está repartido en 5 lugares.</li><li>Zonas horarias mezcladas (#18).</li></ul></td>
       <td><ul><li>Un solo maestro de clientes con ficha completa: contactos, direcciones, notas y configuración aérea.</li><li>Aerolíneas con prefijo AWB y aeropuertos con zona horaria propia.</li></ul></td>
       <td><ul><li>Cada aeropuerto declara su zona; todo se guarda en UTC y se muestra en hora local.</li><li>Unificación de los 5 orígenes de clientes: en curso (conciliación).</li></ul></td>
-      <td><span class="chip ok">Hecho</span> <span class="chip par">unificación en curso</span></td></tr>
+      <td><span class="chip ok">Hecho</span> <span class="chip ok">unificación hecha (4 clientes de bodega, 79 contactos, 24 direcciones, 77 partes)</span></td></tr>
 
     <tr><td class="mod">Aéreo núcleo: vuelos, bookings, guías, recepciones y bultos</td>
       <td><ul><li>Booking sin estado real (#3); despacho del vuelo no se propaga a las guías: 915 guías sin despachar en vuelos cerrados (#4).</li><li>Cobrables absurdos: 276.466 kg contra 2.885 brutos (#6).</li><li>Sin integridad referencial: bookings sin vuelo, recepciones sin booking (#8).</li></ul></td>
@@ -235,10 +235,10 @@
     <tr><td>8</td><td>Integridad referencial rota</td><td>Claves foráneas, CHECK y anulación en vez de borrado</td><td><span class="chip ok">Hecho</span></td></tr>
     <tr><td>13</td><td>Estados y banderas mezclados</td><td>Un estado tipado por entidad</td><td><span class="chip ok">Hecho</span></td></tr>
     <tr><td>18</td><td>Zona horaria</td><td>UTC y zona declarada por aeropuerto</td><td><span class="chip ok">Hecho</span></td></tr>
-    <tr><td>10</td><td>Holds abandonados</td><td>Estados y foto hechos; falta SLA y alertas</td><td><span class="chip par">Parcial</span></td></tr>
-    <tr><td>12</td><td>Auditoría inconsistente</td><td>Auditoría única e inmutable hecha; falta absorber los logs históricos de MCL</td><td><span class="chip par">Parcial</span></td></tr>
-    <tr><td>1, 2, 5, 7, 11</td><td>Sin cobranza aérea; almacén con dos fuentes de verdad; cargos duplicados; facturas anuladas sin reemplazo; fecha de factura retroactiva</td><td>Diseñado para tarifario, liquidación y facturación</td><td><span class="chip pen">Pendiente</span></td></tr>
-    <tr><td>9, 14, 15, 16, 17</td><td>ULD sin cerrar; datos de prueba en producción; pendientes viejos de facturar; integraciones frágiles; pesos y medidas sin unidad</td><td>Operación aérea, almacén e integraciones</td><td><span class="chip pen">Pendiente</span></td></tr>
+    <tr><td>10</td><td>Holds abandonados</td><td>Tablero con semáforo: en plazo (hasta 3 días), vencido, abandonado (más de 14); plazos propios, MCL no tiene SLA</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>12</td><td>Auditoría inconsistente</td><td>Log único e inmutable; absorbidos 2.214 cambios de bookings, 36.015 eventos de AWB y 5.645 borrados de MCL (sin correos ni contenido). Falta el historial que vive dentro de cada guía</td><td><span class="chip par">Casi completo</span></td></tr>
+    <tr><td>1, 2, 5, 7, 11</td><td>Sin cobranza aérea; almacén con dos fuentes de verdad; cargos duplicados; facturas anuladas sin reemplazo; fecha de factura retroactiva</td><td>Liquidación aérea con cobros, notas de crédito, anulación con reemplazo y fecha de emisión inmutable; un solo circuito cargo → liquidación en almacén; unicidad de cargo</td><td><span class="chip ok">Hecho</span></td></tr>
+    <tr><td>9, 14, 15, 16, 17</td><td>ULD sin cerrar; datos de prueba en producción; pendientes viejos de facturar; integraciones frágiles; pesos y medidas sin unidad</td><td>ULD abierta bloquea el cierre del vuelo; clientes de prueba marcados y fechas plausibles; tablero de pendientes con antigüedad; cola de integraciones con reintentos y resolución manual; valor original y unidad en bultos y líneas de recibo</td><td><span class="chip ok">Hecho</span></td></tr>
   </table>
 </section>
 
@@ -280,6 +280,7 @@
   <h2>5 · Bitácora de avance (se agrega una línea al cerrar cada tarea)</h2>
   <table>
     <tr><th>Fecha</th><th>Módulo</th><th>Qué se hizo</th></tr>
+    <tr><td>18/12</td><td>Defectos y conciliación</td><td>#17 también en almacén (líneas de recibo con valor original y unidad); #12 ampliado: 36.015 eventos de AWB de Avianca y 5.645 borrados de la referencia al log único, sin correos ni contenido. Los pendientes de conciliación ya no se repiten por corrida (292.659 filas = 9.503 incidencias reales). Logins de Google activos; descarga de Storage (~26 GB, USD 3–4) y refresco de Firestore en pausa por decisión del usuario.</td></tr>
     <tr><td>18/12</td><td>Maestros, liquidación y defectos</td><td>Maestros cerrados (contactos, direcciones, partes, configuración aérea; 4 clientes de bodega). Liquidación aérea: borrador → emitida → cobrada, fecha de emisión inmutable, anulación con reemplazo, notas de crédito, tablero de pendientes; 659 históricas conciliadas (634 emitidas USD 1.462.501,45 y 25 anuladas), 5.093 cargos enlazados. Defectos #9 (ULD), #10 (holds), #12 (2.214 cambios históricos al log único), #14 (clientes de prueba y fechas), #16 (cola de integraciones) y #17 (original y unidad en bultos).</td></tr>
     <tr><td>14/12</td><td>Fundación</td><td>Laravel 13 y MariaDB 11.4 en Docker; usuarios, login, roles, auditoría inmutable y no-borrado en la base.</td></tr>
     <tr><td>15–16/12</td><td>Maestros y aéreo</td><td>Máquina de estados, clientes, aerolíneas, aeropuertos, y vuelos, bookings, guías, recepciones y bultos con las correcciones #3, #4, #6, #8, #13 y #18.</td></tr>
@@ -317,14 +318,14 @@
     <tr><td class="mod">Almacén y contenedores (18)</td><td>85 %</td><td>85 %</td><td><b>82 %</b></td><td>Tarifario (32 conceptos, precios por cliente), 1.041 cargos pendientes y 106 liquidaciones conciliadas; cargos automáticos de recibo/despacho (94,2 % iguales a producción). Faltan skid, envío de alertas, almacenaje por día-pallet e In/Out vs Unloading (sin regla confirmada), factura legal (conexión fiscal).</td></tr>
     <tr><td class="mod">Servicios de bodega (9)</td><td>90 %</td><td>90 %</td><td><b>85 %</b></td><td>Inspecciones 83 %, entregas 65 %; tarifario (23 conceptos), 171 de 176 cargos y 79 liquidaciones cargados; el mínimo por cargo reproduce 79 %. Faltan recargo por parada extra y mínimos por cliente (sin regla confirmada).</td></tr>
     <tr><td class="mod">Accesos y usuarios (6)</td><td>100 %</td><td>80 %</td><td><b>85 %</b></td><td>73 usuarios migrados (47 activos con su rol y cliente; 26 bloqueados porque su rol de MCL no tiene equivalente confirmado), con su rol original guardado en usuarios_referencia. Sin claves (las de MCL no se copian): el administrador fija la definitiva. Faltan decidir roles equivalentes y API keys.</td></tr>
-    <tr><td class="mod">Facturación aérea (11)</td><td>45 %</td><td>40 %</td><td><b>38 %</b></td><td>Cargos (5.871, 99,6 % de líneas iguales), tarifas y flete sí. Faltan facturas (659), notas de crédito, cobranza, revisión y redondeo.</td></tr>
+    <tr><td class="mod">Facturación aérea (11)</td><td>85 %</td><td>70 %</td><td><b>70 %</b></td><td>Cargos (5.871, 99,6 % de líneas iguales), tarifas, flete y las 659 liquidaciones (634 emitidas USD 1.462.501,45 y 25 anuladas) con sus cargos enlazados; liquidación, cobros, notas de crédito y tablero de pendientes. Falta la factura legal con la entidad fiscal (al final).</td></tr>
     <tr><td class="mod">Screening y K9 (18)</td><td>40 %</td><td>35 %</td><td><b>38 %</b></td><td>K9 y screening por booking sí; falta el agente de screening por AWB (corridas, disparadores, certificados automáticos, alertas, correos).</td></tr>
     <tr><td class="mod">Transporte y DO (21)</td><td>95 %</td><td>60 %</td><td><b>75 %</b></td><td>Órdenes de entrega y seguimiento (99 %), proveedores con alias, tarifas con vigencia (3), cola de choferes (1.398, vence a las 3 h), llegadas (87), facturas de proveedor (60, USD 189.212,91 iguales al centavo) y KPI de lectura. Sin datos personales del chofer. Faltan: lectura de facturas por IA, cálculo del costo estimado por tarifa, llegada por QR desde el celular.</td></tr>
     <tr><td class="mod">Integraciones y automatización (16)</td><td>0 %</td><td>0 %</td><td><b>0 %</b></td><td>Sincronización con Google Sheets, API v1, TusFacturas, correo, agentes. Decidido: al final.</td></tr>
     <tr><td class="mod">Avianca / Tampa (17)</td><td>90 %</td><td>85 %</td><td><b>85 %</b></td><td>194 vuelos, 2.024 guías, pallets, tarifa y 25 liquidaciones de handling (97,8 % de líneas iguales). Escalonados guardados sin aplicar (nunca se usaron); facturas enviadas a la entidad fiscal pendientes.</td></tr>
     <tr><td class="mod">KPI y costos (9)</td><td>70 %</td><td>70 %</td><td><b>70 %</b></td><td>Tableros de tiempos, metas y costos de lectura sobre el volcado kpi_*; metas inferidas (kg por tipo de ULD) y no reconstruibles con las tablas operativas.</td></tr>
     <tr><td class="mod">Productividad del personal (15)</td><td colspan="3">Fuera de alcance por decisión (datos salariales)</td><td>No se replica.</td></tr>
-    <tr><td class="mod"><b>Total ponderado por colecciones (158)</b></td><td></td><td></td><td><b>66 %</b></td><td><b>73 %</b> si se excluye Integraciones (16 colecciones, decidido al final; la facturación legal espera la conexión con la entidad fiscal).</td></tr>
+    <tr><td class="mod"><b>Total ponderado por colecciones (158)</b></td><td></td><td></td><td><b>68 %</b></td><td><b>75 %</b> si se excluye Integraciones (16 colecciones, decidido al final; la facturación legal espera la conexión con la entidad fiscal).</td></tr>
   </table>
   <p><b>Criterio y límites:</b> el porcentaje de datos se midió con conteos; el de función es una estimación mía por módulo (no hay una medición automática de «funciones»). El promedio es por cantidad de colecciones, no por importe de ingresos: por ingresos pesa más lo que falta (facturación y Tampa). Mi estimación anterior (65–70 %) era optimista; esta es la medida con criterio explícito.</p>
 </section>

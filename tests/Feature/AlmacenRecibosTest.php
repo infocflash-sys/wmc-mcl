@@ -20,6 +20,9 @@ class AlmacenRecibosTest extends TestCase
 
         $this->actingAs($admin)->post(route('almacen.recibos.linea', $r->id), ['embalaje' => 'SKID', 'cantidad' => 2, 'largo_cm' => 100, 'ancho_cm' => 100, 'alto_cm' => 100, 'peso_kg' => 300])->assertSessionHas('ok');
         $this->actingAs($admin)->post(route('almacen.recibos.linea', $r->id), ['embalaje' => 'BOX', 'cantidad' => 1, 'cbm' => 0.5, 'peso_kg' => 20])->assertSessionHas('ok');
+        $l1 = \App\Modulos\Almacen\Modelos\ReciboLinea::withoutGlobalScopes()->where('recibo_id', $r->id)->orderBy('orden')->first();
+        $this->assertSame('kg', $l1->peso_unidad);                                  // defecto #17: queda lo tipeado y su unidad
+        $this->assertEquals(300, $l1->peso_original);
         $r->refresh();
         $this->assertSame(3, (int) $r->total_cantidad);
         $this->assertSame('2.5000', $r->total_cbm);                                   // 2 x (1 m3) + 0,5

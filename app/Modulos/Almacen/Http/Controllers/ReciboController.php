@@ -7,6 +7,7 @@ use App\Modulos\Almacen\Modelos\Recibo;
 use App\Modulos\Maestros\Modelos\Cliente;
 use App\Nucleo\Estados\Estado;
 use App\Nucleo\Excepciones\OperacionNoPermitida;
+use App\Nucleo\Medidas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -56,8 +57,15 @@ class ReciboController extends Controller
         $d = $peticion->validate([
             'embalaje' => ['nullable', 'string', 'max:30'], 'cantidad' => ['required', 'integer', 'min:1'], 'largo_cm' => ['nullable', 'numeric', 'min:0'], 'ancho_cm' => ['nullable', 'numeric', 'min:0'],
             'alto_cm' => ['nullable', 'numeric', 'min:0'], 'cbm' => ['nullable', 'numeric', 'min:0'], 'peso_kg' => ['nullable', 'numeric', 'min:0'], 'ubicacion' => ['nullable', 'string', 'max:60'],
-            'mercancia_peligrosa' => ['nullable', 'boolean'], 'baterias_litio' => ['nullable', 'boolean'],
+            'mercancia_peligrosa' => ['nullable', 'boolean'], 'baterias_litio' => ['nullable', 'boolean'], 'unidad_peso' => ['nullable', 'in:kg,lb'], 'unidad_medida' => ['nullable', 'in:cm,in'],
         ]);
+        // Defecto #17: lo tipeado se guarda como original con su unidad y se convierte a kg y cm para calcular.
+        $up = $d['unidad_peso'] ?? 'kg';
+        $um = $d['unidad_medida'] ?? 'cm';
+        $f = fn (string $k) => isset($d[$k]) ? (float) $d[$k] : null;
+        $d = array_merge($d, ['peso_original' => $d['peso_kg'] ?? null, 'peso_unidad' => $up, 'peso_kg' => Medidas::aKg($f('peso_kg'), $up), 'largo_original' => $d['largo_cm'] ?? null, 'ancho_original' => $d['ancho_cm'] ?? null,
+            'alto_original' => $d['alto_cm'] ?? null, 'medida_unidad' => $um, 'largo_cm' => Medidas::aCm($f('largo_cm'), $um), 'ancho_cm' => Medidas::aCm($f('ancho_cm'), $um), 'alto_cm' => Medidas::aCm($f('alto_cm'), $um)]);
+        unset($d['unidad_peso'], $d['unidad_medida']);
         try {
             Recibo::findOrFail($id)->agregarLinea($d + ['mercancia_peligrosa' => $peticion->boolean('mercancia_peligrosa'), 'baterias_litio' => $peticion->boolean('baterias_litio')]);
         } catch (OperacionNoPermitida $e) {
