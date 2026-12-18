@@ -48,6 +48,8 @@
     <div class="contenido">
         {{-- Barra superior: menu del usuario conectado (sin JavaScript: es un <details>; menu-usuario.js solo lo cierra al hacer clic afuera). --}}
         <header class="barra-sup">
+            {{-- Navegacion: ocultar/mostrar el menu lateral (amplia la vista; se recuerda) y volver a la pantalla anterior. Funcionan con js/navegacion.js; sin JS "Volver" es un enlace comun. --}}
+            <div class="nav-rapida"><button type="button" id="alternar-menu" class="btn-nav" aria-label="Ocultar o mostrar el menú lateral" title="Ocultar / mostrar menú">☰</button><a href="{{ url()->previous(route('panel')) }}" class="btn-nav" data-volver data-sin-espera>← Volver</a></div>
             @php $yo = auth()->user(); $misRoles = $yo->roles()->wherePivot('estado_id', \App\Nucleo\Estados\Estado::idDe('asignacion', 'activo'))->pluck('roles.nombre')->implode(', '); @endphp
             {{-- Buscador del menu: filtra, por coincidencia de caracteres, solo lo que el usuario tiene permiso de ver. Funciona con buscador-menu.js; sin JS el menu lateral sigue ahi. --}}
             @php
@@ -113,6 +115,8 @@
 </div>
 @endauth
 <script src="{{ asset('js/formularios.js') }}" defer></script>
+<script src="{{ asset('js/espera.js') }}" defer></script>
+<script src="{{ asset('js/navegacion.js') }}" defer></script>
 <script src="{{ asset('js/menu-usuario.js') }}" defer></script>
 <script src="{{ asset('js/buscador-menu.js') }}" defer></script>
 </body>

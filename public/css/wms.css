@@ -16,4 +16,6 @@
 @import url("etiquetas-avisos.css");
 @import url("seguimiento.css");          /* linea de tiempo, progreso */
 @import url("dialogos-paginacion.css");
+@import url("navegacion.css");            /* volver y ocultar menu lateral */
+@import url("espera.css");                /* rueda de espera "Actualizando Datos..." */
 @import url("responsive.css");           /* siempre ultimo: pantallas angostas e impresion */

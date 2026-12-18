@@ -24,7 +24,7 @@ class LibroCuentaCorriente
     /** Movimientos de un cliente (todos, ordenados), cada uno con tipo, numero, detalle, debe, haber y si afecta el saldo. */
     public function movimientos(int $clienteId): Collection
     {
-        return $this->facturas($clienteId)->concat($this->cobros($clienteId))->concat($this->notas($clienteId))
+        return $this->facturas($clienteId)->concat($this->cobros($clienteId))->concat($this->recibos($clienteId))->concat($this->notas($clienteId))
             ->sortBy(fn ($m) => sprintf('%s|%d|%08d', $m['fecha'], $m['orden'], $m['id']))->values();
     }
 
@@ -61,13 +61,27 @@ class LibroCuentaCorriente
     /** Recibos: cobros vigentes de liquidaciones aereas (los anulados quedan como rastro sin mover el saldo). */
     private function cobros(int $clienteId): Collection
     {
-        return DB::table('aereo_cobros as c')->join('aereo_liquidaciones as l', 'l.id', '=', 'c.liquidacion_id')->join('estados as e', 'e.id', '=', 'c.estado_id')->where('l.cliente_id', $clienteId)
+        return DB::table('aereo_cobros as c')->join('aereo_liquidaciones as l', 'l.id', '=', 'c.liquidacion_id')->join('estados as e', 'e.id', '=', 'c.estado_id')->where('l.cliente_id', $clienteId)->whereNull('c.recibo_id')
             ->selectRaw('c.id, c.fecha, c.monto, c.medio, c.referencia, l.numero liquidacion, e.codigo estado')->get()->map(function ($c) {
                 $anulado = $c->estado === 'anulado';
 
                 return ['id' => $c->id, 'fecha' => substr((string) $c->fecha, 0, 10), 'orden' => 2, 'tipo' => 'Recibo', 'origen' => 'Cobro', 'numero' => 'COBRO-' . $c->id,
                     'detalle' => 'Cobro (' . $c->medio . ($c->referencia ? ' ' . $c->referencia : '') . ') de ' . $c->liquidacion . ($anulado ? ' — ANULADO' : ''), 'debe' => 0.0, 'haber' => $anulado ? 0.0 : round((float) $c->monto, 2), 'vence' => null, 'anulado' => $anulado];
             });
+    }
+
+    /** Recibos de cobranza vigentes: una fila por recibo con su total (imputado a facturas y a cuenta); los anulados quedan como rastro sin mover el saldo. */
+    private function recibos(int $clienteId): Collection
+    {
+        return \App\Modulos\CuentaCorriente\Modelos\Recibo::withoutGlobalScopes()->where('cliente_id', $clienteId)->with(['estado', 'pagos', 'imputaciones.liquidacion'])->get()->map(function ($r) {
+            $anulado = $r->estaEn('anulado');
+            $medios = $r->pagos->map(fn ($p) => $p->medio . ($p->referencia ? ' ' . $p->referencia : ''))->implode(', ');
+            $facturas = $r->imputaciones->map(fn ($i) => $i->liquidacion->numero)->implode(', ');
+            $detalle = 'Recibo (' . $medios . ')' . ($facturas ? ' imputado a ' . $facturas : '') . ($r->aCuenta() > 0.00005 ? ' · a cuenta ' . number_format($r->aCuenta(), 2, ',', '.') : '') . ($anulado ? ' — ANULADO' : '');
+
+            return ['id' => $r->id, 'recibo_id' => $r->id, 'fecha' => $r->fecha->toDateString(), 'orden' => 2, 'tipo' => 'Recibo', 'origen' => 'Recibo', 'numero' => $r->numero,
+                'detalle' => $detalle, 'debe' => 0.0, 'haber' => $anulado ? 0.0 : round((float) $r->total, 2), 'vence' => null, 'anulado' => $anulado];
+        });
     }
 
     /** Notas de credito de liquidaciones aereas: acreditan al cliente. */

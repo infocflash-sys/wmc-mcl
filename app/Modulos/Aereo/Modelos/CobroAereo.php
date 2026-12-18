@@ -14,7 +14,7 @@ class CobroAereo extends Model
 
     protected $table = 'aereo_cobros';
     protected string $entidadEstados = 'aereo_cobro';
-    protected $fillable = ['liquidacion_id', 'fecha', 'monto', 'medio', 'referencia', 'motivo_anulacion', 'estado_id', 'origen_id'];
+    protected $fillable = ['liquidacion_id', 'recibo_id', 'fecha', 'monto', 'medio', 'referencia', 'motivo_anulacion', 'estado_id', 'origen_id'];
 
     /** Fecha del cobro. */
     protected function casts(): array

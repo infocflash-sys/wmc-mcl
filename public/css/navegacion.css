@@ -1,0 +1,10 @@
+/*
+ * WMS MCL · NAVEGACION: botones "Volver" y "ocultar menu" de la barra superior, y la vista ampliada cuando el menu lateral esta oculto.
+ */
+.nav-rapida { grid-column: 1; display: flex; gap: 8px; pointer-events: auto; justify-self: start; }
+.btn-nav { height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 40px; border: 1px solid var(--linea); background: rgba(255,255,255,.88); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(16,24,40,.12); color: var(--texto); font: 600 14px var(--fuente); cursor: pointer; }
+.btn-nav:hover { background: #fff; border-color: #b9cdf3; text-decoration: none; }
+/* Menu oculto: el contenido y la barra superior ocupan todo el ancho. */
+.app.menu-oculto .menu { display: none; }
+.app.menu-oculto main, .app.menu-oculto .barra-sup { max-width: none; }
+@media print { .nav-rapida { display: none; } }
