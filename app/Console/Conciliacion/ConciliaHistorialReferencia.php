@@ -43,5 +43,66 @@ class ConciliaHistorialReferencia
         }
         $lote && DB::table('auditoria_movimientos')->insert($lote);
         $this->ctx->contar('auditoria_movimientos', 'historial_referencia', $n + count($lote));
+        $this->eventosDeAwb();
+        $this->borradosDeLaReferencia();
+    }
+
+    /** Graba un lote de movimientos del historial (si tiene filas) y devuelve cuantos grabo. */
+    private function grabar(array $lote): int
+    {
+        $lote && DB::table('auditoria_movimientos')->insert($lote);
+
+        return count($lote);
+    }
+
+    /**
+     * Eventos por AWB de Avianca (`av_awb_bitacoras`: do_created, pallet_tag_edited...). Se guarda el evento, el detalle, el AWB y el vuelo; el correo
+     * de quien lo hizo NO se copia (dato personal de la referencia).
+     */
+    private function eventosDeAwb(): void
+    {
+        $hechas = DB::table('auditoria_movimientos')->where('evento', 'historial_referencia')->where('entidad', 'av_awb_bitacoras')->pluck('motivo')->flip()->all();
+        $vuelos = DB::table('avi_vuelos')->whereNotNull('origen_id')->pluck('id', 'origen_id')->all();
+        $lote = [];
+        $n = 0;
+        foreach (DB::table('av_awb_bitacoras')->orderBy('id')->cursor() as $b) {
+            $marca = 'Historial de la referencia (av_awb:' . $b->id . ')';
+            if (isset($hechas[$marca])) {
+                continue;
+            }
+            $lote[] = ['usuario_id' => null, 'evento' => 'historial_referencia', 'entidad' => 'av_awb_bitacoras', 'entidad_id' => $vuelos[$b->vuelo_id_origen ?? ''] ?? null, 'valores_anteriores' => null,
+                'valores_nuevos' => json_encode(['evento' => $b->event, 'detalle' => $b->detail, 'awb' => $b->awb_numero], JSON_UNESCAPED_UNICODE), 'motivo' => $marca, 'direccion_ip' => null, 'agente_usuario' => null,
+                'ruta' => 'conciliar:referencia', 'created_at' => $b->timestamp ? substr($b->timestamp, 0, 19) : now()];
+            if (count($lote) >= 500) {
+                $n += $this->grabar($lote);
+                $lote = [];
+            }
+        }
+        $this->ctx->contar('auditoria_movimientos', 'historial_av_awb', $n + $this->grabar($lote));
+    }
+
+    /**
+     * Borrados fisicos de la referencia (`mant_deletion_bitacora`): quedan como historial (que coleccion, que documento y cuando). El contenido del
+     * documento borrado, el usuario y el correo NO se copian (pueden traer datos personales).
+     */
+    private function borradosDeLaReferencia(): void
+    {
+        $hechas = DB::table('auditoria_movimientos')->where('evento', 'historial_referencia')->where('entidad', 'mant_deletion_bitacora')->pluck('motivo')->flip()->all();
+        $lote = [];
+        $n = 0;
+        foreach (DB::table('mant_deletion_bitacora')->orderBy('id')->cursor() as $b) {
+            $marca = 'Historial de la referencia (borrado:' . $b->id . ')';
+            if (isset($hechas[$marca])) {
+                continue;
+            }
+            $lote[] = ['usuario_id' => null, 'evento' => 'historial_referencia', 'entidad' => 'mant_deletion_bitacora', 'entidad_id' => null, 'valores_anteriores' => null,
+                'valores_nuevos' => json_encode(['coleccion' => $b->collection ?? $b->coleccion, 'documento' => $b->documento_id ?? $b->doc_id, 'motivo_referencia' => $b->motivo], JSON_UNESCAPED_UNICODE),
+                'motivo' => $marca, 'direccion_ip' => null, 'agente_usuario' => null, 'ruta' => 'conciliar:referencia', 'created_at' => ($b->borrado_en_ts ?? $b->cuando) ? substr($b->borrado_en_ts ?? $b->cuando, 0, 19) : now()];
+            if (count($lote) >= 500) {
+                $n += $this->grabar($lote);
+                $lote = [];
+            }
+        }
+        $this->ctx->contar('auditoria_movimientos', 'historial_borrados', $n + $this->grabar($lote));
     }
 }
