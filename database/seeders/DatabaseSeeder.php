@@ -52,6 +52,7 @@ class DatabaseSeeder extends Seeder
             MantenimientoAmpliadoSeeder::class,
             CuentaCorrienteSeeder::class,
             SegundoFactorSeeder::class,
+            ScreeningCorreosSeeder::class,
         ]);
     }
 }

@@ -9,3 +9,6 @@ Artisan::command('inspire', function () {
 
 // Alertas de saldo de la cuenta corriente: cada 15 minutos revisa que reglas tocan (requiere el cron "php artisan schedule:run" cada minuto).
 \Illuminate\Support\Facades\Schedule::command('alertas:enviar')->everyFifteenMinutes()->withoutOverlapping();
+
+// Screening por AWB: reintenta cada 15 minutos las lineas pendientes cuya espera ya vencio.
+\Illuminate\Support\Facades\Schedule::command('screening:reintentar')->everyFifteenMinutes()->withoutOverlapping();
