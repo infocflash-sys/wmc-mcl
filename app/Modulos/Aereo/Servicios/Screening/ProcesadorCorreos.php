@@ -63,7 +63,7 @@ class ProcesadorCorreos
         $clave = $l['awb'] . '|' . ($correo->revisado_en?->format('Y-m-d H:i') ?? '') . '|' . $l['piezas'] . '|' . ($l['uld'] ?? '');
         $linea = new LineaScreening(['correo_id' => $correo->id, 'numero' => $numero, 'texto_original' => mb_substr($l['texto'], 0, 255), 'awb' => $l['awb'],
             'awb_valido' => ValidadorAwb::valido($l['awb']), 'uld' => $l['uld'], 'piezas' => $l['piezas'], 'clave_contenido' => $clave]);
-        [$estado, $motivo] = $this->decidir($linea, $correo);
+        [$estado, $motivo] = ! empty($l['distinto']) ? ['awb_distinto', 'La guía es distinta a cada lado de la coma.'] : $this->decidir($linea, $correo);
         $linea->fill(['estado_id' => Estado::idDe('scr_linea', $estado), 'motivo' => $motivo])->save();
         in_array($estado, LineaScreening::ABIERTAS, true) && $this->cola->fallo('screening', 'linea:' . $linea->id, $motivo);
     }
@@ -76,6 +76,10 @@ class ProcesadorCorreos
         }
         $r = $this->conciliador->buscar($linea->awb);
         if (! $r['booking']) {
+            // Guia de Avianca sin booking en Aereo: se controla en el modulo Avianca (MCL la marca "ignored_av" desde el 18/12), no es un error.
+            if (\App\Modulos\Avianca\Modelos\AviGuia::whereRaw("replace(awb_numero, '-', '') = ?", [$linea->awb])->exists()) {
+                return ['ignorada_av', 'Guía de Avianca sin booking en Aéreo: se controla en el módulo Avianca.'];
+            }
             $linea->sugerencia = $r['sugerencia'];
 
             // Un AWB con digito verificador incorrecto y sin coincidencia exacta casi seguro es un error de tipeo del certificado.

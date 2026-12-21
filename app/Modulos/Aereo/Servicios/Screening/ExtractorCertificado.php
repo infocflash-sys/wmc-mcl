@@ -27,7 +27,9 @@ class ExtractorCertificado
             }
             $uld = preg_match('/^([A-Z]{3})\s+([A-Z0-9]{3,8})\s+\d+\s*,/', $texto, $u) ? $u[1] . $u[2] : null;
             $formato ??= $uld ? 'uld' : 'awb';
-            $lineas[] = ['texto' => $texto, 'awb' => $awb, 'uld' => $uld, 'piezas' => (int) $m[2]];
+            // Formato AWB "<AWB> n, <AWB> n PCS": las dos guias deben ser la misma; si difieren, el certificado esta mal armado (MCL lo marca desde el 18/12).
+            $izquierda = preg_match('/^(\d{3}\s*[-–—]*\s*\d{8}|\d{11})\s+\d+\s*,/u', $texto, $i) ? ValidadorAwb::normalizar($i[1]) : null;
+            $lineas[] = ['texto' => $texto, 'awb' => $awb, 'uld' => $uld, 'piezas' => (int) $m[2], 'distinto' => $izquierda !== null && $izquierda !== $awb];
         }
 
         return [

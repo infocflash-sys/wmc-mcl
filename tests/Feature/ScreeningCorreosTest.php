@@ -172,4 +172,21 @@ class ScreeningCorreosTest extends TestCase
         $this->get('/aereo/screening-correos')->assertOk();
         $this->actingAs($this->crearUsuario())->get('/aereo/screening-correos')->assertForbidden();
     }
+/** Cambios de produccion del 18/12 (contraste 21/12): guia distinta a cada lado de la coma = error de lectura; guia de Avianca sin booking = ignorada (se controla en el modulo AV). */
+    public function test_guia_distinta_y_avianca_ignorada(): void
+    {
+        $a = $this->awb('045', 1000001);
+        $b = $this->awb('045', 2000002);
+        $c = app(ProcesadorCorreos::class)->recibir('d-1', 'x', "{$a} 42, {$b} 19 PCS\n");
+        $this->assertTrue($c->lineas[0]->estaEn('awb_distinto'));
+        $this->assertTrue($c->estaEn('con_pendientes'));
+
+        $av = $this->awb('729', 3000003);
+        $vuelo = \App\Modulos\Avianca\Modelos\AviVuelo::create(['numero_vuelo' => 'AV1', 'estado_id' => Estado::idDe('avi_vuelo', 'abierto')]);
+        \App\Modulos\Avianca\Modelos\AviGuia::create(['vuelo_id' => $vuelo->id, 'awb_numero' => substr($av, 0, 3) . '-' . substr($av, 3), 'piezas' => 5, 'estado_id' => Estado::idDe('avi_guia', 'activa')]);
+        $c2 = app(ProcesadorCorreos::class)->recibir('d-2', 'x', $this->cuerpo([[$av, 5]]));
+        $this->assertTrue($c2->lineas[0]->estaEn('ignorada_av'));
+        $this->assertTrue($c2->estaEn('procesado'));
+        $this->assertSame(0, TareaIntegracion::where('referencia', 'like', 'linea:%')->where('referencia', 'linea:' . $c2->lineas[0]->id)->count());
+    }
 }
