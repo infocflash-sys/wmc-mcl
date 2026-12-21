@@ -27,3 +27,6 @@ Route::post('/transporte/facturas/{id}/{accion}', [FacturaController::class, 'es
 Route::get('/transporte/tarifas', [TarifaController::class, 'index'])->middleware('permiso:transporte.tarifas.ver')->name('transporte.tarifas.index');
 Route::post('/transporte/tarifas', [TarifaController::class, 'store'])->middleware('permiso:transporte.tarifas.gestionar')->name('transporte.tarifas.store');
 Route::get('/transporte/kpi', [KpiTransporteController::class, 'index'])->middleware('permiso:transporte.kpi.ver')->name('transporte.kpi.index');
+
+// Calculadora de costo estimado (GEO por viaje, COT por semana) con la tarifa vigente
+Route::get('/transporte/costos', [\App\Modulos\Transporte\Http\Controllers\CostoTransporteController::class, 'index'])->middleware('permiso:transporte.tarifas.ver')->name('transporte.costos.index');
