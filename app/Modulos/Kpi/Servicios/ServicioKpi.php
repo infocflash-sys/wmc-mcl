@@ -79,6 +79,35 @@ class ServicioKpi
             'kg_doc' => (float) ($dias->sum('kg_doc_af') + $dias->sum('kg_doc_av')), 'kg_rec' => (float) ($dias->sum('kg_rec_af') + $dias->sum('kg_rec_av'))];
     }
 
+    /** Meses con posiciones armadas (por fecha de vuelo), el mas reciente primero. */
+    public function mesesDePosiciones(): Collection
+    {
+        return DB::table('uld_kpi_posiciones')->whereNotNull('fecha_vuelo')->selectRaw("date_format(fecha_vuelo, '%Y-%m') as mes")->groupBy('mes')->orderByDesc('mes')->pluck('mes');
+    }
+
+    /**
+     * KPI de POSICIONES de un mes: una "posicion" es un ULD/pallet de un vuelo con sus AWB y kilos. Por cliente: posiciones, AWB, piezas,
+     * kilos brutos y cobrables y kilos por posicion; por tipo de elemento (PMC, PAG...) y por destino.
+     */
+    public function posiciones(string $mes): array
+    {
+        $f = DB::table('uld_kpi_posiciones')->whereRaw("date_format(fecha_vuelo, '%Y-%m') = ?", [$mes])->get();
+        $resumen = fn (Collection $g) => ['posiciones' => $g->count(), 'awbs' => (int) $g->sum('cant_awbs'), 'piezas' => (int) $g->sum('cant_piezas'), 'gross' => round($g->sum('kilos_gross')), 'chw' => round($g->sum('kilos_chw')),
+            'kg_por_posicion' => $g->count() ? round($g->sum('kilos_chw') / $g->count()) : null];
+
+        return ['total' => $resumen($f), 'clientes' => $f->groupBy('cliente_nombre')->map(fn ($g, $c) => ['nombre' => $c ?: '(sin cliente)'] + $resumen($g))->sortByDesc('chw')->values(),
+            'tipos' => $f->groupBy('tipo_elemento')->map(fn ($g, $t) => ['nombre' => $t ?: '—'] + $resumen($g))->sortByDesc('posiciones')->values(),
+            'destinos' => $f->groupBy('destino')->map(fn ($g, $d) => ['nombre' => $d ?: '—'] + $resumen($g))->sortByDesc('posiciones')->values()];
+    }
+
+    /** SKIDS entregados a los clientes por mes (IVI, Merflex...): skids y ULD por cliente y mes, mas el total de cada mes. */
+    public function skids(): array
+    {
+        $f = DB::table('almacen_skid_mensual')->orderByDesc('mes')->get(['cliente_nombre', 'mes', 'skids', 'ulds']);
+
+        return ['meses' => $f->groupBy('mes')->map(fn ($g, $m) => ['mes' => $m, 'skids' => (int) $g->sum('skids'), 'ulds' => (int) $g->sum('ulds'), 'clientes' => $g->values()])->values()];
+    }
+
     /** Promedio de una coleccion de numeros (ignora vacios); null si no hay datos. */
     private function promedio(Collection $v): ?float
     {

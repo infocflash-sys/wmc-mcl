@@ -19,12 +19,14 @@ class KpiController extends Controller
     /** Un tablero; el mes se elige con ?mes=AAAA-MM (por defecto el mas reciente con datos). */
     public function tablero(Request $peticion, string $tablero, ServicioKpi $kpi): View
     {
-        $meses = $tablero === 'costos' ? $kpi->mesesDeCostos() : $kpi->mesesDeTiempos();
+        $meses = match ($tablero) { 'costos' => $kpi->mesesDeCostos(), 'posiciones' => $kpi->mesesDePosiciones(), default => $kpi->mesesDeTiempos() };
         $mes = preg_match('/^\d{4}-\d{2}$/', (string) $peticion->mes) ? $peticion->mes : ($meses->first() ?? now()->format('Y-m'));
         $datos = match ($tablero) {
             'tiempos' => ['t' => $kpi->tiempos($mes)],
             'metas' => ['metas' => $kpi->metas()],
             'costos' => ['c' => $kpi->costos($mes)],
+            'posiciones' => ['p' => $kpi->posiciones($mes)],
+            'skids' => ['s' => $kpi->skids()],
         };
 
         return view('kpi.' . $tablero, $datos + ['meses' => $meses, 'mes' => $mes]);
