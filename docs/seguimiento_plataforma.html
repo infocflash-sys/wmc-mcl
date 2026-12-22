@@ -39,9 +39,9 @@
   <h1>WMS MCL propio — Seguimiento de evolución</h1>
   <p class="sub">Qué hace hoy la plataforma de referencia (MCL actual), qué hace la nueva y qué se mejoró o corrigió, módulo por módulo. Regla del proyecto: se replica el QUÉ de MCL; el CÓMO lo decidimos nosotros para optimizarlo.</p>
   <div class="kpis">
-    <div class="kpi"><b>172</b><span>pruebas automáticas OK (1.693 aserciones)</span></div>
-    <div class="kpi"><b>159 / 159</b><span>colecciones de MCL cargadas en la base local, con el mismo conteo</span></div>
-    <div class="kpi"><b>522.679</b><span>filas reales cargadas (395.103 principales + 127.576 hijas)</span></div>
+    <div class="kpi"><b>OK</b><span>pruebas por tanda (la última: 25 + 11 OK); la suite completa se corre sola al final</span></div>
+    <div class="kpi"><b>161</b><span>colecciones de MCL (foto del 21/12) cargadas en la base local; 157 de 173 idénticas documento por documento</span></div>
+    <div class="kpi"><b>539.778</b><span>filas reales cargadas (398.519 principales + 141.259 hijas)</span></div>
     <div class="kpi"><b>17 de 18</b><span>defectos de MCL corregidos y probados; #12 (auditoría) casi completo: falta solo el historial que vive dentro de cada guía. #16 y #14 quedan con su pieza lista y sin conectar a todas las integraciones y formularios</span></div>
     <div class="kpi"><b>0</b><span>escrituras a Firebase: la referencia es solo lectura</span></div>
   </div>
@@ -49,7 +49,7 @@
 
 <section>
   <h2>Aviso · la producción de MCL cambia</h2>
-  <p class="sub" style="color:var(--txt)">Un equipo de soporte está actualizando la plataforma de referencia. Todo lo de este documento sobre MCL es <b>una foto con fecha</b>: el caché local es del <b>14/12/2026</b> (165 colecciones) y del <b>15/12/2026</b> (las 5 colecciones grandes que se completaron después). Las tarifas, estados y reglas relevadas pueden haber cambiado desde entonces.</p>
+  <p class="sub" style="color:var(--txt)">Un equipo de soporte está actualizando la plataforma de referencia. Todo lo de este documento sobre MCL es <b>una foto con fecha</b>: el caché local es del <b>21/12/2026</b> (refresco de solo lectura de ese día), salvo 6 colecciones grandes que siguen en la foto del <b>14/12/2026</b>. Las tarifas, estados y reglas relevadas pueden haber cambiado desde entonces.</p>
   <ul class="nota">
     <li>Antes de la migración definitiva se pide un <b>refresco de solo lectura</b> de lo que haya cambiado, con costo calculado y avisado de antemano.</li>
     <li>La conciliación se puede repetir sin duplicar nada (cada fila guarda su id de origen), así que una foto nueva se carga sin rehacer el trabajo.</li>
@@ -314,13 +314,13 @@
 </section>
 
 <section>
-  <h2>6. Contraste contra producción (18/12/2026)</h2>
-  <p>Base: las 173 colecciones de MCL agrupadas en 13 módulos (foto del 14/12). «Datos» = filas que ya están en el modelo operativo ÷ filas de origen (medido). «Función» = qué funciones de producción hace hoy la plataforma (estimación mía, criterio abajo). «Réplica» = promedio de ambos, ajustado por cuántas colecciones del módulo tienen modelo propio.</p>
+  <h2>6. Contraste contra producción (actualizado el 22/12/2026, foto del 21/12)</h2>
+  <p>Base: las 173 colecciones de MCL agrupadas en 13 módulos (foto del 21/12; 6 colecciones grandes siguen en la del 14/12). «Datos» = filas que ya están en el modelo operativo ÷ filas de origen (medido). «Función» = qué funciones de producción hace hoy la plataforma (estimación mía, criterio abajo). «Réplica» = promedio de ambos, ajustado por cuántas colecciones del módulo tienen modelo propio.</p>
   <table>
     <tr><th>Módulo (colecciones)</th><th>Datos</th><th>Función</th><th>Réplica</th><th>Qué falta</th></tr>
     <tr><td class="mod">Aéreo núcleo (18)</td><td>90 %</td><td>90 %</td><td><b>90 %</b></td><td>Holds 94 de 172 (79 sin guía), escaneos de split 75 %, manifiestos 88 %, bultos 97 %, vuelos/bookings/guías/retiros 100 %.</td></tr>
     <tr><td class="mod">Mantenimiento y auditoría (9)</td><td>n/a</td><td>90 %</td><td><b>85 %</b></td><td>El histórico de auditoría de MCL no se migra (la nueva es más completa).</td></tr>
-    <tr><td class="mod">Armado de ULD (6)</td><td>90 %</td><td>75 %</td><td><b>80 %</b></td><td>KPI de posiciones y entradas manuales; 22 ULD sin vuelo, 89 AWB sin guía.</td></tr>
+    <tr><td class="mod">Armado de ULD (6)</td><td>90 %</td><td>80 %</td><td><b>85 %</b></td><td>KPI de posiciones y 417 entradas manuales de devolución (22/12); quedan 22 ULD sin vuelo y 94 AWB sin guía, que son datos incompletos de producción.</td></tr>
     <tr><td class="mod">Almacén y contenedores (18)</td><td>85 %</td><td>85 %</td><td><b>82 %</b></td><td>Tarifario (32 conceptos, precios por cliente), 1.041 cargos pendientes y 106 liquidaciones conciliadas; cargos automáticos de recibo/despacho (94,2 % iguales a producción). Faltan skid, envío de alertas, almacenaje por día-pallet e In/Out vs Unloading (sin regla confirmada), factura legal (conexión fiscal).</td></tr>
     <tr><td class="mod">Servicios de bodega (9)</td><td>90 %</td><td>90 %</td><td><b>85 %</b></td><td>Inspecciones 83 %, entregas 65 %; tarifario (23 conceptos), 171 de 176 cargos y 79 liquidaciones cargados; el mínimo por cargo reproduce 79 %. Faltan recargo por parada extra y mínimos por cliente (sin regla confirmada).</td></tr>
     <tr><td class="mod">Accesos y usuarios (6)</td><td>100 %</td><td>80 %</td><td><b>85 %</b></td><td>73 usuarios migrados (47 activos con su rol y cliente; 26 bloqueados porque su rol de MCL no tiene equivalente confirmado), con su rol original guardado en usuarios_referencia. Sin claves (las de MCL no se copian): el administrador fija la definitiva. Faltan decidir roles equivalentes y API keys.</td></tr>
@@ -331,7 +331,7 @@
     <tr><td class="mod">Avianca / Tampa (17)</td><td>90 %</td><td>85 %</td><td><b>85 %</b></td><td>194 vuelos, 2.024 guías, pallets, tarifa y 25 liquidaciones de handling (97,8 % de líneas iguales). Escalonados guardados sin aplicar (nunca se usaron); facturas enviadas a la entidad fiscal pendientes.</td></tr>
     <tr><td class="mod">KPI y costos (9)</td><td>70 %</td><td>80 %</td><td><b>75 %</b></td><td>Tableros de tiempos, metas y costos de lectura sobre el volcado kpi_*; se suman posiciones (ULD/pallets por cliente, tipo y destino) y skids entregados (21/12); metas inferidas (kg por tipo de ULD) y no reconstruibles con las tablas operativas.</td></tr>
     <tr><td class="mod">Productividad del personal (15)</td><td colspan="3">Fuera de alcance por decisión (datos salariales)</td><td>No se replica.</td></tr>
-    <tr><td class="mod"><b>Total ponderado por colecciones (158)</b></td><td></td><td></td><td><b>68 %</b></td><td><b>75 %</b> si se excluye Integraciones (16 colecciones, decidido al final; la facturación legal espera la conexión con la entidad fiscal).</td></tr>
+    <tr><td class="mod"><b>Total ponderado por colecciones (158)</b></td><td></td><td></td><td><b>70 %</b></td><td><b>79 %</b> si se excluyen Integraciones (16 colecciones) y Facturación aérea (11), que van al final por decisión del usuario (131 colecciones restantes). Estimación propia del módulo, no medida.</td></tr>
   </table>
   <p><b>Criterio y límites:</b> el porcentaje de datos se midió con conteos; el de función es una estimación mía por módulo (no hay una medición automática de «funciones»). El promedio es por cantidad de colecciones, no por importe de ingresos: por ingresos pesa más lo que falta (facturación y Tampa). Mi estimación anterior (65–70 %) era optimista; esta es la medida con criterio explícito.</p>
 </section>
