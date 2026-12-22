@@ -4,7 +4,7 @@ Generada el 2026-12-22 con `node wms/migracion/auditoria_conteos.mjs` (solo lee 
 **Alcance:** compara contra la *foto del 14/12/2026* (el cache). La producción cambia: la comparación contra su estado actual solo se puede hacer con el refresco pagado (hoy pausado).
 
 ## 1. Resultado en una línea
-- **Copia íntegra (réplica):** de las 173 colecciones, **157 coinciden exactamente** documento por documento con su tabla de réplica (395.725 filas), **0 difieren** y **0 quedaron sin cargar**; 16 están excluidas a propósito.
+- **Copia íntegra (réplica):** de las 173 colecciones, **157 coinciden exactamente** documento por documento con su tabla de réplica (400.297 filas), **0 difieren** y **0 quedaron sin cargar**; 16 están excluidas a propósito.
 - **Carga funcional (tablas propias):** 18 tablas cuadran exacto, 18 cuadran con diferencias totalmente explicadas por pendientes de la conciliación, **0 sin explicar** (ver §4) y 3 sin cuadre 1:1 por diseño (§5).
 
 ## 2. Excluidas a propósito (16)
@@ -30,14 +30,15 @@ Motivo: datos salariales/de personal y secretos (decisión del usuario). `hp_*` 
 ## 3. Colecciones que cambiaron mientras se descargaban (cache ≠ total informado por Firestore)
 | Colección | Docs en Firestore al descargar | Docs en el cache |
 |---|---:|---:|
-| _deletion_log | 5.635 | 5.645 |
+| _deletion_log | 5.635 | 5.659 |
 | _metrics_daily | 270 | 274 |
-| _sheet_sync_alerts | 21.897 | 21.443 |
+| _sheet_sync_alerts | 21.897 | 18.110 |
 | _sheet_sync_flight_audit | 578 | 591 |
 | _sheet_sync_requests | 76 | 82 |
-| _sheet_sync_runs | 7.604 | 7.642 |
+| _sheet_sync_runs | 7.604 | 7.894 |
 | _transport_sheet_alerts | 437 | 472 |
 | _transport_sheet_runs | 511 | 546 |
+| air_billing_charges | 5.871 | 6.056 |
 | air_billing_rate_cierre | 19 | 23 |
 | air_freight_rate_history | 10 | 23 |
 | air_freight_rate_overrides | 1 | 2 |
@@ -48,10 +49,10 @@ Motivo: datos salariales/de personal y secretos (decisión del usuario). `hp_*` 
 | airfreight_doc_receptions | 2.675 | 2.725 |
 | airfreight_flights | 746 | 763 |
 | airfreight_manifests | 42 | 48 |
-| airfreight_physical_pieces | 259.975 | 260.011 |
+| airfreight_physical_pieces | 259.975 | 264.937 |
 | airfreight_split_scans | 2.328 | 2.415 |
 | airfreight_splits | 36 | 38 |
-| av_awb_logs | 35.743 | 36.015 |
+| av_awb_logs | 35.743 | 38.543 |
 | av_awb_screening_manual | 39 | 58 |
 | av_awb_screening_runs | 405 | 461 |
 | av_awb_screening_triggers | 178 | 206 |
@@ -114,7 +115,7 @@ Son diferencias de la foto (producción seguía recibiendo datos mientras se baj
 |---|---:|---:|---:|---|---|
 | aereo_vuelos | 763 | 762 | 762 | -4 vuelo_duplicado_fusionado; +1 vuelo ficticio "sin vuelo" (placeholder:sin-vuelo) para bookings sin vuelo; +2 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
 | aereo_bookings | 1.169 | 1.173 | 1.173 | +4 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
-| aereo_bultos | 260.011 | 253.145 | 253.145 | -6832 bulto_sin_recepcion; -34 numero_de_pieza_repetido | Cuadra con diferencias explicadas |
+| aereo_bultos | 264.937 | 257.369 | 257.369 | -7534 bulto_sin_recepcion; -34 numero_de_pieza_repetido | Cuadra con diferencias explicadas |
 | aereo_recepciones | 2.725 | 2.673 | 2.673 | -52 recepcion_sin_booking | Cuadra con diferencias explicadas |
 | aereo_holds | 172 | 93 | 93 | -79 hold_sin_guia | Cuadra con diferencias explicadas |
 | aereo_manifiestos | 48 | 40 | 40 | -8 manifiesto_sin_guia | Cuadra con diferencias explicadas |
@@ -141,7 +142,7 @@ Exactas (sin diferencia): `aereo_retiros`, `aereo_liquidaciones`, `aereo_cargos`
 - **av_delivery_orders (679)** → `aereo_ordenes_entrega`: Órdenes de entrega de Avianca: se conservan íntegras en av_entrega_ordenes; todavía sin tabla funcional propia (pendiente de confirmar con el usuario).
 
 ## 6. Cómo leer los "pendientes"
-Cada pendiente es un dato de la referencia que no encajó limpio (por ejemplo, un bulto cuya recepción no existe). **Nunca se pierde**: la fila queda en la copia íntegra (tablas de réplica) y el incidente en `conciliacion_pendientes` (9616 incidentes distintos). El detalle por motivo está en la hoja "Pendientes" del Excel. Los huérfanos de producción (por ejemplo 6.868 bultos sin recepción) son datos que la propia plataforma de referencia ya tenía incoherentes.
+Cada pendiente es un dato de la referencia que no encajó limpio (por ejemplo, un bulto cuya recepción no existe). **Nunca se pierde**: la fila queda en la copia íntegra (tablas de réplica) y el incidente en `conciliacion_pendientes` (10318 incidentes distintos). El detalle por motivo está en la hoja "Pendientes" del Excel. Los huérfanos de producción (por ejemplo 6.868 bultos sin recepción) son datos que la propia plataforma de referencia ya tenía incoherentes.
 
 ## 7. Cómo repetirla
 `node wms/migracion/auditoria_conteos.mjs && C:\xampp\php\php.exe wms/migracion/json_a_xlsx.php && node wms/migracion/auditoria_a_md.mjs` (desde la raíz de Barry). Después del refresco de Firestore, se vuelve a correr y se compara con esta acta.

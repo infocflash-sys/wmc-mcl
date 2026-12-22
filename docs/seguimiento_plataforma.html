@@ -40,8 +40,8 @@
   <p class="sub">Qué hace hoy la plataforma de referencia (MCL actual), qué hace la nueva y qué se mejoró o corrigió, módulo por módulo. Regla del proyecto: se replica el QUÉ de MCL; el CÓMO lo decidimos nosotros para optimizarlo.</p>
   <div class="kpis">
     <div class="kpi"><b>295</b><span>pruebas automáticas OK (3.378 aserciones), suite completa corrida sola el 22/12</span></div>
-    <div class="kpi"><b>161</b><span>colecciones de MCL (foto del 21/12) cargadas en la base local; 157 de 173 idénticas documento por documento</span></div>
-    <div class="kpi"><b>539.778</b><span>filas reales cargadas (398.519 principales + 141.259 hijas)</span></div>
+    <div class="kpi"><b>161</b><span>colecciones de MCL (foto del 22/12, todas al día) cargadas en la base local; 157 de 173 idénticas documento por documento</span></div>
+    <div class="kpi"><b>556.581</b><span>filas reales cargadas (403.091 principales + 153.490 hijas)</span></div>
     <div class="kpi"><b>17 de 18</b><span>defectos de MCL corregidos y probados; #12 (auditoría) casi completo: falta solo el historial que vive dentro de cada guía. #16 y #14 quedan con su pieza lista y sin conectar a todas las integraciones y formularios</span></div>
     <div class="kpi"><b>0</b><span>escrituras a Firebase: la referencia es solo lectura</span></div>
   </div>
@@ -49,7 +49,7 @@
 
 <section>
   <h2>Aviso · la producción de MCL cambia</h2>
-  <p class="sub" style="color:var(--txt)">Un equipo de soporte está actualizando la plataforma de referencia. Todo lo de este documento sobre MCL es <b>una foto con fecha</b>: el caché local es del <b>21/12/2026</b> (refresco de solo lectura de ese día), salvo 6 colecciones grandes que siguen en la foto del <b>14/12/2026</b>. Las tarifas, estados y reglas relevadas pueden haber cambiado desde entonces.</p>
+  <p class="sub" style="color:var(--txt)">Un equipo de soporte está actualizando la plataforma de referencia. Todo lo de este documento sobre MCL es <b>una foto con fecha</b>: el caché local es del <b>22/12/2026</b> (refresco de solo lectura de ese día, incluidas las 5 colecciones grandes que estaban en la foto del 14/12), salvo 6 colecciones grandes que siguen en la foto del <b>14/12/2026</b>. Las tarifas, estados y reglas relevadas pueden haber cambiado desde entonces.</p>
   <ul class="nota">
     <li>Antes de la migración definitiva se pide un <b>refresco de solo lectura</b> de lo que haya cambiado, con costo calculado y avisado de antemano.</li>
     <li>La conciliación se puede repetir sin duplicar nada (cada fila guarda su id de origen), así que una foto nueva se carga sin rehacer el trabajo.</li>
@@ -283,6 +283,7 @@
     <tr><td>22/12</td><td>Agentes de MCL y flete</td><td>Inventario del plano de control de Google Cloud de MCL (solo lectura): <b>106 funciones</b> y <b>29 trabajos programados</b>, ninguna extensión ni trabajo de Cloud Run; detalle en <code>wms/AGENTES_Y_AUTOMATIZACIONES.md</code>. Cargos aéreos refrescados (6.056): ningún vuelo de LATAM a San José se despachó todavía, así que la regla de la vigencia semanal del flete sigue sin poder confirmarse.</td></tr>
     <tr><td>22/12</td><td>Suite completa</td><td>Corrida sola, sin otra tanda en paralelo: 295 pruebas OK (3.378 aserciones), 0 fallas. Anotado el chequeo de agentes y automatizaciones de MCL (inventario por evidencia en datos; falta listar el plano de control de Google Cloud).</td></tr>
     <tr><td>22/12</td><td>Almacén</td><td>Revisado contra producción: skids cubiertos por el tablero de KPI; lo que falta (envío de alertas, almacenaje por día-pallet, In/Out contra Unloading) depende de SMTP o de reglas sin confirmar, no se inventó nada.</td></tr>
+    <tr><td>22/12</td><td>Recarga con la foto del 22/12 (todas las colecciones al día)</td><td>Refresco pagado de las 5 colecciones grandes que seguían en la foto del 14/12 (≈335 mil lecturas, ≈ USD 0,20): piezas físicas 264.937, bitácora de Avianca 38.543, corridas y alertas del sincronizador, bitácora de borrados. Dos campos nuevos de producción incorporados con una migración; carga completa de 161 colecciones (403.091 filas principales + 153.490 hijas, 0 recortes) y conciliación idempotente. Auditoría de conteos: 36 de 36 pares funcionales cuadran, 0 sin explicar. Se corrigió un caso de fecha con comillas de sobra en el historial de Avianca.</td></tr>
     <tr><td>22/12</td><td>Auditoría de conteos</td><td>Los 8 casos sin explicar quedan en 0: eran filas cargadas antes de la foto nueva cuyo documento producción ya quitó o fusionó (la plataforma nueva no borra) y pendientes ya resueltos que se seguían restando. Las 36 tablas funcionales cuadran; 157 de 173 colecciones idénticas.</td></tr>
     <tr><td>22/12</td><td>Flete por períodos</td><td>Vigencias semanales de la tarifa de flete (desde, hasta, tarifa, combustible, anulación con motivo): 1 período conciliado y con prueba. <b>Regla de aplicación SIN CONFIRMAR</b>: con 1 solo período y ningún cargo posterior no se puede demostrar cómo pisa a la tarifa base, así que el motor de cargos todavía no los usa. Mínimos por cliente: el único caso (DG Documentary Compliance, 100) es igual al precio propio del cliente, no se distingue como regla aparte; no se construyó nada.</td></tr>
     <tr><td>22/12</td><td>Screening por AWB</td><td>Avance por AWB dentro del booking (estado, piezas, certificados que suman y reemplazados), como producción desde el 18/12: 529 AWB y 1.526 certificados conciliados (480 completos, 49 parciales, 33 con exceso marcado), cada AWB limitado a lo que declara su guía; tabla en la ficha del screening; con prueba.</td></tr>
@@ -321,7 +322,7 @@
 
 <section>
   <h2>6. Contraste contra producción (actualizado el 22/12/2026, foto del 21/12)</h2>
-  <p>Base: las 173 colecciones de MCL agrupadas en 13 módulos (foto del 21/12; 6 colecciones grandes siguen en la del 14/12). «Datos» = filas que ya están en el modelo operativo ÷ filas de origen (medido). «Función» = qué funciones de producción hace hoy la plataforma (estimación mía, criterio abajo). «Réplica» = promedio de ambos, ajustado por cuántas colecciones del módulo tienen modelo propio.</p>
+  <p>Base: las 173 colecciones de MCL agrupadas en 13 módulos (foto del 22/12: todas las colecciones al día). «Datos» = filas que ya están en el modelo operativo ÷ filas de origen (medido). «Función» = qué funciones de producción hace hoy la plataforma (estimación mía, criterio abajo). «Réplica» = promedio de ambos, ajustado por cuántas colecciones del módulo tienen modelo propio.</p>
   <table>
     <tr><th>Módulo (colecciones)</th><th>Datos</th><th>Función</th><th>Réplica</th><th>Qué falta</th></tr>
     <tr><td class="mod">Aéreo núcleo (18)</td><td>90 %</td><td>90 %</td><td><b>90 %</b></td><td>Holds 94 de 172 (79 sin guía), escaneos de split 75 %, manifiestos 88 %, bultos 97 %, vuelos/bookings/guías/retiros 100 %.</td></tr>

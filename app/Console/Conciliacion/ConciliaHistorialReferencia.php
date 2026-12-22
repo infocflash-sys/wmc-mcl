@@ -72,7 +72,7 @@ class ConciliaHistorialReferencia
             }
             $lote[] = ['usuario_id' => null, 'evento' => 'historial_referencia', 'entidad' => 'av_awb_bitacoras', 'entidad_id' => $vuelos[$b->vuelo_id_origen ?? ''] ?? null, 'valores_anteriores' => null,
                 'valores_nuevos' => json_encode(['evento' => $b->event, 'detalle' => $b->detail, 'awb' => $b->awb_numero], JSON_UNESCAPED_UNICODE), 'motivo' => $marca, 'direccion_ip' => null, 'agente_usuario' => null,
-                'ruta' => 'conciliar:referencia', 'created_at' => $b->timestamp ? substr($b->timestamp, 0, 19) : now()];
+                'ruta' => 'conciliar:referencia', 'created_at' => $b->timestamp ? substr(ltrim($b->timestamp, '"'), 0, 19) : now()];   // la referencia guardo alguna marca de tiempo con comillas de sobra
             if (count($lote) >= 500) {
                 $n += $this->grabar($lote);
                 $lote = [];
