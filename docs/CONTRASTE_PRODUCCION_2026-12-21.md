@@ -23,6 +23,6 @@ Segundo contraste (el primero fue la foto del 14/12). Soporte de MCL sigue modif
 
 ## Pendiente que deja este contraste (no hecho)
 1. **Screening por AWB dentro del booking** (`screening_by_awb`): hoy la réplica acumula piezas por booking; producción guarda estado y piezas certificadas **por AWB**. Evaluar pasarlo a nivel guía.
-2. **Flete por períodos** (`air_freight_rate_periods`) y **mínimos por cliente** (`client_minimums`): relevar la regla exacta (solo hay 1 período y 1 mínimo) antes de replicar.
+2. **Flete por períodos** [22/12: datos replicados en `aereo_flete_periodos`; la regla de aplicación sigue sin confirmar, ver seguimiento] (`air_freight_rate_periods`) y **mínimos por cliente** (`client_minimums`): relevar la regla exacta (solo hay 1 período y 1 mínimo) antes de replicar.
 3. Recargar la base local con el caché nuevo (hoy MariaDB tiene los datos del 14/12): requiere regenerar el esquema (2 colecciones y 9 campos nuevos) y una carga limpia; `conciliar:referencia` es idempotente. No se hizo para no pisar la base de trabajo sin tu OK.
 4. Proteger `exportar.mjs` contra el reemplazo de colecciones completas por muestras.

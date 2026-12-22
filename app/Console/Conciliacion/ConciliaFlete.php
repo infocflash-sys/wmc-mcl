@@ -21,6 +21,7 @@ class ConciliaFlete
     {
         $this->tarifas();
         $this->tarifasCliente();
+        $this->periodos();
         $this->pivotes();
         $this->tipoAeronave();
     }
@@ -44,6 +45,29 @@ class ConciliaFlete
                 'estado_id' => $this->ctx->estado('flete_tarifa', $t->activo ? 'activa' : 'inactiva'), 'origen_id' => $t->id_origen, 'created_at' => now(), 'updated_at' => now()];
         }
         $this->ctx->insertar('aereo_flete_tarifas', $filas, 50);
+    }
+
+    /** Vigencias semanales (`fact_freight_tarifa_periods`): se conservan con su estado; todavia no se aplican al cobrar (regla sin confirmar). */
+    private function periodos(): void
+    {
+        $ya = $this->ctx->mapaDe('aereo_flete_periodos');
+        $tarifas = $this->ctx->mapaDe('aereo_flete_tarifas');
+        $origenTarifa = DB::table('fact_freight_tarifas')->pluck('id_origen', 'id');
+        $motivos = DB::table('fact_freight_tarifa_historial')->whereNotNull('periodo_id')->pluck('motivo', 'periodo_id');
+        foreach (DB::table('fact_freight_tarifa_periods')->get() as $p) {
+            $tarifa = $tarifas[$origenTarifa[$p->tarifa_id] ?? ''] ?? null;
+            if (isset($ya[$p->id_origen])) {
+                continue;
+            }
+            if (! $tarifa || ! $p->desde || ! $p->hasta) {
+                $this->ctx->pendiente('flete_periodo', $p->id_origen, 'periodo_sin_tarifa', 'El periodo no tiene tarifa conciliada o le faltan fechas.');
+                continue;
+            }
+            DB::table('aereo_flete_periodos')->insert(['flete_tarifa_id' => $tarifa, 'desde' => $p->desde, 'hasta' => $p->hasta, 'tarifa_kg' => $p->tarifa_per_kg ?? 0, 'combustible_kg' => $p->combustible_recargo_per_kg ?? 0,
+                'all_in_kg' => $p->all_in_per_kg, 'ediciones' => (int) $p->ediciones, 'motivo' => isset($motivos[$p->id]) ? substr((string) $motivos[$p->id], 0, 255) : null,
+                'estado_id' => $this->ctx->estado('flete_periodo', $p->anulada ? 'anulada' : 'vigente'), 'origen_id' => $p->id_origen, 'created_at' => now(), 'updated_at' => now()]);
+            $this->ctx->contar('aereo_flete_periodos', 'creadas');
+        }
     }
 
     /** Tarifas propias de cliente (excepciones). */

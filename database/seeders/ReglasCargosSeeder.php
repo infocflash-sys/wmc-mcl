@@ -56,6 +56,7 @@ class ReglasCargosSeeder extends Seeder
         foreach (["flete_tarifa", "flete_tarifa_cliente"] as $e) {
             DeclaradorEstados::declarar($e, ["activa" => "Activa", "inactiva" => "Inactiva"], [["activa", "inactiva"], ["inactiva", "activa"]], true, []);
         }
+        DeclaradorEstados::declarar("flete_periodo", ["vigente" => "Vigente", "anulada" => "Anulada"], [["vigente", "anulada"]], true, ["anulada"]);
         foreach (self::CONCEPTOS_AV as $codigo => [$tipo, $nombre]) {
             TarifaConcepto::firstOrCreate(["codigo" => $codigo], ["nombre" => $nombre, "categoria" => "handling", "unidad" => "por_kg", "moneda" => "USD", "estado_id" => \App\Nucleo\Estados\Estado::idDe("tarifa_concepto", "activo")]);
         }
