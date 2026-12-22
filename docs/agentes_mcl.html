@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  AGENTES DE LA PLATAFORMA DE REFERENCIA (MCL, Google Cloud) y CONTINGENCIA PARA REEMPLAZARLOS en la plataforma propia.
+  Resumen de las 106 Cloud Functions leidas del codigo fuente (22/12/2026, solo lectura). Detalle en ../../wms/AGENTES_DETALLE_106_FUNCIONES.md.
+  Criterio de la columna "Reemplazo": CONSULTA/REGLA = codigo normal (Laravel: tarea programada, observador, consulta SQL); IA = lectura de PDF/foto que necesita un modelo.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de MCL y su reemplazo</title>
+<style>
+  :root { --txt:#eaf1f8; --suave:#b7c6d6; --panel:rgba(11,19,31,.86); --linea:rgba(160,190,220,.22); --ok:#7be3a1; --par:#ffd479; --pen:#aab8c8; --acento:#6fc3ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--txt); background:#0b1320; }
+  /* Foto de carga aerea HD, difuminada y oscurecida para que el texto mantenga contraste alto. */
+  body::before { content:""; position:fixed; inset:-20px; z-index:-1; background:url("../public/img/fondo-carga-aerea.jpg") center/cover; filter:blur(7px) brightness(.42); }
+  header, section { max-width:1240px; margin:22px auto; padding:22px 26px; background:var(--panel); border:1px solid var(--linea); border-radius:14px; backdrop-filter:blur(3px); }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:600; } h2 { margin:0 0 12px; font-size:20px; font-weight:600; color:var(--acento); }
+  p.sub { margin:0; color:var(--suave); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:18px; }
+  .kpi { padding:12px 14px; border:1px solid var(--linea); border-radius:10px; background:rgba(255,255,255,.04); }
+  .kpi b { display:block; font-size:26px; font-weight:600; } .kpi span { color:var(--suave); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 10px; border-bottom:1px solid var(--linea); }
+  th { color:var(--suave); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+  td.mod { font-weight:600; min-width:150px; } td ul { margin:0; padding-left:18px; } td li { margin-bottom:3px; }
+  .chip { display:inline-block; padding:2px 10px; border-radius:99px; font-size:12.5px; font-weight:600; border:1px solid currentColor; white-space:nowrap; }
+  .ok { color:var(--ok); } .par { color:var(--par); } .pen { color:var(--pen); }
+  .tabla-def td:first-child { width:44px; font-weight:600; }
+  .nota { margin-top:12px; color:var(--suave); font-size:13.5px; }
+  @media (max-width:900px) { header, section { margin:12px; padding:16px; } table { font-size:13px; } }
+  .ia { color:#ff9f7a; } .reg { color:var(--ok); } .hib { color:var(--par); } .no { color:var(--pen); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agentes de MCL y cómo reemplazarlos</h1>
+  <p class="sub">Las 106 funciones de Google Cloud, agrupadas por lo que hacen. Solo <b>7 usan IA</b> (Claude); las otras 99 son reglas y consultas que se reemplazan con código común.</p>
+  <div class="kpis">
+    <div class="kpi"><b class="ia">4</b><span>necesitan IA sí o sí (leer PDF o foto)</span></div>
+    <div class="kpi"><b class="hib">3</b><span>mixtas: IA para leer el PDF + reglas para validar</span></div>
+    <div class="kpi"><b class="reg">~80</b><span>se reemplazan con consulta o regla (tarea programada, observador, SQL)</span></div>
+    <div class="kpi"><b class="no">~25</b><span>no hace falta reemplazarlas (la plataforma nueva ya lo cubre o no aplica)</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>1 · Los que necesitan IA (leen documentos)</h2>
+  <table>
+    <tr><th>Agente</th><th>Función</th><th>Reemplazo</th><th>Contingencia</th></tr>
+    <tr><td class="mod">avProcessAwbDocs</td><td>Lee el PDF de la guía aérea: piezas, peso, peso cobrable, mercancía peligrosa, baterías.</td><td><span class="chip ia">IA</span></td><td>Modelo con visión (hoy Claude Haiku 4.5). Alternativa sin IA: carga manual, o PDF con texto + expresiones regulares (solo sirve si el PDF no es escaneo).</td></tr>
+    <tr><td class="mod">avProcessPalletTag</td><td>Lee la foto o PDF de la etiqueta de pallet (ULD, líneas de guía, kg).</td><td><span class="chip ia">IA</span></td><td>Modelo con visión. Es manuscrito/foto: sin IA no hay lectura automática; queda la carga manual.</td></tr>
+    <tr><td class="mod">avProcessWarehouseReceipt</td><td>Lee el recibo de bodega de AGI (líneas, dimensiones, kg).</td><td><span class="chip ia">IA</span></td><td>Modelo con visión; o carga manual.</td></tr>
+    <tr><td class="mod">avProcessManifest</td><td>Busca palabras de mercancía peligrosa en el manifiesto.</td><td><span class="chip hib">Mixta</span></td><td>La búsqueda de palabras es regla; leer el PDF necesita IA solo si es escaneo. Con PDF con texto, se reemplaza sin IA.</td></tr>
+    <tr><td class="mod">verifyAwbChw</td><td>Lee solo el peso cobrable de una guía (caché).</td><td><span class="chip ia">IA</span></td><td>Modelo con visión; o digitarlo.</td></tr>
+    <tr><td class="mod">k9FacturaLeer</td><td>Lee la factura de Phantom K9 y la compara con lo pedido y los certificados.</td><td><span class="chip hib">Mixta</span></td><td>Leer el PDF: IA. Comparar contra pedido y certificados y calcular el reclamo: reglas y SQL.</td></tr>
+    <tr><td class="mod">trFacturaLeer</td><td>Lee la factura de GEO y C.O. y la concilia con el sistema y el tarifario.</td><td><span class="chip hib">Mixta</span></td><td>Leer el PDF: IA. Validar dígito de guía, sumas, duplicados y tarifas: reglas y SQL.</td></tr>
+  </table>
+  <p class="nota">Nota: la lectura de comprobantes de devolución de ULD (OCR) no está en estas funciones; corre en otro lugar y su motor sigue sin confirmar.</p>
+</section>
+
+<section>
+  <h2>2 · Reglas y consultas (sin IA)</h2>
+  <table>
+    <tr><th>Agente(s)</th><th>Función</th><th>Reemplazo</th><th>Contingencia</th></tr>
+    <tr><td class="mod">processScreeningEmails, avAwbScreeningScheduled, avTriggerScreeningManual, avAwbScreening* (15 de screening)</td><td>Leen los correos de certificados del perro K9, asignan piezas por guía, alertan y piden correcciones.</td><td><span class="chip reg">Regla</span></td><td>Tarea programada que lee el buzón (necesita credencial del buzón) y parsea con expresiones regulares; ya construido el módulo Screening por AWB. Depende de Integraciones.</td></tr>
+    <tr><td class="mod">sheetSyncAgent (+Manual, RunRequested)</td><td>Lee las planillas de clientes y aplica cambios de vuelos y guías, con topes.</td><td><span class="chip reg">Regla</span></td><td>Tarea programada con la API de Sheets; las reglas están en el código leído. Depende de Integraciones; en la plataforma nueva la meta es que el cliente cargue directo.</td></tr>
+    <tr><td class="mod">trackingAgent (+Manual, Run)</td><td>Consulta el estado de la carga en los sitios de 8 aerolíneas.</td><td><span class="chip reg">Regla</span></td><td>Tarea programada con las API o el sitio de cada aerolínea (raspado de página). Frágil si la aerolínea cambia su web. Integraciones.</td></tr>
+    <tr><td class="mod">transportSheetAgent (+Manual)</td><td>Publica en la planilla del transportista las guías de ±7 días.</td><td><span class="chip reg">Regla</span></td><td>Tarea programada, o un listado/exportación en la propia plataforma que reemplace la planilla.</td></tr>
+    <tr><td class="mod">crossCheckNightly/Manual</td><td>Compara guías de la planilla contra cargos de facturación.</td><td><span class="chip reg">Consulta</span></td><td>Consulta SQL nocturna con reporte; ya existe el cruce guía-cargo.</td></tr>
+    <tr><td class="mod">onAfPhysicalReceptionComplete, onAfBookingDocsChanged, onAvDoChanged, onAvTrackingUpdated</td><td>Pasan la carga híbrida (IVI, Express Line) entre Airfreight y Avianca y fusionan PDF.</td><td><span class="chip reg">Regla</span></td><td>Observadores de modelo. Con una sola base y un solo circuito (el defecto de las dos copias) desaparece la necesidad de espejar.</td></tr>
+    <tr><td class="mod">onBookingGuiasChanged, onBookingSplitChanged, vuelosCompartidosBooking, reassignWarehouseData</td><td>Mantienen coherentes recepciones, splits, vuelos compartidos y datos de bodega.</td><td><span class="chip reg">Regla</span></td><td>Observadores y claves foráneas; con base relacional la coherencia la garantiza la base.</td></tr>
+    <tr><td class="mod">inv* (9) y tab* (8), invNoche, tabNoche</td><td>Mantienen copias del inventario y del tablero de bodega.</td><td><span class="chip no">No hace falta</span></td><td>Son copias de lectura: en la base relacional son una vista o consulta, sin copia que sincronizar.</td></tr>
+    <tr><td class="mod">kpiAf*, kpiCostos*, kpiHechoPieza, trTransporte*</td><td>Calculan tableros de KPI, costos por kg y transporte.</td><td><span class="chip reg">Consulta</span></td><td>Consultas SQL y tareas programadas; ya existe el módulo KPI.</td></tr>
+    <tr><td class="mod">storageAlertDaily/RunRequested, vuelosCompartidosAviso, checkScreeningAlerts, k9Alerta, tsAvisos, hpPendientesAvisos, hpPendienteCreado, saludFunciones</td><td>Avisos por correo (almacenaje por vencer, vuelos compartidos, screening faltante, camión sin llegar, etc.).</td><td><span class="chip reg">Regla</span></td><td>Tareas programadas con correo; módulo de alertas ya hecho, falta el servidor de correo (SMTP).</td></tr>
+    <tr><td class="mod">k9Enviar, k9DiaReanalizar, tsEnviar, tsLlegada, tsHorario</td><td>Envían planes a proveedores, registran llegadas de choferes y rearman horarios.</td><td><span class="chip reg">Regla</span></td><td>Formularios y correo; sin IA. Integraciones (correo).</td></tr>
+    <tr><td class="mod">pickupVocabScan/Manual, sendSplitReport</td><td>Junta frases de pick up para revisión; envía el reporte de split al cliente.</td><td><span class="chip reg">Consulta</span></td><td>Consulta y correo.</td></tr>
+    <tr><td class="mod">conciliarCuentasWorkspace</td><td>Desactiva cuentas cuyo usuario ya no existe en Google Workspace.</td><td><span class="chip no">No hace falta</span></td><td>La plataforma nueva tiene su propio login y estados (nunca se borra); solo aplicaría si se integra Workspace.</td></tr>
+    <tr><td class="mod">clientApi</td><td>API con clave para clientes: lista y crea bookings.</td><td><span class="chip reg">Regla</span></td><td>API propia con claves y alcances (Integraciones); aclarar que la de MCL también escribe.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3 · Los que la plataforma nueva ya cubre o no aplica</h2>
+  <table>
+    <tr><th>Agente(s)</th><th>Función</th><th>Reemplazo</th><th>Contingencia</th></tr>
+    <tr><td class="mod">logDeletion_* (6)</td><td>Guardan copia de lo que se borra.</td><td><span class="chip no">No hace falta</span></td><td>Nunca se borra: se cambia de estado, y la auditoría guarda antes/después.</td></tr>
+    <tr><td class="mod">ttlCleanup, cleanupDriverQueue</td><td>Borran registros viejos de bitácora; vencen la cola de choferes.</td><td><span class="chip no">No hace falta</span></td><td>Regla del proyecto: no se borra. La cola se pasa a estado vencido con una tarea programada.</td></tr>
+    <tr><td class="mod">backupFirestore</td><td>Respaldo diario de toda la base.</td><td><span class="chip reg">Regla</span></td><td>Respaldo programado de MariaDB (dump diario) en el servidor.</td></tr>
+    <tr><td class="mod">deleteClientUser, deleteVendorUser, deleteSeafreightUser, resetSeafreightUserPassword, procesarBajaUsuarioMcl</td><td>Administración de usuarios.</td><td><span class="chip no">No hace falta</span></td><td>Ya hecho en Administración: baja = cambio de estado con motivo y auditoría.</td></tr>
+    <tr><td class="mod">hpLogin, hpFichar, hpAccion, hpCorreccion, hpPallet, hpValidarPallets, hpLimpiarSecretos (horas del personal)</td><td>Fichaje, productividad y pallets del personal de bodega.</td><td><span class="chip no">Fuera de alcance</span></td><td>Incluye datos salariales, que no se copian a la plataforma nueva (decisión tomada). Si se pide, se arma como módulo propio con reglas (sin IA).</td></tr>
+    <tr><td class="mod">getScreeningPdf, screeningDryRun, screeningReproceso, screeningRecalcPedido, resetScreeningData</td><td>Herramientas de soporte del screening (proxy de PDF, ensayo, reproceso, recálculo, reinicio).</td><td><span class="chip reg">Regla</span></td><td>Acciones de administrador con auditoría; el ensayo se resuelve con una corrida en modo simulación.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Cómo leer esto</h2>
+  <p class="nota">«Consulta/Regla» significa que se reemplaza con código común y no depende de ningún modelo. «IA» significa que sin un modelo de visión la única alternativa es cargar el dato a mano. «Mixta» separa leer (IA) de validar (reglas). Descripciones tomadas del código fuente (solo lectura, 22/12/2026); el conteo por columna es aproximado porque varias filas agrupan funciones.</p>
+</section>
+</body>
+</html>
