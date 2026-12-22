@@ -1,11 +1,11 @@
 # Auditoría de conteos: plataforma de referencia vs WMS_MCL
 
-Generada el 2026-12-21 con `node wms/migracion/auditoria_conteos.mjs` (solo lee el cache local `wms/datos` y la base local: **0 lecturas a Firestore**). Detalle completo en Excel: `mcl/auditoria_conteos_2026-12-21.xlsx`.
-**Alcance:** compara contra la *foto del 21/12/2026* (el cache; 6 colecciones grandes siguen en la del 14/12). La producción cambia: la comparación contra su estado actual solo se puede hacer con el refresco pagado (hoy pausado).
+Generada el 2026-12-22 con `node wms/migracion/auditoria_conteos.mjs` (solo lee el cache local `wms/datos` y la base local: **0 lecturas a Firestore**). Detalle completo en Excel: `mcl/auditoria_conteos_2026-12-22.xlsx`.
+**Alcance:** compara contra la *foto del 14/12/2026* (el cache). La producción cambia: la comparación contra su estado actual solo se puede hacer con el refresco pagado (hoy pausado).
 
 ## 1. Resultado en una línea
 - **Copia íntegra (réplica):** de las 173 colecciones, **157 coinciden exactamente** documento por documento con su tabla de réplica (395.725 filas), **0 difieren** y **0 quedaron sin cargar**; 16 están excluidas a propósito.
-- **Carga funcional (tablas propias):** 18 tablas cuadran exacto, 10 cuadran con diferencias totalmente explicadas por pendientes de la conciliación, **8 sin explicar** (ver §4) y 3 sin cuadre 1:1 por diseño (§5).
+- **Carga funcional (tablas propias):** 18 tablas cuadran exacto, 18 cuadran con diferencias totalmente explicadas por pendientes de la conciliación, **0 sin explicar** (ver §4) y 3 sin cuadre 1:1 por diseño (§5).
 
 ## 2. Excluidas a propósito (16)
 - `_api_keys`: (ni se descargó)
@@ -112,28 +112,28 @@ Son diferencias de la foto (producción seguía recibiendo datos mientras se baj
 ## 4. Carga funcional: diferencias y su explicación
 | Tabla propia | Copia | Esperado | Cargadas | Explicación | Resultado |
 |---|---:|---:|---:|---|---|
+| aereo_vuelos | 763 | 762 | 762 | -4 vuelo_duplicado_fusionado; +1 vuelo ficticio "sin vuelo" (placeholder:sin-vuelo) para bookings sin vuelo; +2 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
+| aereo_bookings | 1.169 | 1.173 | 1.173 | +4 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
+| aereo_bultos | 260.011 | 253.145 | 253.145 | -6832 bulto_sin_recepcion; -34 numero_de_pieza_repetido | Cuadra con diferencias explicadas |
 | aereo_recepciones | 2.725 | 2.673 | 2.673 | -52 recepcion_sin_booking | Cuadra con diferencias explicadas |
 | aereo_holds | 172 | 93 | 93 | -79 hold_sin_guia | Cuadra con diferencias explicadas |
 | aereo_manifiestos | 48 | 40 | 40 | -8 manifiesto_sin_guia | Cuadra con diferencias explicadas |
 | aereo_splits | 38 | 33 | 33 | -5 split_sin_manifiesto | Cuadra con diferencias explicadas |
+| aereo_split_escaneos | 2.415 | 1.972 | 1.972 | -443 escaneo_sin_split | Cuadra con diferencias explicadas |
+| aereo_uld_devoluciones | 164 | 188 | 188 | +17 devoluciones creadas desde los documentos de devolución (origen "doc:…", una por fila de uld_return_documentos); +7 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
 | aereo_ulds | 3.789 | 3.767 | 3.767 | -22 uld_sin_vuelo_o_tipo | Cuadra con diferencias explicadas |
 | aereo_ordenes_entrega | 1.171 | 1.157 | 1.157 | -14 do_numero_repetido_o_vacio | Cuadra con diferencias explicadas |
 | aereo_entregas_seguimiento | 1.897 | 1.118 | 1.118 | -770 seguimiento_sin_do; -9 seguimiento_repetido | Cuadra con diferencias explicadas |
+| alm_cargos | 1.105 | 1.112 | 1.112 | +7 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
 | alm_recibos | 538 | 512 | 512 | -26 wr_numero_repetido_o_vacio | Cuadra con diferencias explicadas |
 | alm_despachos | 106 | 87 | 87 | -19 booking_repetido_o_vacio | Cuadra con diferencias explicadas |
 | alm_servicio_entregas | 34 | 22 | 22 | -12 entrega_sin_orden_numero_o_repetida | Cuadra con diferencias explicadas |
-| aereo_vuelos | 763 | 760 | 762 | -4 vuelo_duplicado_fusionado; +1 vuelo ficticio "sin vuelo" (placeholder:sin-vuelo) para bookings sin vuelo | SIN EXPLICAR (+2) |
-| aereo_bookings | 1.169 | 1.169 | 1.173 | — | SIN EXPLICAR (+4) |
-| aereo_bultos | 260.011 | 253.109 | 253.145 | -6868 bulto_sin_recepcion; -34 numero_de_pieza_repetido | SIN EXPLICAR (+36) |
-| aereo_split_escaneos | 2.415 | 1.841 | 1.972 | -574 escaneo_sin_split | SIN EXPLICAR (+131) |
-| aereo_uld_devoluciones | 164 | 187 | 188 | +23 devoluciones creadas desde los documentos de devolución (origen "doc:…", 23 en uld_return_documentos) | SIN EXPLICAR (+1) |
-| alm_cargos | 1.105 | 1.105 | 1.112 | — | SIN EXPLICAR (+7) |
-| alm_servicio_inspecciones | 23 | 18 | 19 | -5 inspeccion_sin_orden | SIN EXPLICAR (+1) |
-| avi_vuelos | 201 | 201 | 202 | — | SIN EXPLICAR (+1) |
+| alm_servicio_inspecciones | 23 | 19 | 19 | -4 inspeccion_sin_orden | Cuadra con diferencias explicadas |
+| avi_vuelos | 201 | 202 | 202 | +1 cargadas antes y quitadas despues de la referencia (no se borran) | Cuadra con diferencias explicadas |
 
 Exactas (sin diferencia): `aereo_retiros`, `aereo_liquidaciones`, `aereo_cargos`, `aereo_k9_dias`, `aereo_k9_facturas`, `trp_facturas`, `trp_proveedores`, `trp_cola_choferes`, `trp_tarifas`, `trp_llegadas`, `alm_liquidaciones`, `alm_documentos`, `alm_servicio_ordenes`, `alm_servicio_liquidaciones`, `alm_servicio_cargos`, `avi_liquidaciones`, `avi_pallet_tags`, `avi_guias`.
 
-**Sin explicar:** `aereo_vuelos, aereo_bookings, aereo_bultos, aereo_split_escaneos, aereo_uld_devoluciones, alm_cargos, alm_servicio_inspecciones, avi_vuelos`. En `alm_servicio_inspecciones` hay 5 incidentes "inspección sin orden" pero solo 4 filas quedaron sin cargar: una se cargó sin orden asociada. Pendiente de revisar la regla de esa etapa; no implica pérdida de datos (la copia íntegra tiene las 23).
+
 
 ## 5. Sin cuadre 1:1 por diseño
 - **clients / airfreight_clients / warehouse_service_clients / av_billing_clients** → `clientes`: Los 5 maestros de clientes de la referencia se unifican en una sola tabla (hallazgo H6): 14 clientes únicos.
@@ -141,7 +141,7 @@ Exactas (sin diferencia): `aereo_retiros`, `aereo_liquidaciones`, `aereo_cargos`
 - **av_delivery_orders (679)** → `aereo_ordenes_entrega`: Órdenes de entrega de Avianca: se conservan íntegras en av_entrega_ordenes; todavía sin tabla funcional propia (pendiente de confirmar con el usuario).
 
 ## 6. Cómo leer los "pendientes"
-Cada pendiente es un dato de la referencia que no encajó limpio (por ejemplo, un bulto cuya recepción no existe). **Nunca se pierde**: la fila queda en la copia íntegra (tablas de réplica) y el incidente en `conciliacion_pendientes` (9603 incidentes distintos). El detalle por motivo está en la hoja "Pendientes" del Excel. Los huérfanos de producción (por ejemplo 6.868 bultos sin recepción) son datos que la propia plataforma de referencia ya tenía incoherentes.
+Cada pendiente es un dato de la referencia que no encajó limpio (por ejemplo, un bulto cuya recepción no existe). **Nunca se pierde**: la fila queda en la copia íntegra (tablas de réplica) y el incidente en `conciliacion_pendientes` (9616 incidentes distintos). El detalle por motivo está en la hoja "Pendientes" del Excel. Los huérfanos de producción (por ejemplo 6.868 bultos sin recepción) son datos que la propia plataforma de referencia ya tenía incoherentes.
 
 ## 7. Cómo repetirla
 `node wms/migracion/auditoria_conteos.mjs && C:\xampp\php\php.exe wms/migracion/json_a_xlsx.php && node wms/migracion/auditoria_a_md.mjs` (desde la raíz de Barry). Después del refresco de Firestore, se vuelve a correr y se compara con esta acta.
