@@ -39,7 +39,7 @@
   <h1>WMS MCL propio — Seguimiento de evolución</h1>
   <p class="sub">Qué hace hoy la plataforma de referencia (MCL actual), qué hace la nueva y qué se mejoró o corrigió, módulo por módulo. Regla del proyecto: se replica el QUÉ de MCL; el CÓMO lo decidimos nosotros para optimizarlo.</p>
   <div class="kpis">
-    <div class="kpi"><b>OK</b><span>pruebas por tanda (la última: 25 + 11 OK); la suite completa se corre sola al final</span></div>
+    <div class="kpi"><b>295</b><span>pruebas automáticas OK (3.378 aserciones), suite completa corrida sola el 22/12</span></div>
     <div class="kpi"><b>161</b><span>colecciones de MCL (foto del 21/12) cargadas en la base local; 157 de 173 idénticas documento por documento</span></div>
     <div class="kpi"><b>539.778</b><span>filas reales cargadas (398.519 principales + 141.259 hijas)</span></div>
     <div class="kpi"><b>17 de 18</b><span>defectos de MCL corregidos y probados; #12 (auditoría) casi completo: falta solo el historial que vive dentro de cada guía. #16 y #14 quedan con su pieza lista y sin conectar a todas las integraciones y formularios</span></div>
@@ -280,6 +280,7 @@
   <h2>5 · Bitácora de avance (se agrega una línea al cerrar cada tarea)</h2>
   <table>
     <tr><th>Fecha</th><th>Módulo</th><th>Qué se hizo</th></tr>
+    <tr><td>22/12</td><td>Suite completa</td><td>Corrida sola, sin otra tanda en paralelo: 295 pruebas OK (3.378 aserciones), 0 fallas. Anotado el chequeo de agentes y automatizaciones de MCL (inventario por evidencia en datos; falta listar el plano de control de Google Cloud).</td></tr>
     <tr><td>22/12</td><td>Almacén</td><td>Revisado contra producción: skids cubiertos por el tablero de KPI; lo que falta (envío de alertas, almacenaje por día-pallet, In/Out contra Unloading) depende de SMTP o de reglas sin confirmar, no se inventó nada.</td></tr>
     <tr><td>22/12</td><td>Auditoría de conteos</td><td>Los 8 casos sin explicar quedan en 0: eran filas cargadas antes de la foto nueva cuyo documento producción ya quitó o fusionó (la plataforma nueva no borra) y pendientes ya resueltos que se seguían restando. Las 36 tablas funcionales cuadran; 157 de 173 colecciones idénticas.</td></tr>
     <tr><td>22/12</td><td>Flete por períodos</td><td>Vigencias semanales de la tarifa de flete (desde, hasta, tarifa, combustible, anulación con motivo): 1 período conciliado y con prueba. <b>Regla de aplicación SIN CONFIRMAR</b>: con 1 solo período y ningún cargo posterior no se puede demostrar cómo pisa a la tarifa base, así que el motor de cargos todavía no los usa. Mínimos por cliente: el único caso (DG Documentary Compliance, 100) es igual al precio propio del cliente, no se distingue como regla aparte; no se construyó nada.</td></tr>
