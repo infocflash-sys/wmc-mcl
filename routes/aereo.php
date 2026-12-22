@@ -3,6 +3,7 @@
 use App\Modulos\Aereo\Http\Controllers\BookingController;
 use App\Modulos\Aereo\Http\Controllers\GuiaController;
 use App\Modulos\Aereo\Http\Controllers\HoldController;
+use App\Modulos\Aereo\Http\Controllers\MoverGuiasController;
 use App\Modulos\Aereo\Http\Controllers\RecepcionController;
 use App\Modulos\Aereo\Http\Controllers\RetiroController;
 use App\Modulos\Aereo\Http\Controllers\VueloController;
@@ -88,3 +89,5 @@ Route::put('/aereo/retiros/{id}', [RetiroController::class, 'update'])->whereNum
 Route::post('/aereo/retiros/{id}/accion', [RetiroController::class, 'accion'])->whereNumber('id')->name('aereo.retiros.accion');
 Route::post('/aereo/retiros/{id}/lineas', [RetiroController::class, 'agregarLinea'])->whereNumber('id')->middleware('permiso:aereo.retiros.modificar')->name('aereo.retiros.lineas.agregar');
 Route::post('/aereo/retiros/{id}/lineas/{lineaId}/anular', [RetiroController::class, 'anularLinea'])->whereNumber(['id', 'lineaId'])->middleware('permiso:aereo.retiros.cambiar_estado')->name('aereo.retiros.lineas.anular');
+// Cambio de vuelo de una guia (con motivo): mueve tambien sus ULD segun las reglas de la referencia.
+Route::post('/aereo/guias/{id}/mover', [MoverGuiasController::class, 'mover'])->whereNumber('id')->middleware('permiso:aereo.guias.modificar')->name('aereo.guias.mover');

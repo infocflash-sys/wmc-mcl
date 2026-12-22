@@ -20,6 +20,7 @@
 
     @include('componentes.autoria', ['modelo' => $guia])
     @include('componentes.acciones', ['modelo' => $guia, 'ruta' => 'aereo.guias.accion'])
+    @include('aereo.guias._mover')
     {{-- Herramientas de contingencia y trazabilidad, en una sola fila (solo a quien tiene el permiso) --}}
     <div class="acciones" style="margin-top:10px">
         @if(auth()->user()->tienePermiso('aereo.guias.corregir') || auth()->user()->tienePermiso('aereo.guias.forzar_estado'))

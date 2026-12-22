@@ -79,6 +79,7 @@ class GuiaController extends ControladorAereo
 
         return view('aereo.guias.show', [
             'guia' => $guia,
+            'vuelosDestino' => \App\Modulos\Aereo\Modelos\Vuelo::whereIn('estado_id', array_map(fn ($c) => Estado::idDe('vuelo', $c), ['borrador', 'abierto', 'en_proceso', 'reabierto']))->where('id', '!=', $guia->booking->vuelo_id)->orderBy('salida_programada')->get(),
             'recepciones' => $guia->recepciones()->with(['tipoCarga', 'estado'])->withCount('bultos')->orderBy('id')->get(),
             'recibidas' => $guia->piezasRecibidas(),
             'historial' => $guia->historialEstados()->with(['estadoNuevo', 'estadoAnterior'])->get(),

@@ -5,7 +5,7 @@
 
 @section('contenido')
     <div class="cabecera"><div><h1>Liquidaciones aéreas</h1><div class="sub">Juntan los cargos pendientes de un cliente en un vuelo. La factura legal sale de la liquidación cuando exista la conexión fiscal.</div></div>
-        <a class="boton secundario" href="{{ route('aereo.liquidaciones.pendientes') }}">Pendientes de liquidar</a></div>
+        <a class="boton secundario" href="{{ route('aereo.liquidaciones.pendientes') }}">Pendientes de liquidar</a> <a class="boton secundario" href="{{ route('aereo.liquidaciones.cruce') }}">Cruce guías y cargos</a></div>
     @if(session('error'))<div class="aviso error">{{ session('error') }}</div>@endif
     @if(session('ok'))<div class="aviso ok">{{ session('ok') }}</div>@endif
     @if($genera)
