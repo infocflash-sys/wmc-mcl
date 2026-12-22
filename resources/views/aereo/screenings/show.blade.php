@@ -14,6 +14,17 @@
         @include('componentes.acciones', ['modelo' => $s, 'ruta' => 'aereo.screenings.accion'])
     @endif
 
+    {{-- Avance por AWB: cada guia del booking con sus piezas, estado y certificados (los reemplazados no suman). --}}
+    @if($s->exists && $s->awbs->isNotEmpty())
+        <div class="tarjeta tabla-wrap" style="margin-top:16px"><h2>Avance por AWB</h2>
+            <table><thead><tr><th>AWB</th><th>Estado</th><th>Verificadas</th><th>Declaradas</th><th>Certificados</th></tr></thead><tbody>
+                @foreach($s->awbs as $a)
+                    <tr><td>{{ $a->awbVisible() }}</td><td>{{ $a->estado->nombre }}{{ $a->excede ? ' · excede lo declarado (revisar)' : '' }}</td><td>{{ $a->piezas_verificadas }}</td><td>{{ $a->piezas_declaradas }}</td><td>{{ $a->certificados->where('estado_id', $vigente)->count() }} vigentes · {{ $a->certificados->where('estado_id', '!=', $vigente)->count() }} reemplazados</td></tr>
+                @endforeach
+            </tbody></table>
+        </div>
+    @endif
+
     <div class="grilla g-lateral" style="margin-top:16px">
         <div>
             @if($usuario->tienePermiso('aereo.screenings.modificar'))

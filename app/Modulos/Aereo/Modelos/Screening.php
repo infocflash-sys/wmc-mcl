@@ -29,6 +29,12 @@ class Screening extends Model
         return ['revisado_en' => 'datetime'];
     }
 
+    /** Avance de cada AWB del booking. */
+    public function awbs(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ScreeningAwb::class, 'screening_id')->orderBy('awb');
+    }
+
     /** Booking controlado. */
     public function booking(): BelongsTo
     {

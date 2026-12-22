@@ -8,6 +8,7 @@ use App\Modulos\Aereo\Modelos\CorreoScreening;
 use App\Modulos\Aereo\Modelos\Guia;
 use App\Modulos\Aereo\Modelos\LineaScreening;
 use App\Modulos\Aereo\Modelos\Screening;
+use App\Modulos\Aereo\Modelos\ScreeningAwb;
 use App\Modulos\Aereo\Modelos\TipoBooking;
 use App\Modulos\Aereo\Modelos\Vuelo;
 use App\Modulos\Aereo\Servicios\Screening\ExtractorCertificado;
@@ -108,6 +109,28 @@ class ScreeningCorreosTest extends TestCase
         $c3 = $p->recibir('e-3', 'x', $this->cuerpo([[$awb, 40]], '2026-09-17 12:00'));
         $this->assertTrue($c3->lineas[0]->estaEn('aplicada'));
         $this->assertTrue(Screening::where('booking_id', $b->id)->first()->estaEn('completo'));
+    }
+
+    /** Booking con dos guias: cada AWB lleva su avance y certificados, y no puede superar las piezas de SU guia aunque el total alcance. */
+    public function test_screening_por_awb_con_dos_guias(): void
+    {
+        $a = $this->awb('729', 3333333);
+        $otro = $this->awb('729', 4444444);
+        $b = $this->booking($a, 10);
+        Guia::create(['booking_id' => $b->id, 'awb_normalizado' => $otro, 'piezas_declaradas' => 6, 'peso_bruto_kg' => 5, 'peso_cobrable_kg' => 6, 'estado_id' => Estado::idDe('guia', 'pendiente')]);
+        $p = app(ProcesadorCorreos::class);
+        $p->recibir('g-1', 'x', $this->cuerpo([[$a, 4], [$otro, 3]], '2026-09-17 10:00'));
+        $c = $p->recibir('g-2', 'x', $this->cuerpo([[$otro, 4]], '2026-09-17 11:00'));   // 3 + 4 > 6 en su guia, aunque 11 <= 16 del booking
+        $this->assertTrue($c->lineas[0]->estaEn('error_piezas'));
+        $p->recibir('g-3', 'x', $this->cuerpo([[$a, 6], [$otro, 3]], '2026-09-17 12:00'));
+        $s = Screening::where('booking_id', $b->id)->firstOrFail();
+        $filas = ScreeningAwb::where('screening_id', $s->id)->get()->keyBy('awb');
+        $this->assertTrue($filas[$a]->estaEn('completo'));
+        $this->assertTrue($filas[$otro]->estaEn('completo'));
+        $this->assertSame(10, $filas[$a]->piezas_verificadas);
+        $this->assertSame(2, $filas[$a]->certificados()->count());
+        $this->assertSame(16, (int) $s->fresh()->piezas_verificadas);
+        $this->actingAs($this->crearUsuario('administrador'))->get(route('aereo.screenings.show', $b->id))->assertOk()->assertSee('Avance por AWB')->assertSee($filas[$a]->awbVisible());
     }
 
     /** Cruce por master (mawb), por booking simple, resolucion manual y descarte con motivo; cada cierre cierra su tarea. */

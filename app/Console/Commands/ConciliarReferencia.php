@@ -15,6 +15,7 @@ use App\Console\Conciliacion\ConciliaFlete;
 use App\Console\Conciliacion\ConciliaPedidosRetiro;
 use App\Console\Conciliacion\ConciliaRetiros;
 use App\Console\Conciliacion\ConciliaScreenings;
+use App\Console\Conciliacion\ConciliaScreeningPorAwb;
 use App\Console\Conciliacion\ConciliaTarifario;
 use App\Console\Conciliacion\ConciliaTipoCargaGuias;
 use App\Console\Conciliacion\ConciliaUlds;
@@ -77,6 +78,7 @@ class ConciliarReferencia extends Command
                 'manifiestos y splits' => fn () => (new ConciliaManifiestos($ctx))->ejecutar(),
                 'pedidos de retiro' => fn () => (new ConciliaPedidosRetiro($ctx))->ejecutar(),
                 'screenings' => fn () => (new ConciliaScreenings($ctx))->ejecutar(),
+                'screening por awb' => fn () => (new ConciliaScreeningPorAwb($ctx))->ejecutar(),
                 'transporte' => fn () => (new ConciliaTransporte($ctx))->ejecutar(),
                 'usuarios' => fn () => (new ConciliaUsuarios($ctx))->ejecutar(),
                 'empresas de transporte' => fn () => (new ConciliaEmpresasTransporte($ctx))->ejecutar(),

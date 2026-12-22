@@ -28,9 +28,9 @@ class ScreeningController extends ControladorAereo
     public function show(int $bookingId): View
     {
         $b = Booking::with('cliente')->findOrFail($bookingId);
-        $s = Screening::with(['estado', 'documentos'])->where('booking_id', $b->id)->first() ?? new Screening(['booking_id' => $b->id]);
+        $s = Screening::with(['estado', 'documentos', 'awbs.estado', 'awbs.certificados'])->where('booking_id', $b->id)->first() ?? new Screening(['booking_id' => $b->id]);
 
-        return view('aereo.screenings.show', ['b' => $b, 's' => $s, 'historial' => $s->exists ? $s->historialEstados()->with(['estadoNuevo', 'estadoAnterior'])->get() : collect()]);
+        return view('aereo.screenings.show', ['vigente' => Estado::idDe('screening_certificado', 'vigente'), 'b' => $b, 's' => $s, 'historial' => $s->exists ? $s->historialEstados()->with(['estadoNuevo', 'estadoAnterior'])->get() : collect()]);
     }
 
     /** Crea o actualiza los datos del screening. El estado inicial es pendiente; cambia por las acciones o al cargar las piezas. */

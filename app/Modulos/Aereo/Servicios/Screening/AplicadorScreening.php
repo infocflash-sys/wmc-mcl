@@ -15,6 +15,11 @@ use App\Nucleo\Estados\Estado;
  */
 class AplicadorScreening
 {
+    /** Servicio del avance por AWB (declaradas, certificados y estado de cada guia). */
+    public function __construct(private ScreeningPorAwb $porAwb = new ScreeningPorAwb())
+    {
+    }
+
     /** Intenta aplicar. Devuelve null si se aplico, o el motivo por el que no se pudo (la linea NO se modifica aqui). */
     public function aplicar(LineaScreening $linea, Booking $booking, ?string $operador, ?string $representante, $revisadoEn): ?string
     {
@@ -32,6 +37,12 @@ class AplicadorScreening
         if ($nuevas > $total) {
             return "Las piezas verificadas ({$nuevas}) superarían las del booking ({$total}).";
         }
+        // Por AWB: las piezas de una guia tampoco pueden superar las que declara esa guia (aunque el total del booking alcance).
+        $declaradasAwb = $this->porAwb->declaradas($booking, $linea->awb);
+        $yaAwb = $s->exists ? $this->porAwb->verificadas($s, $linea->awb) : 0;
+        if ($declaradasAwb !== null && $yaAwb + $linea->piezas > $declaradasAwb) {
+            return "Las piezas verificadas del AWB {$linea->awb} (" . ($yaAwb + $linea->piezas) . ") superarían las de su guía ({$declaradasAwb}).";
+        }
 
         $s->fill(['piezas_total' => $total, 'piezas_verificadas' => $nuevas, 'awb' => $linea->awb, 'uld' => $linea->uld ?? $s->uld,
             'revisado_en' => $revisadoEn ?? $s->revisado_en, 'equipo_screening' => $operador ?? $s->equipo_screening, 'representante_mcl' => $representante ?? $s->representante_mcl])->save();
@@ -39,6 +50,7 @@ class AplicadorScreening
             $nuevoEstado = $nuevas >= $total ? 'completo' : 'parcial';
             $s->estaEn($nuevoEstado) || $s->cambiarEstado($nuevoEstado);
         }
+        $this->porAwb->registrar($s, $booking, $linea->awb, $linea->piezas, $linea->uld, $revisadoEn);
 
         return null;
     }
