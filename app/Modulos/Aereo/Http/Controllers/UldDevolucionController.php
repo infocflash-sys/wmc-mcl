@@ -36,7 +36,7 @@ class UldDevolucionController extends Controller
     /** Ficha con sus ULD. */
     public function show(int $id): View
     {
-        return view('aereo.uld_devoluciones.show', ['d' => UldDevolucion::with(['estado', 'ulds'])->findOrFail($id)]);
+        return view('aereo.uld_devoluciones.show', ['d' => UldDevolucion::with(['estado', 'ulds.entradasManuales'])->findOrFail($id)]);
     }
 
     /** Anula la devolucion (motivo obligatorio). */

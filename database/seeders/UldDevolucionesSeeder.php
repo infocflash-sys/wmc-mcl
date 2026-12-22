@@ -14,6 +14,7 @@ class UldDevolucionesSeeder extends Seeder
     {
         DeclaradorEstados::declarar('uld_devolucion', ['vigente' => 'Vigente', 'anulada' => 'Anulada'], [['vigente', 'anulada']], true, ['anulada']);
         DeclaradorEstados::declarar('uld_devolucion_uld', ['vigente' => 'Vigente'], [], false, []);
+        DeclaradorEstados::declarar('uld_entrada_manual', ['vigente' => 'Vigente', 'anulada' => 'Anulada'], [['vigente', 'anulada']], true, ['anulada']);
 
         $permisos = ['aereo.uld_devoluciones.ver' => 'Ver las devoluciones de ULD', 'aereo.uld_devoluciones.modificar' => 'Registrar y anular devoluciones de ULD'];
         RegistradorPermisos::registrar('aereo', 'Carga aérea', 'activo', $permisos);

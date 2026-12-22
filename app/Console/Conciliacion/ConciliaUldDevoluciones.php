@@ -3,6 +3,7 @@
 namespace App\Console\Conciliacion;
 
 use App\Modulos\Aereo\Modelos\UldDevolucion;
+use App\Modulos\Aereo\Modelos\UldEntradaManual;
 use Illuminate\Support\Facades\DB;
 
 /*
@@ -29,6 +30,28 @@ class ConciliaUldDevoluciones
         foreach (DB::table('uld_return_documentos')->get() as $r) {
             $clientes = is_array($c = json_decode((string) $r->clientes, true)) ? implode(', ', $c) : null;
             $this->una($ya, $vigente, 'documento', 'doc:' . $r->id_origen, $this->fechaValida(Normaliza::fechaUtc($r->fecha)), $r->recibido_por, trim((string) $r->aerolinea), $clientes, $r->uld_cantidad, $r->pdf_nombre_archivo, null, $r->uld_codes);
+        }
+        $this->entradasManuales();
+    }
+
+    /** Pasa las ULD cargadas a mano (`uld_manual_entries`): quedan enlazadas a la ULD de su devolucion mas reciente; las que no tienen devolucion quedan sueltas (se anota como pendiente). */
+    private function entradasManuales(): void
+    {
+        $vigente = $this->ctx->estado('uld_entrada_manual', 'vigente');
+        $ya = $this->ctx->mapaDe('aereo_uld_entradas_manuales');
+        foreach (DB::table('uld_manual_entries')->orderBy('id')->get() as $e) {
+            if (isset($ya[$e->id_origen])) {
+                $this->ctx->contar('aereo_uld_entradas_manuales', 'ya_existian');
+                continue;
+            }
+            $numero = substr(strtoupper(trim(rtrim((string) $e->uld_code, '.'))), 0, 30);
+            $linea = DB::table('aereo_uld_devolucion_ulds as u')->join('aereo_uld_devoluciones as d', 'd.id', '=', 'u.devolucion_id')
+                ->where('u.uld_numero', $numero)->orderByDesc('d.devuelta_en')->value('u.id');
+            $linea ?: $this->ctx->pendiente('uld_entrada_manual', $e->id_origen, 'entrada_manual_sin_devolucion', 'La ULD cargada a mano no figura en ninguna devolucion.');
+            $m = UldEntradaManual::create(['uld_numero' => $numero, 'aerolinea' => $e->uld_aerolinea ? substr(trim($e->uld_aerolinea), 0, 60) : null, 'cliente_nombre' => $e->cliente_nombre ? substr(trim($e->cliente_nombre), 0, 80) : null,
+                'awb' => $e->awb ? substr(trim($e->awb), 0, 30) : null, 'cargada_en' => Normaliza::fechaUtc($e->creado_en), 'devolucion_uld_id' => $linea, 'estado_id' => $vigente]);
+            DB::table('aereo_uld_entradas_manuales')->where('id', $m->id)->update(['origen_id' => substr($e->id_origen, 0, 50)]);
+            $this->ctx->contar('aereo_uld_entradas_manuales', 'creadas');
         }
     }
 

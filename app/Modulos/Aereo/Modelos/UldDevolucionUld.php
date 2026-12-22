@@ -15,4 +15,10 @@ class UldDevolucionUld extends Model
     protected string $entidadEstados = 'uld_devolucion_uld';
 
     protected $fillable = ['devolucion_id', 'uld_numero', 'uld_id', 'estado_id'];
+
+    /** Veces que esta ULD se cargo a mano (con la aerolinea duena, el cliente y el AWB). */
+    public function entradasManuales(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(UldEntradaManual::class, 'devolucion_uld_id');
+    }
 }
