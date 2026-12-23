@@ -16,6 +16,7 @@
 @import url("etiquetas-avisos.css");
 @import url("ventas.css");               /* panel de ventas: cifra principal, barras mensuales y ranking */
 @import url("pendientes.css");           /* emergente de pendientes de produccion */
+@import url("tablero_bodega.css");        /* tablero de bodega aereo */
 @import url("seguimiento.css");          /* linea de tiempo, progreso */
 @import url("dialogos-paginacion.css");
 @import url("navegacion.css");            /* volver y ocultar menu lateral */

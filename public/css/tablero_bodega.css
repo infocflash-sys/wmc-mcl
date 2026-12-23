@@ -1,0 +1,13 @@
+/* Tablero de bodega aereo: tarjetas por estado, filtros y etiquetas de estado. */
+.tarjetas-estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tarjeta-estado { text-align: center; text-decoration: none; color: inherit; padding: 10px; }
+.tarjeta-estado .num { font-size: 1.6rem; font-weight: 600; }
+.tarjeta-estado .etq { font-size: .85rem; color: #4a5560; }
+.tarjeta-estado.activa { outline: 2px solid #1f5fa8; }
+.filtros-tablero { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+.filtros-tablero label { display: flex; flex-direction: column; font-size: .85rem; gap: 3px; }
+.filtros-tablero label.marca { flex-direction: row; align-items: center; gap: 6px; }
+.estado-tablero { padding: 2px 8px; border-radius: 10px; font-size: .8rem; background: #e6ebf0; color: #26323d; }
+.estado-tablero.e-recibida, .estado-tablero.e-built { background: #dcebfa; color: #12406f; }
+.estado-tablero.e-despachada { background: #fdeccd; color: #6b4300; }
+.estado-tablero.e-entregada { background: #d7efdc; color: #14532d; }
