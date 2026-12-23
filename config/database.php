@@ -79,6 +79,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => 'InnoDB', // el proyecto exige transacciones, claves foráneas y triggers: nunca MyISAM (el hosting lo trae por defecto)
+            'timezone' => env('DB_TIMEZONE', '+00:00'), // las fechas se guardan en UTC: el hosting está en hora Argentina (-03) y sin esto la web las mostraría 3 h corridas
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
