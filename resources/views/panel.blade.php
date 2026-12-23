@@ -3,6 +3,7 @@
 @section('titulo', 'Panel')
 
 @section('contenido')
+    @include('componentes.pendientes')
     <div class="cabecera">
         <div><h1>Hola, {{ auth()->user()->nombre }}</h1><div class="sub">Regla del sistema: nada se borra; todo cambia de estado y queda en la auditoría.</div></div>
     </div>

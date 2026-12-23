@@ -57,6 +57,7 @@
                     <dt>Compartido</dt><dd>{{ $vuelo->compartido ? 'Sí' : 'No' }}</dd>
                 </dl>
             </div>
+            @include('correcciones._enlace', ['entidad' => 'vuelo', 'id' => $vuelo->id])
             @include('componentes.historial', ['historial' => $historial])
         </div>
     </div>

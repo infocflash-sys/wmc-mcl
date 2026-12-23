@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 // Panel de inicio (los datos ya vienen filtrados por cliente si el usuario es externo)
 Route::get('/', PanelController::class)->name('panel');
 
+// Emergente de pendientes de produccion: Aceptar lo oculta en esta sesion
+Route::post('/pendientes/aceptar', [\App\Nucleo\Http\PendientesController::class, 'aceptar'])->name('pendientes.aceptar');
+
 // Cuenta propia: cada usuario cambia su clave, sin permiso especial
 Route::get('/cuenta/clave', [CuentaController::class, 'formularioClave'])->name('cuenta.clave');
 Route::post('/cuenta/clave', [CuentaController::class, 'guardarClave'])->name('cuenta.clave.guardar');

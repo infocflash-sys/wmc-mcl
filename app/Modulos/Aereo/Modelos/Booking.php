@@ -37,6 +37,15 @@ class Booking extends Model
                 throw new OperacionNoPermitida('El vuelo esta cerrado o cancelado: no admite nuevos bookings.');
             }
         });
+        static::saved(fn (Booking $b) => static::recalcularCompartido($b));
+    }
+
+    /** Mantiene la marca de vuelo compartido: al guardar se recalcula el vuelo del booking (y el anterior si lo cambiaron de vuelo). */
+    protected static function recalcularCompartido(Booking $booking): void
+    {
+        $servicio = app(\App\Modulos\Aereo\Servicios\ServicioVueloCompartido::class);
+        $servicio->recalcular($booking->vuelo_id);
+        $booking->wasChanged('vuelo_id') && $servicio->recalcular($booking->getOriginal('vuelo_id'));
     }
 
     /** true si todavia se pueden agregar o recibir guias (no esta cancelado ni despachado). */
