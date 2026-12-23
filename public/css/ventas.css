@@ -1,0 +1,44 @@
+/* WMS MCL · Panel de ventas: cifra principal, barras mensuales apiladas y ranking de clientes (solo CSS, sin librerias).
+   Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
+/* Un color por linea de negocio; se repiten en barras, leyenda y cuadro para poder leerlas juntas. */
+.lv-aereo { background: #1b4aa0; } .lv-avianca { background: #0e8a8a; } .lv-almacen { background: #c9822b; } .lv-bodega { background: #7a4fb5; } .lv-cliente { background: #3b78d8; }
+.filtros-ventas { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.filtros-ventas label { display: block; font-size: 12px; color: var(--suave); margin-bottom: 2px; }
+
+.kpis-ventas { margin-bottom: 16px; }
+.kpis-ventas .kpi .n { font-size: 21px; white-space: nowrap; }
+.kpis-ventas .kpi .t { line-height: 1.3; }
+
+/* Cifra principal: lo mas grande de la pantalla, con la variacion del ultimo mes completo al lado. */
+.ventas-total { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: linear-gradient(135deg, #12336f, #1b4aa0); color: #fff; border: 0; }
+.ventas-total .t { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; opacity: .85; }
+.ventas-total .n { font: 800 44px/1.1 var(--fuente-titulo); letter-spacing: -.03em; margin: 4px 0; }
+.ventas-total .sub { color: rgba(255,255,255,.82); }
+.ventas-total .variacion { background: rgba(255,255,255,.12); border-radius: var(--radio); padding: 12px 18px; text-align: right; }
+.ventas-total .variacion .v { font: 800 28px/1.15 var(--fuente-titulo); }
+.ventas-total .sube .v { color: #8be0b4; } .ventas-total .baja .v { color: #ffb4ac; }
+
+/* Barras mensuales: la altura de cada tramo es proporcional a su valor contra el mes mas alto. */
+.meses-ventas { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; align-items: end; height: 230px; margin-top: 6px; }
+.meses-ventas .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 12px; color: var(--suave); min-width: 0; }
+.meses-ventas .v { font: 700 12px var(--fuente-titulo); color: var(--texto); white-space: nowrap; }
+.meses-ventas .pila { width: 100%; max-width: 56px; flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-start; }
+.meses-ventas .pila span { display: block; width: 100%; min-height: 2px; }
+.meses-ventas .pila span:last-child { border-radius: 6px 6px 0 0; }
+.meses-ventas .mes { text-transform: capitalize; font-weight: 600; color: var(--texto); }
+.meses-ventas .mes small { display: block; font-weight: 400; color: var(--suave); text-align: center; }
+
+/* Cuadro por linea y barras de participacion. */
+.linea-neg { margin-bottom: 14px; }
+.linea-neg .cab { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.linea-neg .cab i, .leyenda i.lv-aereo, .leyenda i.lv-avianca, .leyenda i.lv-almacen, .leyenda i.lv-bodega { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+.pista { height: 8px; border-radius: 6px; background: #e6eaf1; overflow: hidden; margin: 5px 0 2px; }
+.pista span { display: block; height: 100%; border-radius: 6px; }
+.titulo-aparte { margin-top: 22px; }
+.cifra-cobrado { font: 800 24px/1.2 var(--fuente-titulo); margin: 0 0 6px; }
+.tabla-ventas td.num, .tabla-ventas th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-ventas td .sub { font-size: 12px; color: var(--suave); }
+.tabla-ventas tr.resto td { color: var(--suave); }
+.nota-ventas { font-size: 13px; color: #475467; }
+.alerta-moneda { color: var(--error); }
+@media (max-width: 760px) { .ventas-total .n { font-size: 32px; } .meses-ventas { gap: 4px; } .meses-ventas .v { font-size: 10px; } }

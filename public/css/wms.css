@@ -14,6 +14,7 @@
 @import url("formularios.css");
 @import url("botones.css");
 @import url("etiquetas-avisos.css");
+@import url("ventas.css");               /* panel de ventas: cifra principal, barras mensuales y ranking */
 @import url("seguimiento.css");          /* linea de tiempo, progreso */
 @import url("dialogos-paginacion.css");
 @import url("navegacion.css");            /* volver y ocultar menu lateral */
