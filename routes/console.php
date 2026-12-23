@@ -12,3 +12,6 @@ Artisan::command('inspire', function () {
 
 // Screening por AWB: reintenta cada 15 minutos las lineas pendientes cuya espera ya vencio.
 \Illuminate\Support\Facades\Schedule::command('screening:reintentar')->everyFifteenMinutes()->withoutOverlapping();
+
+// Cola de choferes: cada 6 horas marca como vencidas las entradas que siguen esperando pasada su hora (igual que MCL).
+\Illuminate\Support\Facades\Schedule::command('transporte:vencer-cola')->everySixHours()->withoutOverlapping();

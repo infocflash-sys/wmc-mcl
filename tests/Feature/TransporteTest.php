@@ -36,6 +36,20 @@ class TransporteTest extends TestCase
         $this->assertSame('vencida', $a->fresh()->estado->codigo);
     }
 
+    /** El comando programado vence solo los avisos esperando cuya hora paso; uno vigente queda esperando. */
+    public function test_el_comando_programado_vence_la_cola(): void
+    {
+        $p = $this->proveedor();
+        $estado = Estado::idDe('trp_cola', 'esperando');
+        $viejo = ColaChofer::create(['proveedor_id' => $p->id, 'anunciado_en' => now()->subHours(5), 'vence_en' => now()->subHours(2), 'estado_id' => $estado]);
+        $vigente = ColaChofer::create(['proveedor_id' => $p->id, 'anunciado_en' => now(), 'vence_en' => now()->addHours(3), 'estado_id' => $estado]);
+
+        $this->artisan('transporte:vencer-cola')->expectsOutputToContain('vencidas: 1')->assertSuccessful();
+
+        $this->assertSame('vencida', $viejo->fresh()->estado->codigo);
+        $this->assertSame('esperando', $vigente->fresh()->estado->codigo);
+    }
+
     public function test_llegada_registrada_y_duplicada_con_motivo(): void
     {
         $p = $this->proveedor();
