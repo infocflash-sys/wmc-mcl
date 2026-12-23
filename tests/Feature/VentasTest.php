@@ -43,7 +43,7 @@ class VentasTest extends TestCase
         $this->liquidacion($b, 'anulada', 300, '2026-06-22');
         $this->liquidacion($b, 'emitida', 9999, '2026-06-23', 'EUR');
 
-        $r = app(ServicioVentas::class)->resumen(2026);
+        $r = app(ServicioVentas::class)->resumen(['desde' => '2026-01-01', 'hasta' => '2026-12-31']);
 
         $this->assertSame(1750.0, $r['total']);
         $this->assertSame(3, $r['cantidad']);
@@ -65,10 +65,55 @@ class VentasTest extends TestCase
         $this->liquidacion($c, 'emitida', 150, $ultimo);
         $this->liquidacion($c, 'emitida', 5, now()->format('Y-m-d'));
 
-        $cmp = app(ServicioVentas::class)->resumen(null)['comparacion'];
+        $cmp = app(ServicioVentas::class)->resumen(['desde' => now()->subMonths(2)->startOfMonth()->format('Y-m-d'), 'hasta' => now()->format('Y-m-d')])['comparacion'];
 
-        $this->assertSame(150.0, $cmp['total']);
+        $this->assertSame(150.0, $cmp['actual']);
         $this->assertSame(100.0, $cmp['anterior']);
         $this->assertEqualsWithDelta(50.0, $cmp['variacion'], 0.01);
+    }
+
+    /** Cobrado y pendiente: una cobrada cuenta entera; el resto de la plata sigue pendiente. */
+    public function test_cobrado_y_pendiente(): void
+    {
+        $c = $this->cliente('Cliente Cobros');
+        $this->liquidacion($c, 'cobrada', 500, '2026-03-10');
+        $this->liquidacion($c, 'emitida', 300, '2026-03-11');
+
+        $r = app(ServicioVentas::class)->resumen(['desde' => '2026-03-01', 'hasta' => '2026-03-31', 'cliente' => 'Cliente Cobros']);
+
+        $this->assertSame(800.0, $r['total']);
+        $this->assertSame(500.0, $r['cobrado']);
+        $this->assertSame(300.0, $r['pendiente']);
+    }
+
+    /** El rango de fechas y la busqueda por cliente recortan el resultado. */
+    public function test_filtra_por_rango_y_cliente(): void
+    {
+        $a = $this->cliente('Buscado Alfa');
+        $b = $this->cliente('Otro Beta');
+        $this->liquidacion($a, 'emitida', 100, '2026-02-05');
+        $this->liquidacion($a, 'emitida', 200, '2026-04-05');
+        $this->liquidacion($b, 'emitida', 900, '2026-02-06');
+
+        $s = app(ServicioVentas::class);
+
+        $this->assertSame(1000.0, $s->resumen(['desde' => '2026-02-01', 'hasta' => '2026-02-28'])['total']);
+        $this->assertSame(200.0, $s->resumen(['desde' => '2026-03-01', 'hasta' => '2026-12-31', 'cliente' => 'Alfa'])['total']);
+    }
+
+    /** El desglose de una linea trae todos sus clientes con lo vendido, y la ruta respeta el permiso. */
+    public function test_desglose_de_una_linea(): void
+    {
+        $a = $this->cliente('Linea Uno');
+        $b = $this->cliente('Linea Dos');
+        $this->liquidacion($a, 'emitida', 300, '2026-05-10');
+        $this->liquidacion($b, 'emitida', 100, '2026-05-11');
+
+        $d = app(ServicioVentas::class)->detalleLinea(['desde' => '2026-05-01', 'hasta' => '2026-05-31'], 'aereo');
+
+        $this->assertSame(400.0, $d['total']);
+        $this->assertSame('Linea Uno', $d['clientes']['top']->first()['cliente']);
+        $this->actingAs($this->crearUsuario('gerente'))->get('/ventas/linea/aereo?desde=2026-05-01&hasta=2026-05-31')->assertOk()->assertSee('Linea Uno');
+        $this->actingAs($this->crearUsuario('operador'))->get('/ventas/linea/aereo')->assertForbidden();
     }
 }

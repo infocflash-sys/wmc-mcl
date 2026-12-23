@@ -26,3 +26,9 @@ main.centrado { max-width: 420px; padding-top: 70px; }
 .cabecera .sub { color: #475467; margin-top: 2px; }
 .migas { font-size: 12px; color: #475467; margin-bottom: 6px; }
 
+/* Grupos del menu lateral desplegables: titulo clicable con flecha; el activo viene abierto. */
+.menu summary.grupo { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.menu summary.grupo::-webkit-details-marker { display: none; }
+.menu summary.grupo::after { content: "▸"; font-size: 12px; transition: transform .15s; }
+.menu details[open] > summary.grupo::after { transform: rotate(90deg); }
+.menu summary.grupo:hover { color: #fff; }

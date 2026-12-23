@@ -2,8 +2,13 @@
    Parte de wms.css (indice de estilos). No importar suelto: ver wms.css. */
 /* Un color por linea de negocio; se repiten en barras, leyenda y cuadro para poder leerlas juntas. */
 .lv-aereo { background: #1b4aa0; } .lv-avianca { background: #0e8a8a; } .lv-almacen { background: #c9822b; } .lv-bodega { background: #7a4fb5; } .lv-cliente { background: #3b78d8; }
-.filtros-ventas { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+/* Filtros: rango de fechas, cliente y atajos de periodo, en una sola tarjeta. */
+.filtros-ventas { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; padding: 14px 16px; }
 .filtros-ventas label { display: block; font-size: 12px; color: var(--suave); margin-bottom: 2px; }
+.filtros-ventas .ancho { flex: 1; min-width: 180px; }
+.filtros-ventas .atajos { flex-basis: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros-ventas .atajos a { font-size: 12.5px; padding: 3px 11px; border-radius: 20px; background: var(--marca-clara); color: var(--marca); font-weight: 600; }
+.filtros-ventas .atajos a:hover { background: var(--marca); color: #fff; text-decoration: none; }
 
 .kpis-ventas { margin-bottom: 16px; }
 .kpis-ventas .kpi .n { font-size: 21px; white-space: nowrap; }
@@ -29,16 +34,25 @@
 .meses-ventas .mes small { display: block; font-weight: 400; color: var(--suave); text-align: center; }
 
 /* Cuadro por linea y barras de participacion. */
-.linea-neg { margin-bottom: 14px; }
+.linea-neg { display: block; margin-bottom: 12px; padding: 10px 12px; border: 1px solid transparent; border-radius: var(--radio); color: inherit; }
+.linea-neg:hover { text-decoration: none; background: var(--marca-clara); border-color: #b9cdf3; }
+.linea-neg .cobro { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 12.5px; margin-top: 4px; }
+.linea-neg .cobro em { font-style: normal; font-weight: 600; padding: 1px 9px; border-radius: 20px; background: #eef1f6; color: #475467; }
+.linea-neg .cobro em.cobranza-registrada { background: var(--ok-fondo); color: var(--ok); }
+.linea-neg .cobro em.cobranza-sin_cobros { background: var(--aviso-fondo); color: var(--aviso); }
+.linea-neg .ver-detalle { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--marca); }
 .linea-neg .cab { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .linea-neg .cab i, .leyenda i.lv-aereo, .leyenda i.lv-avianca, .leyenda i.lv-almacen, .leyenda i.lv-bodega { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
 .pista { height: 8px; border-radius: 6px; background: #e6eaf1; overflow: hidden; margin: 5px 0 2px; }
 .pista span { display: block; height: 100%; border-radius: 6px; }
-.titulo-aparte { margin-top: 22px; }
-.cifra-cobrado { font: 800 24px/1.2 var(--fuente-titulo); margin: 0 0 6px; }
 .tabla-ventas td.num, .tabla-ventas th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tabla-ventas td .sub { font-size: 12px; color: var(--suave); }
 .tabla-ventas tr.resto td { color: var(--suave); }
+.tabla-ventas tfoot th { border-top: 2px solid var(--linea); padding-top: 8px; }
+/* Barras diarias: muchas columnas, por eso van mas juntas y con el rotulo mas chico. */
+.meses-ventas.por-dia { gap: 3px; }
+.meses-ventas.por-dia .v { font-size: 9px; }
+.meses-ventas.por-dia .pila { max-width: 26px; }
 .nota-ventas { font-size: 13px; color: #475467; }
 .alerta-moneda { color: var(--error); }
 @media (max-width: 760px) { .ventas-total .n { font-size: 32px; } .meses-ventas { gap: 4px; } .meses-ventas .v { font-size: 10px; } }

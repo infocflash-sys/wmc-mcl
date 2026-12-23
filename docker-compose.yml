@@ -27,8 +27,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # El servidor de desarrollo de PHP atiende un solo pedido a la vez: la pagina y sus estilos/tipografias/scripts
+    # se hacian cola y a veces tardaban medio minuto. Con 4 procesos de atencion la pantalla carga en paralelo.
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
     volumes:
       - .:/var/www/html
+      - ./docker/php-local.ini:/usr/local/etc/php/conf.d/zz-local.ini:ro
     ports:
       - "8001:8000"
 

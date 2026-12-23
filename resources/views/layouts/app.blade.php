@@ -16,11 +16,10 @@
 @php
     /* Menu: cada entrada aparece solo si el usuario tiene el permiso de verla. [ruta base, etiqueta, permiso, icono] */
     $grupos = [
-        'Ventas' => [['ventas', 'Panel de ventas', 'ventas.panel.ver', 'auditoria']],
         'Almacén' => [['almacen.recibos', 'Recibos de almacén', 'almacen.recibos.ver', 'recepcion'], ['almacen.despachos', 'Despachos en contenedor', 'almacen.despachos.ver', 'camion'], ['almacen.documentos', 'Checklist documental', 'almacen.documentos.ver', 'documento'], ['almacen.alertas', 'Alertas de almacenaje', 'almacen.alertas.ver', 'candado'], ['almacen.servicios', 'Servicios de bodega', 'almacen.servicios.ver', 'camion'], ['almacen.tarifas', 'Tarifario de almacén', 'almacen.tarifas.ver', 'documento'], ['almacen.cargos', 'Cargos de almacén', 'almacen.cargos.ver', 'documento'], ['almacen.liquidaciones', 'Liquidaciones de almacén', 'almacen.liquidaciones.ver', 'documento']],
         'Transporte' => [['transporte.cola', 'Cola de choferes', 'transporte.cola.ver', 'camion'], ['transporte.llegadas', 'Llegadas de camiones', 'transporte.llegadas.ver', 'camion'], ['transporte.facturas', 'Facturas de proveedores', 'transporte.facturas.ver', 'documento'], ['transporte.tarifas', 'Proveedores y tarifas', 'transporte.tarifas.ver', 'documento'], ['transporte.costos', 'Costo estimado', 'transporte.tarifas.ver', 'documento'], ['transporte.kpi', 'KPI de transporte', 'transporte.kpi.ver', 'documento']],
         'Avianca / Tampa' => [['avianca.vuelos', 'Vuelos de handling', 'avianca.operacion.ver', 'avion'], ['avianca.liquidaciones', 'Liquidaciones', 'avianca.liquidaciones.ver', 'booking'], ['avianca.tarifas', 'Tarifas de handling', 'avianca.tarifas.ver', 'booking']],
-        'Cuenta corriente' => [['cuenta_corriente', 'Cuenta corriente', 'cuenta_corriente.ver', 'booking'], ['alertas_saldo', 'Alertas de saldo', 'cuenta_corriente.alertas.ver', 'candado']],
+        'Cuenta corriente' => [['ventas', 'Panel de ventas', 'ventas.panel.ver', 'auditoria'], ['cuenta_corriente', 'Cuenta corriente', 'cuenta_corriente.ver', 'booking'], ['alertas_saldo', 'Alertas de saldo', 'cuenta_corriente.alertas.ver', 'candado']],
         'KPI y costos' => [['kpi', 'Tableros KPI', 'kpi.tableros.ver', 'auditoria']],
         'Mi carga' => [['portal', 'Mi carga', 'portal.bookings.crear', 'booking']],
         'Mantenimiento' => [['mantenimiento', 'Mantenimiento', 'mantenimiento.ver', 'estados']],
@@ -39,10 +38,14 @@
         @foreach($grupos as $titulo => $entradas)
             @php $visibles = collect($entradas)->filter(fn ($e) => auth()->user()->tienePermiso($e[2])); @endphp
             @if($visibles->isNotEmpty())
-                <div class="grupo">{{ $titulo }}</div>
-                @foreach($visibles as [$ruta, $etiqueta, $permiso, $icono])
-                    <a href="{{ route($ruta . '.index') }}" class="{{ request()->routeIs($ruta . '.*') && ! ($ruta === 'cuenta_corriente' && request()->routeIs('alertas_saldo.*')) ? 'activo' : '' }}">@include('componentes.icono', ['n' => $icono])<span>{{ $etiqueta }}</span></a>
-                @endforeach
+                {{-- Grupo desplegable (sin JavaScript): abierto solo el que contiene la pantalla actual. --}}
+                @php $abierto = $visibles->contains(fn ($e) => request()->routeIs($e[0] . '.*')); @endphp
+                <details class="grupo-menu" @if($abierto) open @endif>
+                    <summary class="grupo">{{ $titulo }}</summary>
+                    @foreach($visibles as [$ruta, $etiqueta, $permiso, $icono])
+                        <a href="{{ route($ruta . '.index') }}" class="{{ request()->routeIs($ruta . '.*') && ! ($ruta === 'cuenta_corriente' && request()->routeIs('alertas_saldo.*')) ? 'activo' : '' }}">@include('componentes.icono', ['n' => $icono])<span>{{ $etiqueta }}</span></a>
+                    @endforeach
+                </details>
             @endif
         @endforeach
     </aside>
