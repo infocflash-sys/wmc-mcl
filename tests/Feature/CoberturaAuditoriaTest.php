@@ -39,6 +39,7 @@ class CoberturaAuditoriaTest extends TestCase
     private const ESCRITURAS_DIRECTAS = [
         'app/Modulos/Administracion/Http/Controllers/RecuperacionClaveController.php' => 3, // tokens de recuperacion: se audita solicitud y restablecimiento
         'app/Modulos/Administracion/Http/Controllers/TransicionController.php' => 3,       // transiciones: ServicioAuditoria::registrar en cada una
+        'app/Modulos/Aereo/Servicios/ServicioSplitGuias.php' => 2,                          // reparto de bultos y recepciones de un split: UN registro resumen 'split_repartido' (sin una fila de auditoria por bulto)
         'app/Nucleo/Estados/DeclaradorEstados.php' => 1,                                    // carga de datos de los seeders, no es accion de usuario
     ];
 

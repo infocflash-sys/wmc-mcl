@@ -23,7 +23,7 @@ class Recepcion extends Model
     protected $table = 'aereo_recepciones';
     protected string $entidadEstados = 'recepcion';
 
-    protected $fillable = ['guia_id', 'tipo_carga_id', 'observaciones', 'empresa_transporte_id', 'estado_id'];
+    protected $fillable = ['guia_id', 'tipo_carga_id', 'observaciones', 'empresa_transporte_id', 'estado_id', 'numero_warehouse', 'split_repartido_en', 'creada_desde_split_de_id'];
 
     public function guia(): BelongsTo
     {

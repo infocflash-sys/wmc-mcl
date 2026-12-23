@@ -24,7 +24,6 @@ return [
         'Seguimiento de carga entrante en 8 aerolíneas (Atlas, Turkish, DHL, Silk Way, Cathay, Cargolux, China Airlines, Air China).',
         'Planilla del transportista: guías de ±7 días y alertas de último día libre.',
         'Paso de carga de Airfreight a Avianca para clientes híbridos (IVI, Express Line), con espejo de órdenes de entrega, tracking y PDF consolidado.',
-        'Corrección automática de recepciones al cambiar las guías de un booking y reparto de la recepción física entre los tramos de un split.',
         'Inventario y tablero de bodega (inv_guias, inv_af_guias) con reconciliación nocturna.',
         'Mover datos de bodega (recepciones, ULD) al cambiar guías de vuelo, con registro de auditoría.',
         'Screening por correo (K9 Phantom y Avianca): confirmar alcance; mail [URGENT], pedido diario de certificado, corrida de prueba, reproceso y alta manual con vista previa.',

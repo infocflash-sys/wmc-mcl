@@ -26,7 +26,7 @@ class Guia extends Model
     protected string $entidadEstados = 'guia';
 
     protected $fillable = [
-        'booking_id', 'awb_normalizado', 'awb_origen_normalizado', 'tipo_carga', 'piezas_declaradas', 'peso_bruto_kg',
+        'booking_id', 'split_desde_id', 'es_split', 'awb_normalizado', 'awb_origen_normalizado', 'tipo_carga', 'piezas_declaradas', 'peso_bruto_kg',
         'peso_cobrable_kg', 'peso_cobrable_aprobado', 'tiene_mercancia_peligrosa', 'tiene_baterias_litio', 'estado_id',
     ];
 
@@ -69,6 +69,12 @@ class Guia extends Model
             if ($booking && ! $booking->admiteGuias()) {
                 throw new OperacionNoPermitida('El booking esta cancelado o despachado: no admite nuevas guias.');
             }
+        });
+
+        // Split: al crear o cambiar una guia partida (o sus piezas y peso) se intenta repartir los bultos ya contados entre los tramos.
+        static::saved(function (Guia $guia) {
+            ($guia->es_split || $guia->split_desde_id) && ($guia->wasRecentlyCreated || $guia->wasChanged(['split_desde_id', 'es_split', 'piezas_declaradas', 'peso_bruto_kg']))
+                && app(\App\Modulos\Aereo\Servicios\ServicioSplitGuias::class)->intentar($guia);
         });
 
         static::saving(function (Guia $guia) {

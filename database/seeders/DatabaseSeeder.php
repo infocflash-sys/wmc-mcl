@@ -54,6 +54,7 @@ class DatabaseSeeder extends Seeder
             SegundoFactorSeeder::class,
             ScreeningCorreosSeeder::class,
             VentasSeeder::class,
+            SplitGuiasSeeder::class,
         ]);
     }
 }

@@ -26,6 +26,12 @@ class Bulto extends Model
 
     protected static function booted(): void
     {
+        // Cuando bodega cuenta, si la guia esta partida se intenta el reparto entre sus tramos (no hace nada si todavia falta contar).
+        static::created(function (Bulto $bulto) {
+            $guia = Recepcion::withoutGlobalScopes()->find($bulto->recepcion_id)?->guia()->withoutGlobalScopes()->first();
+            $guia && ($guia->es_split || $guia->split_desde_id) && app(\App\Modulos\Aereo\Servicios\ServicioSplitGuias::class)->intentar($guia);
+        });
+
         // No se pueden agregar bultos a una recepcion ya cerrada o cancelada.
         static::creating(function (Bulto $bulto) {
             $recepcion = Recepcion::find($bulto->recepcion_id);
@@ -34,12 +40,16 @@ class Bulto extends Model
             }
             if ($recepcion) {
                 $guia = $recepcion->guia;
-                $delaGuia = fn () => Bulto::whereHas('recepcion', fn ($q) => $q->where('guia_id', $guia->id))
+                // Guia partida sin repartir: la carga se cuenta junta en una sola recepcion, asi que el tope y la numeracion son los de TODA la familia.
+                $familia = app(\App\Modulos\Aereo\Servicios\ServicioSplitGuias::class)->familiaPorRepartir($guia);
+                $idsGuias = $familia ? array_map(fn ($g) => $g->id, $familia) : [$guia->id];
+                $tope = $familia ? array_sum(array_map(fn ($g) => (int) $g->piezas_declaradas, $familia)) : (int) $guia->piezas_declaradas;
+                $delaGuia = fn () => Bulto::whereHas('recepcion', fn ($q) => $q->whereIn('guia_id', $idsGuias))
                     ->where('estado_id', Estado::idDe('bulto', 'recibido'));
 
                 // CORRIGE: la referencia aceptaba mas bultos que las piezas declaradas y numeros de pieza repetidos.
-                if ($guia->piezas_declaradas > 0 && $delaGuia()->count() >= $guia->piezas_declaradas) {
-                    throw new OperacionNoPermitida("La guia ya tiene recibidas las {$guia->piezas_declaradas} piezas declaradas: corrija las piezas declaradas o anule un bulto.");
+                if ($tope > 0 && $delaGuia()->count() >= $tope) {
+                    throw new OperacionNoPermitida("La guia ya tiene recibidas las {$tope} piezas declaradas: corrija las piezas declaradas o anule un bulto.");
                 }
                 if ($delaGuia()->where('numero_pieza', $bulto->numero_pieza)->exists()) {
                     throw new OperacionNoPermitida("La pieza {$bulto->numero_pieza} ya fue recibida para esta guia.");
