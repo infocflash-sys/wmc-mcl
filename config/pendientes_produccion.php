@@ -10,11 +10,10 @@
 | lista, por pedido: seguridad y cuentas (no es operativo).
 */
 return [
-    // Fecha de la ultima actualizacion de datos traida desde produccion (hora Argentina) y de la copia mas antigua que quedo.
+    // Ultima actualizacion de datos traida desde produccion (hora Argentina) y, si fue parcial, cuanto alcanzo.
     'actualizacion' => [
         'ultima' => '23/12/2026 06:00',
-        'nota' => 'Parcial: 39 de 165 colecciones; el resto conserva la copia del 21/12 (se venció la sesión de Google).',
-        'copia_mas_antigua' => '21/12/2026 10:23',
+        'nota' => 'parcial: 39 de 165 colecciones',
     ],
     'revisado' => '23/12/2026',
     'items' => [

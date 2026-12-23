@@ -68,7 +68,7 @@ class VueloCompartidoTest extends TestCase
     public function test_emergente_de_pendientes_y_aceptar(): void
     {
         $gerente = $this->crearUsuario('gerente');
-        $this->actingAs($gerente)->get('/')->assertOk()->assertSee('Pendientes de producción')->assertSee('Última actualización de datos desde producción');
+        $this->actingAs($gerente)->get('/')->assertOk()->assertSee('Pendientes de producción')->assertSee('Datos de producción actualizados');
 
         $this->post('/pendientes/aceptar')->assertRedirect();
 
