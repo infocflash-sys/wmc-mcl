@@ -12,10 +12,10 @@
 return [
     // Ultima actualizacion de datos traida desde produccion (hora Argentina) y, si fue parcial, cuanto alcanzo.
     'actualizacion' => [
-        'ultima' => '23/12/2026 06:00',
-        'nota' => 'parcial: 39 de 165 colecciones',
+        'ultima' => '24/12/2026 06:00',
+        'nota' => 'completa: 165 de 165 colecciones',
     ],
-    'revisado' => '23/12/2026',
+    'revisado' => '24/12/2026',
     'items' => [
         'Lectura de documentos con IA: AWB (agente, piezas, peso cobrable, mercancía peligrosa, baterías), Pallet Tag, manifiesto de mercancía peligrosa, Warehouse Receipt y verificación del peso cobrable.',
         'Lectura de facturas con IA: K9 (Phantom) contra lo pedido y los certificados, con reclamo; transporte (GEO & P Trucking y C.O. Transportation) validada y conciliada con tarifas.',
