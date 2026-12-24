@@ -15,7 +15,7 @@ class Llegada extends Model
 
     protected $table = 'trp_llegadas';
     protected string $entidadEstados = 'trp_llegada';
-    protected $fillable = ['dia', 'hora', 'proveedor_id', 'equipo', 'origen', 'distancia_m', 'motivo', 'atendida_en', 'estado_id', 'origen_id'];
+    protected $fillable = ['dia', 'hora', 'proveedor_id', 'equipo', 'chofer_nombre', 'camion_dia_id', 'lejos', 'origen', 'distancia_m', 'motivo', 'atendida_en', 'estado_id', 'origen_id'];
 
     /** Conversiones. */
     protected function casts(): array

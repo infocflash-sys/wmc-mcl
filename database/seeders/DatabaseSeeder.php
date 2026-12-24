@@ -47,6 +47,7 @@ class DatabaseSeeder extends Seeder
             AviancaSeeder::class,
             AlmacenTarifarioSeeder::class,
             TransporteTerciarizadoSeeder::class,
+            ProgramaCamionesSeeder::class,
             AereoLiquidacionesSeeder::class,
             IntegracionColaSeeder::class,
             MantenimientoAmpliadoSeeder::class,

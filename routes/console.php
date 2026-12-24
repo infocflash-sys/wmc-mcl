@@ -15,3 +15,4 @@ Artisan::command('inspire', function () {
 
 // Cola de choferes: cada 6 horas marca como vencidas las entradas que siguen esperando pasada su hora (igual que MCL).
 \Illuminate\Support\Facades\Schedule::command('transporte:vencer-cola')->everySixHours()->withoutOverlapping();
+\Illuminate\Support\Facades\Schedule::command('transporte:avisos')->everyTenMinutes()->withoutOverlapping();

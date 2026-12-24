@@ -23,6 +23,6 @@ use Illuminate\Support\Facades\Route;
 Route::group([], base_path('routes/acceso.php'));
 
 // Zona autenticada
-foreach (['nucleo', 'administracion', 'maestros', 'maestros_ficha_cliente', 'aereo', 'aereo_manifiestos', 'almacen', 'mantenimiento', 'portal', 'avianca', 'kpi', 'transporte', 'aereo_liquidaciones', 'cuenta_corriente', 'screening_correos', 'ventas', 'aereo_tablero'] as $archivo) {
+foreach (['nucleo', 'administracion', 'maestros', 'maestros_ficha_cliente', 'aereo', 'aereo_manifiestos', 'almacen', 'mantenimiento', 'portal', 'avianca', 'kpi', 'transporte', 'aereo_liquidaciones', 'cuenta_corriente', 'screening_correos', 'ventas', 'aereo_tablero', 'transporte_programa'] as $archivo) {
     Route::middleware('auth')->group(base_path("routes/{$archivo}.php"));
 }

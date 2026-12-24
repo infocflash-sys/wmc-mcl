@@ -27,7 +27,7 @@ return [
         'Inventario de guías de Avianca (inv_guias) y copia híbrida Express Line / IVI al tablero; estado manual de guía (el tablero de bodega de Airfreight ya está hecho).',
         'Mover datos de bodega (recepciones, ULD) al cambiar guías de vuelo, con registro de auditoría.',
         'Screening por correo (K9 Phantom y Avianca): confirmar alcance; mail [URGENT], pedido diario de certificado, corrida de prueba, reproceso y alta manual con vista previa.',
-        'K9 y camiones: envío del plan a Phantom y al proveedor de camiones, alerta de las 21:00, llegada del chofer por QR, avisos de camión sin llegar, horario real de choferes y KPI diario de transporte.',
+        'K9: envío del plan a Phantom y alerta de las 21:00 sin pedido; camiones: llegada del chofer por QR público (el resto del programa de camiones ya está) y KPI diario de transporte.',
         'KPI y costo por kg: hoy se muestra la foto histórica de MCL, pero no se recalcula. Costos necesita las horas del personal (hp_*, datos salariales: requiere tu autorización) y tiempos por guía necesita definir qué evento marca cada hora (inicio de armado, salida, llegada).',
         'Avisos y mails programados: almacenaje por vencer, aviso diario de vuelos compartidos, reporte de split y frases nuevas de pick up (todos con correo: necesitan los datos de SMTP).',
         'API para clientes (Merflex, IVI): GET y POST de bookings con clave de API (integración, va al final).',
